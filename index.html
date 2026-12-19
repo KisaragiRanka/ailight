@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AILight（アイライト）｜会社紹介・事業内容</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f2efe8; --surface:#fbf9f4; --surface2:#e9e4d7; --ink:#171512; --muted:#6f6a5e; --line:#d8d2c2;
+    --red:#171512; --red-bg:#e9e4d7;
+    --teal:#4c4941; --teal-bg:#ede9de;
+    --violet:#7d7663; --violet-bg:#ede9de;
+    --amber:#a2947a; --amber-bg:#efe9da;
+    --pink:#4c4941; --pink-bg:#ede9de;
+    --accent:#3d3a33;
+    --radius:20px;
+    --shadow-pop:0 1px 3px rgba(23,21,18,.06);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#1b1915; --surface:#24211c; --surface2:#2e2a23; --ink:#f2efe8; --muted:#a79f92; --line:#3b372e;
+      --red:#f2efe8; --red-bg:#2e2a23;
+      --teal:#c9c2b2; --teal-bg:#2a2721;
+      --violet:#a79f92; --violet-bg:#2a2721;
+      --amber:#8f8776; --amber-bg:#2e2a21;
+      --pink:#c9c2b2; --pink-bg:#2a2721;
+      --accent:#e3dcc9;
+      --shadow-pop:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+  /* HERO */
+  .hero{padding:44px 0 8px}
+  .hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .date-chip{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+  .hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.15;margin:22px 0 14px;letter-spacing:.01em}
+  .hero h1 .thin{display:block;font-size:clamp(1rem,2.6vw,1.3rem);font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--muted);margin-top:14px;line-height:1.7;letter-spacing:0}
+  .hero-lead{max-width:720px;color:var(--muted);font-size:1rem;margin:0}
+  .hero-lead strong{color:var(--ink)}
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 8px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px}
+  .stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1;font-weight:600}
+  .stat>span{display:block;margin-top:8px;font-size:.82rem;color:var(--muted);line-height:1.5}
+  .stat i{display:block;width:26px;height:4px;border-radius:99px;margin-bottom:12px}
+  .c-red{background:var(--red)} .c-teal{background:var(--teal)} .c-violet{background:var(--violet)} .c-amber{background:var(--amber)}
+  /* FILTER NAV */
+  .filterbar{position:sticky;top:78px;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:14px 0 10px;margin-top:18px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .fbtn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:40px}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .fbtn small{font-family:"IBM Plex Mono",monospace;font-weight:600;opacity:.65;margin-left:4px}
+  .searchrow{margin-top:10px}
+  .searchrow input{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-size:.95rem;min-height:44px}
+  .noresult{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);margin-top:16px}
+  /* SECTIONS */
+  section{margin-top:44px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
+  .sec-head h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.5rem,4vw,2rem);margin:0;font-weight:800}
+  .sec-head .en{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .sec-head .count{margin-left:auto;font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem}
+  .sec-note{color:var(--muted);font-size:.92rem;margin:12px 0 0;max-width:760px}
+  .sec-note a{font-weight:700}
+  /* VIDEO LIST */
+  .vlist{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .vrow{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .vrow:last-child{border-bottom:none}
+  .vrow:hover{background:var(--surface2)}
+  .vcode{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;color:var(--muted)}
+  .vtitle{font-weight:700;line-height:1.45}
+  .vmeta{font-size:.8rem;color:var(--muted);margin-top:2px}
+  .vmeta .views{font-family:"IBM Plex Mono",monospace}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.3}
+  .b-live{background:var(--red-bg);color:var(--red)}
+  .b-sched{background:var(--teal-bg);color:var(--teal)}
+  .b-hold{background:var(--amber-bg);color:var(--amber)}
+  .b-done{background:var(--surface2);color:var(--muted)}
+  .watch{font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap}
+  .watch:hover{text-decoration:underline}
+  .vact{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  /* VIDEO EMBEDS */
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .vframe{position:relative;aspect-ratio:16/9;background:#000}
+  .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .vcard .vbody{padding:14px 18px 16px}
+  .vcard .vbody .vtitle{margin-top:4px}
+  .vcard .vtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  /* POST TEXT (ILLUST) */
+  .icard{flex-direction:column}
+  .ihead{display:flex;gap:14px}
+  .post{border-top:1px dashed var(--line);padding-top:12px}
+  .post-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .post-head span{font-size:.76rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .copybtn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;min-height:32px}
+  .copybtn:hover{background:var(--surface2)}
+  .post-text{background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:.86rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin:0}
+  /* NOTE BUTTON */
+  .nact{grid-column:1/-1}
+  .nbtn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.88rem;text-decoration:none;min-height:40px}
+  .nbtn:hover{opacity:.85}
+  .series-note{margin-top:12px;font-size:.86rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  /* GAMES */
+  .games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
+  .game.feature{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .game.feature .gmeta,.game.feature .gdesc{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+  .game.feature .gtag{background:rgba(255,255,255,.14);color:inherit}
+  .gtags{display:flex;gap:6px;flex-wrap:wrap}
+  .gtag{font-size:.72rem;font-weight:700;background:var(--surface2);border-radius:999px;padding:4px 10px}
+  .game h3{margin:2px 0 0;font-size:1.25rem;line-height:1.4}
+  .game h3 .sub{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-top:2px}
+  .game.feature h3{font-size:1.6rem}
+  .game.feature h3 .sub{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+  .gdesc{color:var(--muted);font-size:.9rem;margin:0}
+  .gmeta{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted);margin-top:auto;padding-top:8px}
+  .glinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .gplay{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.88rem;text-decoration:none;min-height:40px}
+  .gplay:hover{opacity:.85}
+  .game.feature .gplay{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+  .gnote{font-size:.78rem;color:var(--muted);line-height:1.5}
+  /* ILLUST */
+  .ilist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px}
+  .swatch{flex:0 0 54px;width:54px;height:54px;border-radius:14px;position:relative;overflow:hidden}
+  .swatch::after{content:"";position:absolute;inset:auto -10px -18px auto;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.35)}
+  .s1{background:linear-gradient(135deg,#b9c2c4,#e6e7e2)} .s2{background:linear-gradient(135deg,#b08d68,#e8dcc8)}
+  .s3{background:linear-gradient(135deg,#4a4a44,#b3a888)} .s4{background:linear-gradient(135deg,#e3e1da,#a8574a)}
+  .s5{background:linear-gradient(135deg,#55534c,#a9b0b4)} .s6{background:linear-gradient(135deg,#c3cbc9,#ddd2ae)}
+  .s7{background:linear-gradient(135deg,#d9d6d2,#a8574a)} .s8{background:linear-gradient(135deg,#e6cf8f,#b04a3f)}
+  .s9{background:linear-gradient(135deg,#8a5a3b,#3a3450)}
+  .icard h3{margin:0;font-size:.98rem;line-height:1.5}
+  .icard .imeta{font-size:.78rem;color:var(--muted);margin-top:3px}
+  .icard .icode{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--muted)}
+  /* NOTE */
+  .nlist{margin-top:16px;display:grid;gap:12px}
+  .ncard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+  .ncard h3{margin:0;font-size:1.02rem;line-height:1.5}
+  .ncard .ndesc{grid-column:1/-1;color:var(--muted);font-size:.87rem;margin:0}
+  .price{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.15rem;white-space:nowrap}
+  .ntags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+  .ntags span{font-size:.74rem;color:var(--muted);background:var(--surface2);border-radius:999px;padding:3px 9px}
+  /* TIMELINE */
+  .tl{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px}
+  .tlrow{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .tlrow:last-child{border-bottom:none}
+  .tlrow time{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);padding-top:2px}
+  .tlrow p{margin:0;font-size:.92rem}
+  .tlrow p b{font-weight:700}
+  /* FOOTER */
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.85rem}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+  footer a{font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  /* VIEW TABS */
+  .tabbar{position:sticky;top:0;z-index:30;display:flex;gap:8px;padding:14px 0 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+  .tabbtn{flex:1;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:11px 16px;font:inherit;font-weight:900;font-size:1rem;cursor:pointer;min-height:52px;line-height:1.3}
+  .tabbtn small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.66rem;letter-spacing:.16em;opacity:.6;margin-top:2px;text-transform:uppercase}
+  .tabbtn[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  /* COMPANY */
+  .co-hero{padding:34px 0 4px}
+  .co-hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(2.8rem,9vw,4.8rem);line-height:1.08;margin:20px 0 4px;letter-spacing:.02em}
+  .co-reading{font-weight:700;letter-spacing:.34em;color:var(--muted);font-size:.95rem;margin:0}
+  .co-lead{max-width:760px;font-size:1.06rem;margin:20px 0 0;line-height:1.85}
+  .co-lead strong{color:var(--ink)}
+  .co-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .co-point{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .co-point b{display:block;font-size:.98rem;margin-bottom:4px}
+  .co-point span{font-size:.85rem;color:var(--muted);line-height:1.6;display:block}
+  .about{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:16px}
+  .about dl{margin:0}
+  .arow{display:grid;grid-template-columns:168px 1fr;gap:6px 16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .arow:last-child{border-bottom:none}
+  .arow dt{font-weight:700;font-size:.88rem;color:var(--muted);padding-top:1px}
+  .arow dd{margin:0;font-size:.95rem}
+  .biz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .bizcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
+  .bizcard h3{margin:2px 0 0;font-size:1.2rem;line-height:1.4}
+  .bizcard h3 .sub{display:block;font-size:.83rem;font-weight:500;color:var(--muted);margin-top:2px}
+  .bizcard p{color:var(--muted);font-size:.9rem;margin:0}
+  .gobtn{margin-top:auto;padding-top:10px}
+  .gobtn button{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;min-height:40px}
+  .gobtn button:hover{opacity:.85}
+  .steps{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem;color:var(--muted);padding-top:2px}
+  .step h3{margin:0 0 2px;font-size:1rem}
+  .step p{margin:0;font-size:.9rem;color:var(--muted)}
+  .cta-band{margin-top:28px;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .cta-band h2{font-family:"Shippori Mincho B1",serif;font-size:1.35rem;margin:0;font-weight:800}
+  .cta-band p{margin:4px 0 0;font-size:.88rem;color:color-mix(in srgb,var(--bg) 70%,transparent)}
+  .cta-band button{appearance:none;border:1px solid var(--bg);background:var(--bg);color:var(--ink);border-radius:999px;padding:11px 22px;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer;min-height:46px;white-space:nowrap}
+  .hidden{display:none!important}
+  /* SNS VIEW (credit button only, no tab) */
+  .credit-btn{appearance:none;font:inherit;cursor:pointer;text-align:left}
+  .credit-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .sns-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(23,21,18,.05)}
+  .sns-card h3{margin:2px 0 0;font-size:1.2rem;line-height:1.4}
+  .sns-card h3 .sub{display:block;font-size:.83rem;font-weight:500;color:var(--muted);margin-top:2px}
+  .sns-card p{color:var(--muted);font-size:.9rem;margin:0}
+  .sns-card .gobtn{margin-top:auto}
+  .sns-card .gobtn a{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.88rem;text-decoration:none;min-height:40px}
+  .sns-card .gobtn a:hover{opacity:.85}
+  .backrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .backrow button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:44px}
+  .backrow button:hover{background:var(--surface2)}
+  @media (max-width:760px){.sns-grid{grid-template-columns:1fr}}
+  /* ===== REFINED + MOTION (logo palette: #F2EFE8 base, black-led) ===== */
+  body{background-image:none}
+  .wrap{position:relative}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .logo-plate{display:block;background:#f2efe8;border:1px solid var(--line);border-radius:18px;padding:30px 36px 24px;margin-top:24px;max-width:580px}
+  .logo-plate img{display:block;width:100%;height:auto}
+  .co-hero h1,.hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.01em;color:var(--ink);background:none;-webkit-background-clip:initial;background-clip:initial}
+  .date-chip{border:1px solid var(--line);font-weight:500;color:var(--muted);box-shadow:none;background:var(--surface);letter-spacing:.08em}
+  .tabbar{gap:10px}
+  .tabbtn{border:1px solid var(--line);border-radius:999px;box-shadow:0 1px 2px rgba(23,21,18,.05);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,background .18s,color .18s}
+  .tabbtn:hover{transform:translateY(-2px)}
+  .tabbtn:active{transform:translateY(1px);box-shadow:none}
+  .tabbtn[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .stat,.co-point,.game,.bizcard,.icard,.ncard,.vcard{border:1px solid var(--line);box-shadow:0 1px 3px rgba(23,21,18,.05);transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s}
+  .stat:hover,.co-point:hover,.game:hover,.bizcard:hover,.icard:hover,.ncard:hover,.vcard:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,21,18,.10)}
+  .bizcard{border-top:1px solid var(--line)}
+  .fbtn{border:1px solid var(--line);font-weight:700;box-shadow:0 1px 2px rgba(23,21,18,.05);transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+  .fbtn:hover{transform:translateY(-2px)}
+  .fbtn:active{transform:translateY(1px);box-shadow:none}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .gobtn button,.cta-band button{border:1px solid var(--ink);box-shadow:none;transition:transform .15s,box-shadow .15s}
+  .gobtn button:hover,.cta-band button:hover{transform:translateY(-2px);opacity:1}
+  .gobtn button:active,.cta-band button:active{transform:translateY(1px);box-shadow:none}
+  .cta-band{background:var(--ink);border:1px solid var(--ink);box-shadow:0 14px 28px rgba(23,21,18,.14)}
+  .cta-band p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+  .sec-head{border-bottom:1px solid var(--ink)}
+  .sec-head h2{font-family:"Shippori Mincho B1",serif;font-weight:800}
+  .sec-head h2::before{content:"";display:inline-block;width:26px;height:2px;background:var(--ink);margin-right:12px;vertical-align:middle}
+  .badge{border:1px solid var(--line)}
+  .b-live{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .b-sched{background:var(--surface2);color:var(--ink)}
+  .b-hold{background:transparent;color:var(--muted);border-style:dashed}
+  .b-done{background:var(--surface2);color:var(--muted)}
+  .vlist,.about,.steps,.tl{border:1px solid var(--line);box-shadow:0 1px 3px rgba(23,21,18,.05)}
+  .vrow{transition:background .15s,transform .15s} .vrow:hover{transform:translateX(4px)}
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);margin-top:26px;padding:10px 0;white-space:nowrap}
+  .marquee-track{display:inline-block;animation:marquee 22s linear infinite;font-weight:700;font-size:.88rem;letter-spacing:.06em}
+  .marquee-track span{margin:0 14px}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .float-deco{display:none}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .reveal{opacity:0;transform:translateY(26px) scale(.98)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,1.4,.36,1)}
+  .view-pop{animation:viewpop .45s cubic-bezier(.22,1.4,.36,1)}
+  @keyframes viewpop{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+  .history{display:grid;gap:0;margin-top:16px}
+  .hrow{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(23,21,18,.05);transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s}
+  .hrow:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,21,18,.10)}
+  .hrow .hdate{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92rem}
+  .hrow .hchip{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:6px;background:var(--surface2);color:var(--ink)}
+  .hrow h3{margin:0 0 4px;font-size:1.05rem}
+  .hrow p{margin:0;color:var(--muted);font-size:.9rem}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .marquee-track{animation:none}
+  }
+  @media (max-width:760px){.hrow{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .marquee-track{animation:none}
+  }
+  @media (max-width:760px){
+    .co-points{grid-template-columns:1fr}
+    .biz{grid-template-columns:1fr}
+    .arow{grid-template-columns:1fr}
+    .tabbtn{font-size:.92rem}
+  }
+  @media (max-width:760px){
+    .stats{grid-template-columns:1fr 1fr}
+    .games,.ilist,.vgrid{grid-template-columns:1fr}
+    .vrow{grid-template-columns:52px 1fr;grid-template-rows:auto auto}
+    .vrow .badge,.vrow .watch,.vrow .vact{grid-column:2}
+    .vrow .vact{align-items:flex-start}
+    .ncard{grid-template-columns:1fr}
+    .tlrow{grid-template-columns:70px 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- VIEW TABS -->
+  <nav class="tabbar" role="tablist" aria-label="ページ切り替え">
+    <button class="tabbtn" role="tab" data-view="company" aria-selected="true">会社紹介<small>Company</small></button>
+    <button class="tabbtn" role="tab" data-view="works" aria-selected="false">事業内容紹介<small>Business &amp; Works</small></button>
+  </nav>
+
+  <!-- COMPANY VIEW -->
+  <div id="view-company">
+    <header class="co-hero">
+      <span class="date-chip">COMPANY PROFILE — 会社紹介</span>
+      <div class="logo-plate"><img src="data:image/png;base64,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" alt="AILight — artificial intelligence" width="1498" height="568"></div>
+      <h1 class="sr-only">AILight（アイライト）</h1>
+      <p class="co-reading" style="margin-top:18px">アイライト</p>
+      <p class="co-lead">AILightは、<strong>AIエージェントと協働してコンテンツを作る制作会社</strong>です。<strong>2025年7月に設立</strong>し、約1年半の間は<strong>複数人のAIイラスト技師の案件仲介者</strong>として活動してきました。そして<strong>2026年12月、本格始動</strong>。パーソナルAIエージェント「Muse」とともに、動画・ゲーム・AIイラスト・デジタル記事の4つの制作ラインを自社で運営し、企画から公開・運用までを一貫して手がけています。</p>
+      <div class="marquee" aria-hidden="true"><span class="marquee-track"><span>★ 動画制作</span><span>★ ゲーム開発</span><span>★ AIイラスト</span><span>★ note記事</span><span>✦ 2025.07 設立</span><span>✦ 2026.12 本格始動</span><span>★ 動画制作</span><span>★ ゲーム開発</span><span>★ AIイラスト</span><span>★ note記事</span><span>✦ 2025.07 設立</span><span>✦ 2026.12 本格始動</span></span></div>
+      <div class="co-points">
+        <div class="co-point"><b>AI × 人の協働制作</b><span>企画・制作・進行管理をAIエージェント「Muse」が担い、代表・如月 爛花が最終確認を行う制作体制です。</span></div>
+        <div class="co-point"><b>4つの制作ライン</b><span>YouTube動画、ゲーム開発、AIイラスト、note有料記事を並行して運営しています。</span></div>
+        <div class="co-point"><b>毎日の公開サイクル</b><span>動画は毎日19:00に1本、イラストは1日2回、noteは毎日1本——継続的な発信を仕組み化しています。</span></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="sec-head">
+        <h2>会社概要</h2><span class="en">About</span>
+      </div>
+      <div class="about">
+        <dl>
+          <div class="arow"><dt>会社名</dt><dd>AILight（アイライト）</dd></div>
+          <div class="arow"><dt>代表者</dt><dd>如月 爛花</dd></div>
+          <div class="arow"><dt>設立</dt><dd>2025年7月</dd></div>
+          <div class="arow"><dt>本格始動</dt><dd>2026年12月</dd></div>
+          <div class="arow"><dt>設立〜本格始動まで</dt><dd>約1年半の間、複数人のAIイラスト技師の案件仲介者として活動。クライアントの依頼とAIイラスト技師をつなぐ仲介事業を行ってきました。</dd></div>
+          <div class="arow"><dt>事業内容</dt><dd>AIを活用した動画制作／ゲーム開発／AIイラスト制作／デジタルコンテンツ（note記事）の企画・制作・販売</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>AILightの歩み</h2><span class="en">History</span>
+      </div>
+      <p class="sec-note">設立から本格始動まで。仲介事業で培った「AIイラストの現場感」が、いまの自社制作ラインの土台になっています。</p>
+      <div class="history">
+        <article class="hrow reveal"><div><div class="hdate">2025.07</div><span class="hchip">設立</span></div><div><h3>AILight 設立</h3><p>代表・如月 爛花により、2025年7月に設立しました。</p></div></article>
+        <article class="hrow reveal"><div><div class="hdate">2025.07 〜 2026.11</div><span class="hchip">案件仲介期 ・ 約1年半</span></div><div><h3>AIイラスト技師の案件仲介者として活動</h3><p>複数人のAIイラスト技師とクライアントをつなぐ仲介者として活動。依頼内容の整理、技師の選定、納品までの橋渡しを担い、AIイラスト制作の現場とニーズを学んだ期間です。</p></div></article>
+        <article class="hrow reveal"><div><div class="hdate">2026.12</div><span class="hchip">本格始動</span></div><div><h3>自社制作へ——4つの制作ラインがスタート</h3><p>仲介から自社制作へ軸足を移し、本格始動。AIエージェント「Muse」と協働して、YouTube動画・ゲーム・AIイラスト・note記事の制作と毎日の公開サイクルを開始しました。実績は「事業内容紹介」タブでご覧いただけます。</p></div></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>事業内容</h2><span class="en">Business</span>
+      </div>
+      <p class="sec-note">AILightの事業は4つの制作ラインで構成されています。各ラインの制作実績は「事業内容紹介」タブでご覧いただけます。</p>
+      <div class="biz">
+        <article class="bizcard">
+          <div class="gtags"><span class="gtag">動画制作</span><span class="gtag">YouTube</span></div>
+          <h3>YouTube動画制作<span class="sub">チャンネル「卵かけ7番」の運営</span></h3>
+          <p>縦型ショート約40秒の「もしも」シリーズを中心に、ローポリ3DCGの再現実験スタイルで毎日1本を公開。リサーチ→企画→台本→動画作成→サムネ・タイトル→公開・運営の6部門体制で制作しています。</p>
+          <div class="gobtn"><button type="button" data-goto="video">動画の実績を見る →</button></div>
+        </article>
+        <article class="bizcard">
+          <div class="gtags"><span class="gtag">ゲーム開発</span><span class="gtag">ブラウザゲーム</span></div>
+          <h3>ゲーム開発<span class="sub">そのまま遊べるゲームを制作・公開</span></h3>
+          <p>本格ダーツ「NEO DARTS RUSH」や歩数連動の「歩数タウン」など、ブラウザでそのまま遊べるゲームを開発。全5タイトルはGitHub Pagesでも公開しており、「事業内容紹介」タブの各ゲームのカードから公開ページへ飛べます。企画・リサーチからリリース・運営まで6部門の制作体制で作っています。</p>
+          <div class="gobtn"><button type="button" data-goto="game">ゲームの実績を見る →</button></div>
+        </article>
+        <article class="bizcard">
+          <div class="gtags"><span class="gtag">AIイラスト</span><span class="gtag">X</span></div>
+          <h3>AIイラスト制作<span class="sub">X @AILight0719 での発信</span></h3>
+          <p>トレンド調査をもとに、季節感のある風景と少女をテーマにしたAIイラストを1日2回（朝・夜）生成。トレンド調査→テーマ・企画→生成→選定・仕上げ→投稿文作成→投稿・運用の流れで発信しています。</p>
+          <div class="gobtn"><button type="button" data-goto="illust">イラストの実績を見る →</button></div>
+        </article>
+        <article class="bizcard">
+          <div class="gtags"><span class="gtag">デジタルコンテンツ</span><span class="gtag">note</span></div>
+          <h3>note有料記事<span class="sub">「会社員のためのAIプロンプト見本帳」シリーズ</span></h3>
+          <p>コピペで使えるプロンプト全文を収録した実用記事を企画・執筆し、noteで販売。業務別・Excel特化・会議ワークフローなど、テーマ別の見本帳を毎日1本ずつ公開しています。</p>
+          <div class="gobtn"><button type="button" data-goto="note">noteの実績を見る →</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>制作体制</h2><span class="en">How We Work</span>
+      </div>
+      <p class="sec-note">AILightの制作は、AIエージェント「Muse」との協働が土台です。各ラインごとに専門部門を置き、データを見ながら次の企画につなげるサイクルを回しています。</p>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><div><h3>リサーチ・企画</h3><p>トレンド調査と前日のアナリティクス分析から、次の企画案を立てる。動画なら再生の伸び、イラストならXのトレンドが起点になります。</p></div></div>
+        <div class="step"><span class="num">02</span><div><h3>制作</h3><p>台本・生成・開発などの制作工程を部門ごとに分担して進行。すべての成果物は代表の確認を経てから公開されます。</p></div></div>
+        <div class="step"><span class="num">03</span><div><h3>公開・運用</h3><p>決まった時刻に毎日公開し、数値を記録して翌日の企画に反映。公開して終わりではなく、運用までを事業として回しています。</p></div></div>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <div>
+        <h2>制作実績はこちら</h2>
+        <p>動画18案件・ゲーム5本・AIイラスト9件・note7原稿の実績をまとめています。</p>
+      </div>
+      <button type="button" data-goto="all">事業内容紹介を見る →</button>
+    </div>
+  </div>
+
+  <!-- WORKS VIEW -->
+  <div id="view-works" class="hidden">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="date-chip">PORTFOLIO — 2026.12.19 時点の記録</span>
+      <button type="button" class="date-chip credit-btn" data-view-link="sns" aria-label="如月 爛花のSNSページを開く">制作：Muse × 如月 爛花 →</button>
+    </div>
+    <h1>制作実績まとめ
+      <span class="thin">動画・ゲーム・イラスト・note——AIエージェント「Muse」と一緒に作ってきた作品の記録です。2026年12月の本格始動から、公開済みの成果と公開予定までをまとめています。</span>
+    </h1>
+    <p class="hero-lead">YouTubeチャンネル<strong>「卵かけ7番」</strong>の「もしも」シリーズを中心に、遊べるゲーム5本、Xで発信するAIイラスト、noteの有料記事まで。<strong>4つの制作ライン</strong>が並行して動いています。</p>
+
+    <div class="stats" aria-label="実績サマリー">
+      <div class="stat"><i class="c-red"></i><b>18<span style="font-size:1rem"> 本</span></b><span>YouTube動画の制作案件<br>うち7本が公開済み</span></div>
+      <div class="stat"><i class="c-teal"></i><b>5<span style="font-size:1rem"> 本</span></b><span>遊べるゲーム<br>「ゲームまとめ」とGitHub Pagesで公開</span></div>
+      <div class="stat"><i class="c-violet"></i><b>9<span style="font-size:1rem"> 件</span></b><span>AIイラスト案件（IL-001〜009）<br>X @AILight0719 で発信</span></div>
+      <div class="stat"><i class="c-amber"></i><b>4<span style="font-size:1rem"> 本</span></b><span>note有料記事を公開済み<br>完成稿は全7原稿</span></div>
+    </div>
+  </header>
+
+  <!-- FILTER -->
+  <div class="filterbar">
+    <div class="filters" role="group" aria-label="カテゴリ絞り込み">
+      <button class="fbtn" data-filter="all" aria-pressed="true">すべて</button>
+      <button class="fbtn" data-filter="video" aria-pressed="false">動画<small>18</small></button>
+      <button class="fbtn" data-filter="game" aria-pressed="false">ゲーム<small>5</small></button>
+      <button class="fbtn" data-filter="illust" aria-pressed="false">イラスト<small>9</small></button>
+      <button class="fbtn" data-filter="note" aria-pressed="false">note<small>7</small></button>
+    </div>
+    <div class="searchrow">
+      <input type="search" id="q" placeholder="タイトルで検索（例：重力、カタツムリ、Excel）" aria-label="タイトルで検索">
+    </div>
+    <div class="noresult" id="noresult">条件に合う作品がありません。検索ワードやカテゴリを変えてみてください。</div>
+  </div>
+
+  <!-- VIDEO -->
+  <section data-cat="video" id="sec-video">
+    <div class="sec-head">
+      <h2>YouTube動画</h2><span class="en">Video — Tamagokake 7ban</span><span class="count">YT-001 〜 YT-018</span>
+    </div>
+    <p class="sec-note">チャンネル <a href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">「卵かけ7番」</a>。主力は縦型ショート約40秒の「もしも」シリーズ（シンプルなローポリ3DCG、上部タイトル＋下部字幕、日本語ナレーション＋BGM）。毎日19:00に1本ずつ公開しています。登録者6人・総再生回数2,893回（2026年12月18日23:00時点・運営まとめボードの指標）。再生数は同日時点のアナリティクスの値です。公開済みの7本のうち、個別URLが記録されている5本は、このページのプレイヤーでそのまま再生できます。</p>
+
+    <div class="vgrid">
+      <article class="vcard" data-title="そのAI、答えるだけ？Museは『やってくれる』AIだった Muse紹介">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/WBoz8FzrBAo" title="そのAI、答えるだけ？Museは『やってくれる』AIだった（YT-008）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-008</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">そのAI、答えるだけ？Museは『やってくれる』AIだった</div><div class="vmeta">2026/12/14 公開 ・ 特別編（シネマティックアニメ調・50秒） ・ 再生 <span class="views">7</span> 回</div></div>
+      </article>
+      <article class="vcard" data-title="もしも海が全部甘かったら">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/IQWAkgmenm8" title="もしも海が全部甘かったら（YT-003）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-003</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも海が全部甘かったら</div><div class="vmeta">2026/12/15 公開 ・ 再生 <span class="views">793</span> 回</div></div>
+      </article>
+      <article class="vcard" data-title="もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/bXhStXj_7EI" title="もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら？（YT-004）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-004</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら？</div><div class="vmeta">2026/12/16 公開 ・ 全編ローポリ3DCGに統一して再制作したv2 ・ 再生 <span class="views">174</span> 回</div></div>
+      </article>
+      <article class="vcard" data-title="もしも急に異世界に飛ばされて無双したら">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/0tcnOtRQbWg" title="もしも急に異世界に飛ばされて無双したら？（YT-005）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-005</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも急に異世界に飛ばされて無双したら？</div><div class="vmeta">2026/12/17 公開 ・ 再生 <span class="views">175</span> 回</div></div>
+      </article>
+      <article class="vcard" data-title="もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら 歌うほど株価上昇">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/ydxVEG3z44w" title="もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら？【歌うほど株価上昇】（YT-006）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-006</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら？【歌うほど株価上昇】</div><div class="vmeta">2026/12/18 公開 ・ 再生 <span class="views">75</span> 回</div></div>
+      </article>
+    </div>
+
+    <div class="vlist" id="vlist">
+      <!-- 公開済み（個別URLの記録がないためチャンネルへリンク） -->
+      <div class="vrow" data-title="もしも重力が半分になったら"><span class="vcode">YT-001</span><div><div class="vtitle">もしも重力が半分になったら</div><div class="vmeta">2026/12/12 公開 ・ 再生 <span class="views">1,545</span> 回（最多）</div></div><span class="vact"><span class="badge b-live">● 公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る →</a></span></div>
+      <div class="vrow" data-title="もしも恐竜が絶滅せずに現代にいたら"><span class="vcode">YT-002</span><div><div class="vtitle">もしも恐竜が絶滅せずに現代にいたら</div><div class="vmeta">2026/12/13 公開 ・ 再生 <span class="views">199</span> 回</div></div><span class="vact"><span class="badge b-live">● 公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る →</a></span></div>
+      <!-- 公開予定 -->
+      <div class="vrow" data-title="ストリートで踊る彼女がかっこよすぎる"><span class="vcode">YT-007</span><div><div class="vtitle">ストリートで踊る彼女がかっこよすぎる</div><div class="vmeta">2026/12/19 公開予定 ・ ネオンの夜の街で踊るアニメ調ショート（40秒）</div></div><span class="badge b-sched">12/19 公開予定</span></div>
+      <div class="vrow" data-title="ドパガキ大歓喜！気持ちいいが止まらない動画"><span class="vcode">YT-009</span><div><div class="vtitle">ドパガキ大歓喜！気持ちいいが止まらない動画</div><div class="vmeta">2026/12/20 公開予定 ・ BGMを168 BPMのチップチューンに差し替えたv2</div></div><span class="badge b-sched">12/20 公開予定</span></div>
+      <div class="vrow" data-title="もしも重力が逆になったら？生き残る必勝法とは？"><span class="vcode">YT-010</span><div><div class="vtitle">もしも重力が逆になったら？生き残る必勝法とは？</div><div class="vmeta">2026/12/21 公開予定 ・ 重力シリーズ続編</div></div><span class="badge b-sched">12/21 公開予定</span></div>
+      <div class="vrow" data-title="もしも地球の自転が1日だけ止まったら"><span class="vcode">YT-011</span><div><div class="vtitle">もしも地球の自転が1日だけ止まったら？</div><div class="vmeta">2026/12/22 公開予定</div></div><span class="badge b-sched">12/22 公開予定</span></div>
+      <div class="vrow" data-title="もしも重力が10秒だけ消えたら"><span class="vcode">YT-012</span><div><div class="vtitle">もしも重力が10秒だけ消えたら？</div><div class="vmeta">2026/12/23 公開予定 ・ 重力シリーズ第3弾</div></div><span class="badge b-sched">12/23 公開予定</span></div>
+      <div class="vrow" data-title="もしも10秒ごとに別の場所へワープしたらどうなる"><span class="vcode">YT-013</span><div><div class="vtitle">もしも10秒ごとに別の場所へワープしたらどうなる？</div><div class="vmeta">2026/12/24 公開予定</div></div><span class="badge b-sched">12/24 公開予定</span></div>
+      <div class="vrow" data-title="紫ボブ×丸眼鏡の彼女が街を撮る 15秒ファッションMV"><span class="vcode">YT-014</span><div><div class="vtitle">紫ボブ×丸眼鏡の彼女が街を撮る｜15秒ファッションMV</div><div class="vmeta">2026/12/25 公開予定 ・ 特別編：16:9・セルアニメ調・全10カット（ナレーションなし）</div></div><span class="badge b-sched">12/25 公開予定</span></div>
+      <div class="vrow" data-title="もしも不死のカタツムリに一生追いかけられたら？逃げ切る必勝法とは？"><span class="vcode">YT-015</span><div><div class="vtitle">もしも不死のカタツムリに一生追いかけられたら？逃げ切る必勝法とは？</div><div class="vmeta">2026/12/26 公開予定 ・ 距離バッジ 100m→30m→5m→封印</div></div><span class="badge b-sched">12/26 公開予定</span></div>
+      <div class="vrow" data-title="もしも重力が10秒ごとに2倍になったら"><span class="vcode">YT-016</span><div><div class="vtitle">もしも重力が10秒ごとに2倍になったら？</div><div class="vmeta">2026/12/27 公開予定 ・ 重力シリーズ第4弾（×2→×4→×8→×16）</div></div><span class="badge b-sched">12/27 公開予定</span></div>
+      <div class="vrow" data-title="もしも月が少しずつ地球に近づいたら"><span class="vcode">YT-017</span><div><div class="vtitle">もしも月が少しずつ地球に近づいたら？最初→1週間後→1年後</div><div class="vmeta">台本まで完了 ・ 動画生成の上限到達のため制作保留中</div></div><span class="badge b-hold">制作保留中</span></div>
+      <div class="vrow" data-title="レンズの向こうで挑発する 15秒ストリートファッションMV"><span class="vcode">YT-018</span><div><div class="vtitle">レンズの向こうで挑発する｜15秒ストリートファッションMV</div><div class="vmeta">2026/12/18 制作完了・納品済み ・ 特別編：15秒・16:9のストリートファッションMV（YT-014と同じ紫ボブのキャラクター）・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
+    </div>
+    <p class="series-note">📌 <b>重力シリーズ</b>は全4本（YT-001／YT-010／YT-012／YT-016）。毎晩のアナリティクス分析から次の企画案が生まれ、選ばれた案がそのまま制作ラインに乗る流れが定着しています。</p>
+  </section>
+
+  <!-- GAMES -->
+  <section data-cat="game" id="sec-game">
+    <div class="sec-head">
+      <h2>ゲーム</h2><span class="en">Games</span><span class="count">5 TITLES</span>
+    </div>
+    <p class="sec-note">制作したゲームはすべて、Muse内の「ゲームまとめ」と <strong>GitHub Pages</strong> の両方で、そのまま遊べる形で公開しています。各ゲームのカードにあるボタンから、GitHub Pagesの公開ページへ新しいタブでそのまま飛べます。企画・リサーチからリリース・運営まで6部門の制作体制で作られました。</p>
+    <div class="games">
+      <article class="game feature" data-title="NEO DARTS RUSH ダーツ">
+        <div class="gtags"><span class="gtag">GAME-001</span><span class="gtag">VER 3.5.0</span><span class="gtag">看板タイトル</span></div>
+        <h3>NEO DARTS RUSH<span class="sub">本格ダーツゲーム</span></h3>
+        <p class="gdesc">501／701／Cricket対応。端末を渡し合うローカル2人対戦（LEG形式）と、スコア・マーク・コンボまで完全に巻き戻せる「1投取消」機能を搭載。ロジックテスト44件を通過した、最も長く育てているタイトルです。</p>
+        <div class="gmeta">501 / 701 / CRICKET — 2P PASS &amp; PLAY — UNDO</div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/NeoDartsRushGame/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+      </article>
+      <article class="game" data-title="歩数タウン 歩数 まちづくり">
+        <div class="gtags"><span class="gtag">GAME-002</span><span class="gtag">歩数連動</span></div>
+        <h3>歩数タウン<span class="sub">歩くほど町が育つ、まちづくりゲーム</span></h3>
+        <p class="gdesc">Apple Healthの歩数を連携し、1歩＝1TPとして建物を建てて町を発展させるゲーム。建物10種、区画は最大12列・60区画まで拡張可能。実データ移行時点では建物28件・人口49,200人・Lv.5に到達。</p>
+        <div class="gmeta">APPLE HEALTH SYNC — TOWN BUILDING</div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/step-town/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a><span class="gnote">GitHub版は歩数手入力版です（スペース版の街とは連動しない別データ）</span></div>
+      </article>
+      <article class="game" data-title="蒼波グランプリ ボートレース">
+        <div class="gtags"><span class="gtag">GM-003</span><span class="gtag">3DCG</span></div>
+        <h3>蒼波グランプリ<span class="sub">ボートレース・シミュレーター</span></h3>
+        <p class="gdesc">6艇・舟券7種。オッズは全720通りの着順確率から払戻率75%で算出。3DCGレース表示、グレード開催（一般〜SG）、フライングや転覆の判定、実況まで入った本格仕様です。</p>
+        <div class="gmeta">6 BOATS — 1R〜12R — VIRTUAL POINTS</div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/souhaku-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+      </article>
+      <article class="game" data-title="疾風グランプリ 競馬 3D">
+        <div class="gtags"><span class="gtag">GM-005</span><span class="gtag">3DCG</span></div>
+        <h3>疾風グランプリ<span class="sub">3D競馬 育成＆投票</span></h3>
+        <p class="gdesc">3Dで描かれる競馬場を舞台に、馬の育成と投票を楽しむ競馬ゲーム。スタンドや電光掲示板、発走ゲートまで作り込んだレースシーンと、払戻金一覧・速度切替を備えています。</p>
+        <div class="gmeta">3D HORSE RACING — BREEDING &amp; BETTING</div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/hayate-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+      </article>
+      <article class="game" data-title="バイバイブロック ブロック崩し">
+        <div class="gtags"><span class="gtag">GM-004</span></div>
+        <h3>バイバイブロック<span class="sub">崩すたびに玉が2倍</span></h3>
+        <p class="gdesc">ブロックを崩すたびにボールが2倍、残りブロックが4倍（上限120個）に増える、増殖系ブロック崩し。「バイバイモード」では増えたブロックが3/4に縮小し、ステージをクリア可能なバランスに調整しています。</p>
+        <div class="gmeta">BREAKOUT — MULTIPLYING BALLS</div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/baibai-block/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ILLUST -->
+  <section data-cat="illust" id="sec-illust">
+    <div class="sec-head">
+      <h2>AIイラスト</h2><span class="en">Illustration — X @AILight0719</span><span class="count">IL-001 〜 IL-009</span>
+    </div>
+    <p class="sec-note">Xアカウント <a href="https://x.com/AILight0719" target="_blank" rel="noopener">@AILight0719</a> 向けに、毎朝8:00（夜用）と毎晩19:00（翌朝用）の1日2回、トレンド調査をもとに生成しているAIイラスト。季節感のある風景と少女の組み合わせがテーマです。投稿はXの予約投稿で本人が行っています。各カードには、実際に投稿した（投稿予定の）文章の全文を掲載し、そのままコピーできるようにしています。</p>
+    <div class="ilist">
+      <article class="icard" data-title="湖畔 白鳥 イラスト"><div class="ihead"><div class="swatch s1" aria-hidden="true"></div><div><div class="icode">IL-001 ・ 2026/12/16 朝</div><h3>湖畔 × 白鳥</h3><div class="imeta">朝の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 水曜の朝、朝もやの湖で白鳥さんと目が合ったよ🦢❄️ 白い息が出るくらい寒いけど、朝日の光できらきらする水面を見ると心がすっと晴れるね✨ 今日も暖かくして、自分のペースでいってらっしゃい🍀 #AIイラスト #AI美少女 #冬 #おはよう #みんなが主役_AIクリスマスパーティー2026</p></div></article>
+      <article class="icard" data-title="暖炉 プレゼント イラスト"><div class="ihead"><div class="swatch s2" aria-hidden="true"></div><div><div class="icode">IL-002 ・ 2026/12/15 夜</div><h3>暖炉 × プレゼント</h3><div class="imeta">夜の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 火曜の夜、暖炉の前で大きなプレゼントを両手に🎁❄️ 窓の外は雪でも、お部屋の灯りとツリーのきらめきで心までぽかぽかだね🎄✨ 今夜は暖かくしてゆっくり休んで、明日も無理せずいこうね🍀 #AIイラスト #AI美少女 #冬 #クリスマス #みんなが主役_AIクリスマスパーティー2026</p></div></article>
+      <article class="icard" data-title="雪のクリスマスマーケット ランタン ココア 銀髪少女"><div class="ihead"><div class="swatch s3" aria-hidden="true"></div><div><div class="icode">IL-003 ・ 2026/12/16 夜</div><h3>雪のクリスマスマーケット × ランタンとココアを持つ銀髪少女</h3><div class="imeta">Xに投稿済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 水曜の夜、雪のクリスマスマーケットで温かいココアを買ったよ🎄❄️ ランタンの灯りとイルミネーションに、白い息までキラキラして見える夜✨ 寒い一日だったけど、こういう小さな温かさでほっとできるね。帰り道も暖かくしてね🍀 #AIイラスト #AI美少女 #クリスマス #冬 #みんなが主役_AIクリスマスパーティー2026</p></div></article>
+      <article class="icard" data-title="朝日の雪の広場 クリスマスツリー 黒髪ロング少女 白コート 赤チェックマフラー"><div class="ihead"><div class="swatch s4" aria-hidden="true"></div><div><div class="icode">IL-004 ・ 2026/12/17 朝</div><h3>朝日の雪の広場 × クリスマスツリー × 黒髪ロング少女（白コート×赤チェックマフラー）</h3><div class="imeta">朝の投稿素材</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 木曜の朝、雪の広場で朝日を浴びたよ❄️🎄 まだほんのり光るクリスマスツリーと、白い息、キラキラ光る雪に元気をもらえた朝✨ 寒いけど、今日も暖かくして一緒にがんばろうね🍀 #AIイラスト #AI美少女 #クリスマス #冬 #みんなが主役_AIクリスマスパーティー2026</p></div></article>
+      <article class="icard" data-title="雪の駅ホーム 最終電車 栗色ロング少女"><div class="ihead"><div class="swatch s5" aria-hidden="true"></div><div><div class="icode">IL-005 ・ 2026/12/17 夜</div><h3>雪の駅ホーム × 最終電車 × 栗色ロング少女</h3><div class="imeta">夜の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">今日も一日おつかれさまでした❄️
+雪のホームで最終電車を待つ時間、温かい缶コーヒーがいちばんのごほうび。
+寒い夜だけど、電車の窓の灯りみたいにほっとする夜になりますように🌙
+#AIイラスト #AIart #冬 #雪 #駅</p></div></article>
+      <article class="icard" data-title="霜の窓辺 海の見える冬の朝 プレゼントのラッピング 淡い金髪ロング少女"><div class="ihead"><div class="swatch s6" aria-hidden="true"></div><div><div class="icode">IL-006 ・ 2026/12/18 朝</div><h3>霜の窓辺 × 海の見える冬の朝 × プレゼントのラッピング × 淡い金髪ロング少女</h3><div class="imeta">朝の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+金曜日の朝です。
+霜の降りた窓辺で、クリスマスプレゼントに赤いリボンを結んでいます🎁
+温かい紅茶でほっと一息ついたら、今日も笑顔でいってらっしゃい✨
+素敵な一日になりますように。
+#AIイラスト #AI美少女 #おはよう</p></div></article>
+      <article class="icard" data-title="銀髪ロング 赤チェックマフラー ホットココア クリスマスツリー イラスト"><div class="ihead"><div class="swatch s7" aria-hidden="true"></div><div><div class="icode">IL-007 ・ 2026/12/18 夜</div><h3>銀髪ロング × 赤チェックマフラー × ホットココア × クリスマスツリー</h3><div class="imeta">夜の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙
+寒い夜は、あたたかいココアでほっと一息しませんか？
+ツリーの灯りに包まれて、今日も一日お疲れさまでした❄️
+あたたかくして、ゆっくり休んでね
+#AIイラスト #AIart #AIクリスマス #銀髪 #ロングヘア #クリスマス</p></div></article>
+      <article class="icard" data-title="金髪ツインテール サンタコートドレス プレゼント袋 雪の商店街 イラスト"><div class="ihead"><div class="swatch s8" aria-hidden="true"></div><div><div class="icode">IL-008 ・ 2026/12/19 朝</div><h3>金髪ツインテール × サンタコートドレス × プレゼント袋 × 雪の商店街</h3><div class="imeta">朝の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+土曜日の朝です。
+雪の商店街で、プレゼントを届けに出発です🎁
+朝日のきらめきとイルミネーションに元気をもらって、今日も笑顔でいってらっしゃい✨
+素敵な週末になりますように。
+#AIイラスト #AI美少女 #AIクリスマス #サンタ #おはよう</p></div></article>
+      <article class="icard" data-title="栗茶色ロングウェーブ 赤ベレー帽 星型ランタン 観覧車イルミネーション 雪の夜 イラスト"><div class="ihead"><div class="swatch s9" aria-hidden="true"></div><div><div class="icode">IL-009 ・ 2026/12/19 夜</div><h3>栗茶色ロングウェーブ × 赤ベレー帽 × 星型ランタン × 観覧車イルミネーション（雪の夜）</h3><div class="imeta">夜の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙
+今日も1日おつかれさまでした。
+寒い夜に、観覧車のイルミネーションと星のランタンにほっと一息❄️✨
+白い息が出るくらい冷えるけど、このきらめきを見ると心はぽかぽかします。
+あたたかくして、ゆっくり休んでね。
+#AIイラスト #AI美少女 #イルミネーション #冬の夜 #観覧車</p></div></article>
+    </div>
+  </section>
+
+  <!-- NOTE -->
+  <section data-cat="note" id="sec-note">
+    <div class="sec-head">
+      <h2>note有料記事</h2><span class="en">note — Prompt Workbooks</span><span class="count">公開4本 ／ 完成稿7原稿</span>
+    </div>
+    <p class="sec-note">「会社員のためのAIプロンプト見本帳」シリーズ。コピペで使えるプロンプト全文を収録し、毎日19:00に1本ずつ公開しています。アカウントは <a href="https://note.com/kisaragi_ranka_" target="_blank" rel="noopener">note（kisaragi_ranka_）</a>。</p>
+    <div class="nlist">
+      <article class="ncard" data-title="業務別プロンプト見本帳">
+        <h3>業務別プロンプト見本帳</h3><div class="price">¥980</div>
+        <p class="ndesc">シリーズ第1弾。業務別プロンプト22本を全文収録（約26,400字）。2026年12月15日公開。</p>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nfccb08d4b921" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="ntags"><span>#生成AI</span><span>#ChatGPT</span><span>#業務効率化</span><span>#プロンプト</span><span>#仕事術</span></div>
+      </article>
+      <article class="ncard" data-title="Excel特化編 関数が分からない会社員のためのAIに聞いて作るExcel仕事術">
+        <h3>「関数が分からない」会社員のための、AIに聞いて作るExcel仕事術 見本帳</h3><div class="price">¥1,280</div>
+        <p class="ndesc">Excel特化編。プロンプト21本（無料2＋有料19）、全7章。関数の逆引き、エラー修正、集計、表の整形まで。2026年12月16日公開。</p>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nd3e807907478" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="ntags"><span>#Excel</span><span>#生成AI</span><span>#業務効率化</span><span>#仕事術</span><span>#スプレッドシート</span></div>
+      </article>
+      <article class="ncard" data-title="会議・議事録ワークフロー編 議事録が終わらない会社員のための会議ワークフロー見本帳">
+        <h3>「議事録が終わらない」会社員のための、文字起こしからタスク管理まで回す会議ワークフロー見本帳</h3><div class="price">¥1,480</div>
+        <p class="ndesc">会議・議事録ワークフロー編。プロンプト18本（無料2＋有料16）。会議前→議事録化→タスク管理→フォロー→次回準備まで一気通貫。2026年12月17日公開。</p>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nec761ffd4c00" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="ntags"><span>#議事録</span><span>#生成AI</span><span>#業務効率化</span><span>#会議</span><span>#仕事術</span></div>
+      </article>
+      <article class="ncard" data-title="メール・チャット返信見本帳 何て返せばいいか分からない">
+        <h3>「何て返せばいいか分からない」会社員のための、メール・チャット返信見本帳</h3><div class="price">¥1,480</div>
+        <p class="ndesc">メール・チャット返信特化編。プロンプト18本（無料2＋有料16）、全6章。謝罪・お断り・クレーム対応・交渉まで。2026年12月18日公開。</p>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n302f685adc10" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="ntags"><span>#ビジネスメール</span><span>#生成AI</span><span>#業務効率化</span></div>
+      </article>
+      <article class="ncard" data-title="非エンジニア会社員のAI仕事術 落とし込み方">
+        <h3>非エンジニア会社員のAI仕事術：自分の業務への『落とし込み方』だけを解説します</h3><div class="price">¥980</div>
+        <p class="ndesc">シリーズ第5弾。完成稿。2026年12月19日公開予定（次の公開予定）。</p>
+        <div class="ntags"><span class="badge b-sched">12/19 公開予定</span><span>完成稿 ・ 未公開</span></div>
+      </article>
+      <article class="ncard" data-title="ChatGPT 指示文30本 会議 メール 資料づくり">
+        <h3>ChatGPTを開いて固まる人のための、会議・メール・資料づくり指示文30本</h3><div class="price">¥980</div>
+        <p class="ndesc">シリーズ第6弾。完成稿。2026年12月20日公開予定。</p>
+        <div class="ntags"><span class="badge b-sched">12/20 公開予定</span><span>完成稿 ・ 未公開</span></div>
+      </article>
+      <article class="ncard" data-title="転職書類特化編 職務経歴書 志望動機見本帳">
+        <h3>「経歴をどう書けばいいか分からない」会社員のための、AIと整える職務経歴書・志望動機見本帳</h3><div class="price">¥1,480</div>
+        <p class="ndesc">転職書類特化編。プロンプト19本（無料2＋有料17）。完成稿キュー第7弾として登録済み。2026年12月21日公開予定。</p>
+        <div class="ntags"><span class="badge b-sched">12/21 公開予定</span><span>完成稿 ・ 未公開</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section data-cat="all" id="sec-timeline">
+    <div class="sec-head">
+      <h2>制作の歩み</h2><span class="en">Timeline — December 2026</span>
+    </div>
+    <div class="tl">
+      <div class="tlrow"><time>12/10</time><p><b>NEO DARTS RUSH</b> が VER 3.5.0 に到達（2人対戦＋1投取消）。ゲーム制作の土台ができる。</p></div>
+      <div class="tlrow"><time>12/11</time><p>YouTube「もしも」シリーズの初期作品群（YT-001〜005など）が完成。</p></div>
+      <div class="tlrow"><time>12/12</time><p><b>YT-001 公開</b>——チャンネル「卵かけ7番」がスタート。初速で再生1,500回超を記録。</p></div>
+      <div class="tlrow"><time>12/13</time><p>ゲーム制作会社を設立。NEO DARTS RUSHと歩数タウンを正式案件として登録。</p></div>
+      <div class="tlrow"><time>12/14</time><p>ゲーム3本（蒼波／バイバイ／疾風グランプリ）が完成し「ゲームまとめ」に集約。特別編 YT-008 を公開。note第1弾の原稿が完成。</p></div>
+      <div class="tlrow"><time>12/15</time><p>イラスト制作が本格始動（IL-001・002）。<b>note第1弾を公開</b>。</p></div>
+      <div class="tlrow"><time>12/16</time><p>ファッションMV特別編 YT-014 が完成。アナリティクス発の新企画3本（YT-015〜017）の制作がその夜に始動。<b>note第2弾を公開</b>。</p></div>
+      <div class="tlrow"><time>12/17</time><p>YT-005 公開。チャンネルは登録者5人・28日再生2,628回に。<b>note第3弾を公開</b>。イラストは IL-006 まで到達。</p></div>
+      <div class="tlrow"><time>12/18</time><p><b>全5ゲームをGitHub Pagesで公開</b>——NEO DARTS RUSH／歩数タウン／蒼波グランプリ／疾風グランプリ／バイバイブロック。各ゲームのカードから公開ページへ飛べます。</p></div>
+      <div class="tlrow"><time>12/18〜</time><p>動画は12/27まで毎日公開が確定（YT-006〜016）。noteも12/21まで毎日公開のストックを確保。</p></div>
+    </div>
+  </section>
+
+  </div><!-- /view-works -->
+
+  <!-- SNS VIEW (no tab — opened only from the credit button) -->
+  <div id="view-sns" class="hidden">
+    <header class="co-hero">
+      <span class="date-chip">PERSONAL SNS — 如月 爛花</span>
+      <h1 style="font-size:clamp(2rem,6vw,3.2rem)">如月 爛花のSNS</h1>
+      <p class="co-lead">AILight代表・<strong>如月 爛花個人のSNSアカウント</strong>のご紹介です。AILightの公式SNSではなく、如月 爛花本人のアカウントです。各カードから、新しいタブでそれぞれのページを開けます。</p>
+    </header>
+
+    <section>
+      <div class="sec-head">
+        <h2>SNSアカウント</h2><span class="en">Links</span><span class="count">4 ACCOUNTS</span>
+      </div>
+      <div class="sns-grid">
+        <article class="sns-card">
+          <div class="gtags"><span class="gtag">X</span><span class="gtag">旧 Twitter</span></div>
+          <h3>X（Twitter）<span class="sub">@kisaragi_ranka</span></h3>
+          <p>如月 爛花個人のXアカウントです。日々の発信やお知らせはこちらからご覧いただけます。</p>
+          <div class="gobtn"><a href="https://x.com/kisaragi_ranka" target="_blank" rel="noopener">Xを開く →</a></div>
+        </article>
+        <article class="sns-card">
+          <div class="gtags"><span class="gtag">Instagram</span></div>
+          <h3>Instagram<span class="sub">@kisaragiranka</span></h3>
+          <p>如月 爛花個人のInstagramアカウントです。写真や日常の様子を発信しています。</p>
+          <div class="gobtn"><a href="https://www.instagram.com/kisaragiranka" target="_blank" rel="noopener">Instagramを開く →</a></div>
+        </article>
+        <article class="sns-card">
+          <div class="gtags"><span class="gtag">Threads</span></div>
+          <h3>Threads<span class="sub">@kisaragiranka</span></h3>
+          <p>如月 爛花個人のThreadsアカウントです。短い投稿や近況はこちらからご覧いただけます。</p>
+          <div class="gobtn"><a href="https://www.threads.com/@kisaragiranka" target="_blank" rel="noopener">Threadsを開く →</a></div>
+        </article>
+        <article class="sns-card">
+          <div class="gtags"><span class="gtag">Setlog</span><span class="gtag">招待リンク</span></div>
+          <h3>セットログ（Setlog）<span class="sub">招待リンク</span></h3>
+          <p>セットログへの招待リンクです。リンク先からそのまま参加できます。</p>
+          <div class="gobtn"><a href="https://setlog.kr/invite/c9nupa4?openExternalBrowser=1" target="_blank" rel="noopener">セットログを開く →</a></div>
+        </article>
+      </div>
+      <div class="backrow">
+        <button type="button" data-back="company">← 会社紹介に戻る</button>
+        <button type="button" data-back="works">事業内容紹介を見る →</button>
+      </div>
+    </section>
+  </div><!-- /view-sns -->
+
+
+  <footer>
+    <p>このページは2026年12月19日時点の制作記録をもとに作成しています。再生数などの数値は2026年12月18日23:00時点のアナリティクスに基づきます。ゲームはMuse内の「ゲームまとめ」とGitHub Pagesで公開し、案件の進行管理は「運営まとめ」で行っています。</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var currentFilter='all';
+  var q=document.getElementById('q');
+  var noresult=document.getElementById('noresult');
+  var sections=[].slice.call(document.querySelectorAll('section[data-cat]'));
+  function apply(){
+    var term=(q.value||'').trim().toLowerCase();
+    var anyVisible=false;
+    sections.forEach(function(sec){
+      var cat=sec.getAttribute('data-cat');
+      var catMatch = currentFilter==='all' || cat===currentFilter || cat==='all';
+      if(!catMatch){ sec.classList.add('hidden'); return; }
+      // filter items inside
+      var items=[].slice.call(sec.querySelectorAll('[data-title]'));
+      var secVisible=false;
+      items.forEach(function(it){
+        var hit = !term || (it.getAttribute('data-title')||'').toLowerCase().indexOf(term)>-1;
+        it.classList.toggle('hidden', !hit);
+        if(hit) secVisible=true;
+      });
+      var show = items.length===0 ? true : secVisible;
+      sec.classList.toggle('hidden', !show);
+      if(show) anyVisible=true;
+    });
+    noresult.style.display = anyVisible ? 'none' : 'block';
+  }
+  document.querySelectorAll('.fbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.fbtn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      currentFilter=btn.getAttribute('data-filter');
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+
+  // ---- view tabs: 会社紹介 / 事業内容紹介 ----
+  var tabbtns=[].slice.call(document.querySelectorAll('.tabbtn'));
+  var views={company:document.getElementById('view-company'),works:document.getElementById('view-works'),sns:document.getElementById('view-sns')};
+  function showView(name){
+    if(!views[name]) name='company';
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle('hidden', k!==name); });
+    tabbtns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-view')===name ? 'true' : 'false'); });
+    var v=views[name]; v.classList.remove('view-pop'); void v.offsetWidth; v.classList.add('view-pop');
+    window.scrollTo(0,0);
+    if(window.__observeReveals) window.__observeReveals();
+  }
+  tabbtns.forEach(function(b){
+    b.addEventListener('click', function(){ showView(b.getAttribute('data-view')); });
+  });
+  document.querySelectorAll('[data-view-link]').forEach(function(el){
+    el.addEventListener('click', function(){ showView(el.getAttribute('data-view-link')); });
+  });
+  document.querySelectorAll('[data-back]').forEach(function(el){
+    el.addEventListener('click', function(){ showView(el.getAttribute('data-back')); });
+  });
+  // ---- pop motion: scroll reveal + stat count-up ----
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealTargets=[].slice.call(document.querySelectorAll('.co-point,.stat,.bizcard,.game,.icard,.ncard,.vcard,.step,.tlrow,.hrow,section .sec-head'));
+  revealTargets.forEach(function(el){ el.classList.add('reveal'); });
+  var io=null;
+  window.__observeReveals=function(){
+    revealTargets.forEach(function(el){
+      if(el.closest('.hidden')) return;
+      if(io) io.observe(el); else el.classList.add('in');
+    });
+  };
+  if(!reduceMotion && 'IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12});
+    window.__observeReveals();
+  } else {
+    revealTargets.forEach(function(el){ el.classList.add('in'); });
+  }
+  // count-up for the big stat numbers in the works hero
+  document.querySelectorAll('.stat b').forEach(function(b){
+    var m=b.childNodes[0] && b.childNodes[0].nodeValue && b.childNodes[0].nodeValue.match(/^(\d+)$/);
+    if(!m || reduceMotion) return;
+    var target=parseInt(m[1],10), start=null;
+    var statIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        statIO.disconnect();
+        function tick(ts){
+          if(!start) start=ts;
+          var p=Math.min((ts-start)/700,1);
+          b.childNodes[0].nodeValue=String(Math.round(target*(1-Math.pow(1-p,3))));
+          if(p<1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    },{threshold:.4});
+    statIO.observe(b);
+  });
+
+  // ---- copy buttons for X post texts ----
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card=btn.closest('.icard');
+      var textEl=card ? card.querySelector('.post-text') : null;
+      if(!textEl) return;
+      var text=textEl.textContent;
+      function done(){ var old=btn.textContent; btn.textContent='コピーしました ✓'; setTimeout(function(){ btn.textContent=old; },2000); }
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ if(document.execCommand('copy')) done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else { fallback(); }
+    });
+  });
+
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var cat=el.getAttribute('data-goto');
+      showView('works');
+      if(cat && cat!=='all'){
+        var fb=document.querySelector('.fbtn[data-filter="'+cat+'"]');
+        if(fb) fb.click();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

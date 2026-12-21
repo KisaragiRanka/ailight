@@ -14,289 +14,266 @@
   body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   *{box-sizing:border-box}
   :root{
-    --bg:#f2efe8; --surface:#fbf9f4; --surface2:#e9e4d7; --ink:#171512; --muted:#6f6a5e; --line:#d8d2c2;
-    --red:#171512; --red-bg:#e9e4d7;
-    --teal:#4c4941; --teal-bg:#ede9de;
-    --violet:#7d7663; --violet-bg:#ede9de;
-    --amber:#a2947a; --amber-bg:#efe9da;
-    --pink:#4c4941; --pink-bg:#ede9de;
-    --accent:#3d3a33;
-    --radius:20px;
-    --shadow-pop:0 1px 3px rgba(23,21,18,.06);
+    --bg:#f2efe8; --surface:#faf8f1; --surface2:#eae5d6; --ink:#141413; --muted:#6f6a5c; --line:#d8d2bf; --line-soft:#e3ddcc;
+    --clay:#c6613f; --clay-ink:#a34d2f;
+    --radius:3px;
     color-scheme:light dark;
   }
   @media (prefers-color-scheme:dark){
     :root{
-      --bg:#1b1915; --surface:#24211c; --surface2:#2e2a23; --ink:#f2efe8; --muted:#a79f92; --line:#3b372e;
-      --red:#f2efe8; --red-bg:#2e2a23;
-      --teal:#c9c2b2; --teal-bg:#2a2721;
-      --violet:#a79f92; --violet-bg:#2a2721;
-      --amber:#8f8776; --amber-bg:#2e2a21;
-      --pink:#c9c2b2; --pink-bg:#2a2721;
-      --accent:#e3dcc9;
-      --shadow-pop:0 1px 3px rgba(0,0,0,.4);
+      --bg:#171613; --surface:#1f1e1a; --surface2:#29271f; --ink:#f2efe8; --muted:#a49c8b; --line:#3c392f; --line-soft:#2c2a24;
+      --clay:#d97e5b; --clay-ink:#e08e6d;
     }
   }
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent)}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
-  /* HERO */
-  .hero{padding:44px 0 8px}
-  .hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-  .date-chip{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
-  .hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.15;margin:22px 0 14px;letter-spacing:.01em}
-  .hero h1 .thin{display:block;font-size:clamp(1rem,2.6vw,1.3rem);font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--muted);margin-top:14px;line-height:1.7;letter-spacing:0}
-  .hero-lead{max-width:720px;color:var(--muted);font-size:1rem;margin:0}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,-apple-system,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+  a{color:var(--ink);text-decoration-color:var(--clay);text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px 88px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .hidden{display:none!important}
+  ::selection{background:var(--clay);color:#fff}
+
+  /* ---------- NAV (minimal, under a hairline) ---------- */
+  .tabbar{position:sticky;top:0;z-index:30;display:flex;gap:34px;align-items:baseline;background:var(--bg);border-bottom:1px solid var(--ink);padding:20px 0 0}
+  .tabbtn{appearance:none;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--muted);border-radius:0;padding:0 2px 12px;font:inherit;font-weight:700;font-size:.98rem;letter-spacing:.06em;cursor:pointer;min-height:44px;line-height:1.3;transition:color .25s ease,border-color .25s ease}
+  .tabbtn small{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;margin-left:9px;opacity:.75}
+  .tabbtn:hover{color:var(--ink)}
+  .tabbtn[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--clay)}
+
+  /* ---------- LABELS / CHIPS ---------- */
+  .date-chip{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .date-chip::before{content:"";width:26px;height:1px;background:var(--clay);flex:0 0 auto}
+  button.date-chip{appearance:none;border:none;background:transparent;padding:6px 0;cursor:pointer;text-align:left}
+  button.date-chip:hover{color:var(--ink)}
+
+  /* ---------- HERO (company) ---------- */
+  .co-hero{padding:56px 0 8px}
+  .logo-plate{display:block;margin-top:30px;max-width:500px}
+  .logo-plate img{display:block;width:100%;height:auto}
+  .co-hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Shippori Mincho B1",Georgia,serif;font-weight:600;font-size:clamp(2.6rem,8vw,4.4rem);line-height:1.2;margin:26px 0 6px;letter-spacing:.04em}
+  .co-reading{font-size:.82rem;font-weight:500;letter-spacing:.42em;color:var(--muted);margin:0}
+  .co-lead{max-width:700px;font-size:1.02rem;margin:26px 0 0;line-height:2;color:var(--ink)}
+  .co-lead strong{font-weight:700}
+  .co-points{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--ink)}
+  .co-point{padding:20px 22px 4px 0;margin-right:22px;border-top:none}
+  .co-point+.co-point{border-left:1px solid var(--line);padding-left:22px;margin-right:0}
+  .co-point b{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho","Shippori Mincho B1",Georgia,serif;font-size:1.02rem;font-weight:600;margin-bottom:6px}
+  .co-point span{font-size:.85rem;color:var(--muted);line-height:1.8;display:block}
+
+  /* ---------- HERO (works) ---------- */
+  .hero{padding:56px 0 8px}
+  .hero-top{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between}
+  .hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Shippori Mincho B1",Georgia,serif;font-weight:600;font-size:clamp(2.4rem,6.5vw,3.9rem);line-height:1.3;margin:28px 0 18px;letter-spacing:.03em}
+  .hero h1 .thin{display:block;font-size:clamp(.95rem,2.4vw,1.08rem);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;font-weight:400;color:var(--muted);margin-top:20px;line-height:2;letter-spacing:0;max-width:720px}
+  .hero-lead{max-width:700px;color:var(--muted);font-size:.98rem;margin:0;line-height:2}
   .hero-lead strong{color:var(--ink)}
-  /* STATS */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 8px}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px}
-  .stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1;font-weight:600}
-  .stat>span{display:block;margin-top:8px;font-size:.82rem;color:var(--muted);line-height:1.5}
-  .stat i{display:block;width:26px;height:4px;border-radius:99px;margin-bottom:12px}
-  .c-red{background:var(--red)} .c-teal{background:var(--teal)} .c-violet{background:var(--violet)} .c-amber{background:var(--amber)}
-  /* FILTER NAV */
-  .filterbar{position:sticky;top:78px;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:14px 0 10px;margin-top:18px}
+
+  /* hero line-by-line rise */
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .co-hero .date-chip,.hero .hero-top{animation:rise .9s ease both}
+  .co-hero .logo-plate{animation:rise .9s ease .12s both}
+  .co-hero h1,.hero h1{animation:rise .9s ease .1s both}
+  .hero h1 .thin{animation:rise .9s ease .32s both}
+  .co-hero .co-reading{animation:rise .9s ease .22s both}
+  .co-hero .co-lead,.hero .hero-lead{animation:rise .9s ease .45s both}
+  .co-hero .co-points,.hero .stats{animation:rise .9s ease .58s both}
+
+  /* ---------- STATS (ruled, no cards) ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:52px 0 8px;border-top:1px solid var(--ink);padding-top:22px}
+  .stat i{display:none}
+  .stat b{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho","Shippori Mincho B1",Georgia,serif;font-size:clamp(2rem,4.5vw,2.9rem);line-height:1.1;font-weight:600}
+  .stat>span{display:block;margin-top:10px;font-size:.8rem;color:var(--muted);line-height:1.7}
+
+  /* ---------- FILTER ---------- */
+  .filterbar{position:sticky;top:65px;z-index:20;background:var(--bg);padding:16px 0 12px;margin-top:26px;border-bottom:1px solid var(--line)}
   .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .fbtn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:40px}
+  .fbtn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:var(--radius);padding:8px 16px;font:inherit;font-weight:500;font-size:.88rem;letter-spacing:.04em;cursor:pointer;min-height:38px;transition:background .2s ease,color .2s ease,border-color .2s ease}
+  .fbtn:hover{border-color:var(--ink)}
   .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .fbtn small{font-family:"IBM Plex Mono",monospace;font-weight:600;opacity:.65;margin-left:4px}
-  .searchrow{margin-top:10px}
-  .searchrow input{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-size:.95rem;min-height:44px}
-  .noresult{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);margin-top:16px}
-  /* SECTIONS */
-  section{margin-top:44px}
-  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
-  .sec-head h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.5rem,4vw,2rem);margin:0;font-weight:800}
-  .sec-head .en{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-  .sec-head .count{margin-left:auto;font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem}
-  .sec-note{color:var(--muted);font-size:.92rem;margin:12px 0 0;max-width:760px}
+  .fbtn small{font-family:"IBM Plex Mono",monospace;font-weight:500;opacity:.6;margin-left:5px}
+  .searchrow{margin-top:12px}
+  .searchrow input{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:11px 14px;font:inherit;font-size:.95rem;min-height:44px}
+  .searchrow input::placeholder{color:var(--muted)}
+  .noresult{display:none;border:1px dashed var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--muted);margin-top:18px}
+
+  /* ---------- SECTIONS (numbered, editorial) ---------- */
+  #view-company,#view-works,#view-sns{counter-reset:seccount}
+  section{counter-increment:seccount;margin-top:72px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:12px}
+  .sec-head::before{content:counter(seccount,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:500;color:var(--clay);letter-spacing:.1em}
+  .sec-head h2{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Shippori Mincho B1",Georgia,serif;font-size:clamp(1.45rem,3.6vw,1.9rem);margin:0;font-weight:600;letter-spacing:.03em}
+  .sec-head .en{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  .sec-head .count{margin-left:auto;font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.78rem;letter-spacing:.08em}
+  .sec-note{color:var(--muted);font-size:.9rem;margin:16px 0 0;max-width:720px;line-height:1.95}
   .sec-note a{font-weight:700}
-  /* VIDEO LIST */
-  .vlist{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .vrow{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-  .vrow:last-child{border-bottom:none}
-  .vrow:hover{background:var(--surface2)}
-  .vcode{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;color:var(--muted)}
-  .vtitle{font-weight:700;line-height:1.45}
-  .vmeta{font-size:.8rem;color:var(--muted);margin-top:2px}
+
+  /* ---------- ABOUT TABLE ---------- */
+  .about{margin-top:8px}
+  .about dl{margin:0}
+  .arow{display:grid;grid-template-columns:180px 1fr;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+  .arow dt{font-size:.8rem;font-weight:700;letter-spacing:.12em;color:var(--muted);padding-top:3px}
+  .arow dd{margin:0;font-size:.95rem}
+
+  /* ---------- HISTORY / STEPS / TIMELINE (ruled rows) ---------- */
+  .history{display:grid;gap:0;margin-top:8px}
+  .hrow{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+  .hrow .hdate{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.88rem;letter-spacing:.04em}
+  .hrow .hchip{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;border:1px solid var(--line);border-radius:2px;padding:2px 8px;margin-top:6px;color:var(--muted)}
+  .hrow h3{margin:0 0 4px;font-size:1rem;font-weight:700}
+  .hrow p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.9}
+  .steps{margin-top:8px}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+  .step:last-child{border-bottom:none}
+  .step .num{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.95rem;color:var(--clay);padding-top:3px}
+  .step h3{margin:0 0 3px;font-size:1rem}
+  .step p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.9}
+  .tl{margin-top:8px}
+  .tlrow{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+  .tlrow:last-child{border-bottom:none}
+  .tlrow time{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);padding-top:3px}
+  .tlrow p{margin:0;font-size:.92rem;line-height:1.9}
+  .tlrow p b{font-weight:700}
+
+  /* ---------- BUSINESS / GAME / SNS CARDS (flat, hairline) ---------- */
+  .biz{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
+  .bizcard{padding:24px 0 26px;border-bottom:1px solid var(--line-soft);display:flex;flex-direction:column;gap:9px}
+  .bizcard h3{margin:2px 0 0;font-family:"Hiragino Mincho ProN","Yu Mincho","Shippori Mincho B1",Georgia,serif;font-size:1.28rem;font-weight:600;line-height:1.45}
+  .bizcard h3 .sub,.game h3 .sub,.sns-card h3 .sub{display:block;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;font-size:.82rem;font-weight:400;color:var(--muted);margin-top:3px}
+  .bizcard p{color:var(--muted);font-size:.9rem;margin:0;line-height:1.95}
+  .gtags{display:flex;gap:14px;flex-wrap:wrap}
+  .gtag{font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .gobtn{margin-top:auto;padding-top:12px}
+  .gobtn button{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:10px 20px;font:inherit;font-weight:700;font-size:.86rem;letter-spacing:.05em;cursor:pointer;min-height:42px;transition:opacity .2s ease}
+  .gobtn button:hover{opacity:.82}
+  .games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:9px;transition:border-color .25s ease}
+  .game:hover{border-color:var(--ink)}
+  .game.feature{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .game.feature .gmeta,.game.feature .gdesc{color:color-mix(in srgb,var(--bg) 68%,transparent)}
+  .game.feature .gtag{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+  .game.feature h3 .sub{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+  .game h3{margin:2px 0 0;font-family:"Hiragino Mincho ProN","Yu Mincho","Shippori Mincho B1",Georgia,serif;font-size:1.22rem;font-weight:600;line-height:1.45}
+  .game.feature h3{font-size:1.55rem}
+  .gdesc{color:var(--muted);font-size:.9rem;margin:0;line-height:1.95}
+  .gmeta{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:var(--muted);margin-top:auto;padding-top:10px}
+  .glinks{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .gplay{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:var(--radius);padding:10px 20px;font-weight:700;font-size:.86rem;letter-spacing:.05em;text-decoration:none;min-height:42px;transition:opacity .2s ease}
+  .gplay:hover{opacity:.82}
+  .game.feature .gplay{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+  .gnote{font-size:.78rem;color:var(--muted);line-height:1.6}
+  .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .sns-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:9px;transition:border-color .25s ease}
+  .sns-card:hover{border-color:var(--ink)}
+  .sns-card h3{margin:2px 0 0;font-family:"Hiragino Mincho ProN","Yu Mincho","Shippori Mincho B1",Georgia,serif;font-size:1.22rem;font-weight:600;line-height:1.45}
+  .sns-card p{color:var(--muted);font-size:.9rem;margin:0;line-height:1.95}
+  .sns-card .gobtn a{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:var(--radius);padding:10px 20px;font-weight:700;font-size:.86rem;letter-spacing:.05em;text-decoration:none;min-height:42px;transition:opacity .2s ease}
+  .sns-card .gobtn a:hover{opacity:.82}
+  .backrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+  .backrow button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:var(--radius);padding:10px 20px;font:inherit;font-weight:500;font-size:.88rem;cursor:pointer;min-height:44px;transition:border-color .2s ease}
+  .backrow button:hover{border-color:var(--ink)}
+
+  /* ---------- CTA BAND (single clay CTA) ---------- */
+  .cta-band{margin-top:72px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:34px 4px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .cta-band h2{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Shippori Mincho B1",Georgia,serif;font-size:1.45rem;margin:0;font-weight:600;letter-spacing:.03em}
+  .cta-band p{margin:5px 0 0;font-size:.88rem;color:var(--muted)}
+  .cta-band button{appearance:none;border:1px solid var(--clay);background:var(--clay);color:#fff;border-radius:var(--radius);padding:12px 26px;font:inherit;font-weight:700;font-size:.92rem;letter-spacing:.05em;cursor:pointer;min-height:48px;white-space:nowrap;transition:background .2s ease,border-color .2s ease}
+  .cta-band button:hover{background:var(--clay-ink);border-color:var(--clay-ink)}
+
+  /* ---------- VIDEO ---------- */
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .25s ease}
+  .vcard:hover{border-color:var(--ink)}
+  .vframe{position:relative;aspect-ratio:16/9;background:#000}
+  .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .vcard .vbody{padding:16px 20px 18px}
+  .vcard .vbody .vtitle{margin-top:5px}
+  .vcard .vtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .vcode{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+  .vtitle{font-weight:700;line-height:1.55}
+  .vmeta{font-size:.8rem;color:var(--muted);margin-top:3px;line-height:1.7}
   .vmeta .views{font-family:"IBM Plex Mono",monospace}
-  .badge{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.3}
-  .b-live{background:var(--red-bg);color:var(--red)}
-  .b-sched{background:var(--teal-bg);color:var(--teal)}
-  .b-hold{background:var(--amber-bg);color:var(--amber)}
-  .b-done{background:var(--surface2);color:var(--muted)}
+  .vlist{margin-top:26px;border-top:1px solid var(--ink)}
+  .vrow{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:15px 2px;border-bottom:1px solid var(--line-soft)}
+  .vrow:hover{background:var(--surface)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;letter-spacing:.1em;border:1px solid var(--line);border-radius:2px;padding:4px 9px;white-space:nowrap;line-height:1.4;color:var(--muted)}
+  .b-live{color:var(--clay-ink);border-color:var(--clay)}
+  .b-sched{color:var(--ink)}
+  .b-hold{border-style:dashed}
+  .b-done{color:var(--muted)}
   .watch{font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap}
   .watch:hover{text-decoration:underline}
   .vact{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-  /* VIDEO EMBEDS */
-  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .vframe{position:relative;aspect-ratio:16/9;background:#000}
-  .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-  .vcard .vbody{padding:14px 18px 16px}
-  .vcard .vbody .vtitle{margin-top:4px}
-  .vcard .vtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  /* POST TEXT (ILLUST) */
-  .icard{flex-direction:column}
+  .series-note{margin-top:18px;font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;line-height:1.9;max-width:720px}
+
+  /* ---------- ILLUST ---------- */
+  .ilist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s ease}
+  .icard:hover{border-color:var(--ink)}
   .ihead{display:flex;gap:14px}
-  .post{border-top:1px dashed var(--line);padding-top:12px}
-  .post-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-  .post-head span{font-size:.76rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
-  .copybtn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;min-height:32px}
-  .copybtn:hover{background:var(--surface2)}
-  .post-text{background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:.86rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin:0}
-  /* NOTE BUTTON */
-  .nact{grid-column:1/-1}
-  .nbtn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.88rem;text-decoration:none;min-height:40px}
-  .nbtn:hover{opacity:.85}
-  .series-note{margin-top:12px;font-size:.86rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-  /* GAMES */
-  .games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-  .game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
-  .game.feature{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .game.feature .gmeta,.game.feature .gdesc{color:color-mix(in srgb,var(--bg) 72%,transparent)}
-  .game.feature .gtag{background:rgba(255,255,255,.14);color:inherit}
-  .gtags{display:flex;gap:6px;flex-wrap:wrap}
-  .gtag{font-size:.72rem;font-weight:700;background:var(--surface2);border-radius:999px;padding:4px 10px}
-  .game h3{margin:2px 0 0;font-size:1.25rem;line-height:1.4}
-  .game h3 .sub{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-top:2px}
-  .game.feature h3{font-size:1.6rem}
-  .game.feature h3 .sub{color:color-mix(in srgb,var(--bg) 65%,transparent)}
-  .gdesc{color:var(--muted);font-size:.9rem;margin:0}
-  .gmeta{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted);margin-top:auto;padding-top:8px}
-  .glinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-  .gplay{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.88rem;text-decoration:none;min-height:40px}
-  .gplay:hover{opacity:.85}
-  .game.feature .gplay{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-  .gnote{font-size:.78rem;color:var(--muted);line-height:1.5}
-  /* ILLUST */
-  .ilist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-  .icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px}
-  .swatch{flex:0 0 54px;width:54px;height:54px;border-radius:14px;position:relative;overflow:hidden}
-  .swatch::after{content:"";position:absolute;inset:auto -10px -18px auto;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.35)}
-  .s1{background:linear-gradient(135deg,#b9c2c4,#e6e7e2)} .s2{background:linear-gradient(135deg,#b08d68,#e8dcc8)}
-  .s3{background:linear-gradient(135deg,#4a4a44,#b3a888)} .s4{background:linear-gradient(135deg,#e3e1da,#a8574a)}
-  .s5{background:linear-gradient(135deg,#55534c,#a9b0b4)} .s6{background:linear-gradient(135deg,#c3cbc9,#ddd2ae)}
-  .s7{background:linear-gradient(135deg,#d9d6d2,#a8574a)} .s8{background:linear-gradient(135deg,#e6cf8f,#b04a3f)}
-  .s9{background:linear-gradient(135deg,#8a5a3b,#3a3450)}
-  .s10{background:linear-gradient(135deg,#eef0f2,#b3402f)} .s11{background:linear-gradient(135deg,#5a3a2a,#d9a441)}
-  .icard h3{margin:0;font-size:.98rem;line-height:1.5}
+  .swatch{flex:0 0 52px;width:52px;height:52px;border-radius:2px;border:1px solid var(--line)}
+  .s1{background:#c9cfc9}.s2{background:#c8a97e}.s3{background:#5c5c54}.s4{background:#d8d4cc}
+  .s5{background:#7a766c}.s6{background:#cfc9ae}.s7{background:#b6b0a4}.s8{background:#d9b96a}
+  .s9{background:#4c4238}.s10{background:#eceae2}.s11{background:#8a6742}
+  .s12{background:#e3d9a8}.s13{background:#454a57}
+  .icard h3{margin:0;font-size:.96rem;line-height:1.55;font-weight:700}
   .icard .imeta{font-size:.78rem;color:var(--muted);margin-top:3px}
-  .icard .icode{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--muted)}
-  /* NOTE */
-  .nlist{margin-top:16px;display:grid;gap:12px}
-  .ncard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
-  .ncard h3{margin:0;font-size:1.02rem;line-height:1.5}
-  .ncard .ndesc{grid-column:1/-1;color:var(--muted);font-size:.87rem;margin:0}
-  .price{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.15rem;white-space:nowrap}
-  .ntags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
-  .ntags span{font-size:.74rem;color:var(--muted);background:var(--surface2);border-radius:999px;padding:3px 9px}
-  /* TIMELINE */
-  .tl{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px}
-  .tlrow{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .tlrow:last-child{border-bottom:none}
-  .tlrow time{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);padding-top:2px}
-  .tlrow p{margin:0;font-size:.92rem}
-  .tlrow p b{font-weight:700}
-  /* FOOTER */
-  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.85rem}
+  .icard .icode{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;color:var(--muted)}
+  .post{border-top:1px solid var(--line-soft);padding-top:12px}
+  .post-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .post-head span{font-size:.7rem;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+  .copybtn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:var(--radius);padding:5px 13px;font:inherit;font-size:.76rem;font-weight:500;cursor:pointer;min-height:30px;transition:border-color .2s ease}
+  .copybtn:hover{border-color:var(--ink)}
+  .post-text{background:var(--surface2);border-radius:2px;padding:12px 14px;font-size:.85rem;line-height:1.8;white-space:pre-wrap;word-break:break-word;margin:0}
+
+  /* ---------- NOTE ---------- */
+  .nlist{margin-top:8px}
+  .ncard{padding:22px 0;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:baseline}
+  .ncard h3{margin:0;font-size:1rem;line-height:1.6;font-weight:700}
+  .ncard .ndesc{grid-column:1/-1;color:var(--muted);font-size:.87rem;margin:0;line-height:1.9}
+  .price{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:1.1rem;white-space:nowrap}
+  .nact{grid-column:1/-1;margin-top:6px}
+  .nbtn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:var(--radius);padding:9px 18px;font-weight:700;font-size:.85rem;letter-spacing:.05em;text-decoration:none;min-height:40px;transition:opacity .2s ease}
+  .nbtn:hover{opacity:.82}
+  .ntags{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;align-items:center}
+  .ntags span{font-size:.74rem;color:var(--muted)}
+  .ntags .badge{font-size:.68rem}
+
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:72px;border-top:1px solid var(--ink);padding-top:18px;color:var(--muted);font-size:.82rem;line-height:1.9}
   footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
   footer a{font-weight:700;text-decoration:none}
   footer a:hover{text-decoration:underline}
-  /* VIEW TABS */
-  .tabbar{position:sticky;top:0;z-index:30;display:flex;gap:8px;padding:14px 0 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
-  .tabbtn{flex:1;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:11px 16px;font:inherit;font-weight:900;font-size:1rem;cursor:pointer;min-height:52px;line-height:1.3}
-  .tabbtn small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.66rem;letter-spacing:.16em;opacity:.6;margin-top:2px;text-transform:uppercase}
-  .tabbtn[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  /* COMPANY */
-  .co-hero{padding:34px 0 4px}
-  .co-hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(2.8rem,9vw,4.8rem);line-height:1.08;margin:20px 0 4px;letter-spacing:.02em}
-  .co-reading{font-weight:700;letter-spacing:.34em;color:var(--muted);font-size:.95rem;margin:0}
-  .co-lead{max-width:760px;font-size:1.06rem;margin:20px 0 0;line-height:1.85}
-  .co-lead strong{color:var(--ink)}
-  .co-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-  .co-point{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
-  .co-point b{display:block;font-size:.98rem;margin-bottom:4px}
-  .co-point span{font-size:.85rem;color:var(--muted);line-height:1.6;display:block}
-  .about{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:16px}
-  .about dl{margin:0}
-  .arow{display:grid;grid-template-columns:168px 1fr;gap:6px 16px;padding:14px 20px;border-bottom:1px solid var(--line)}
-  .arow:last-child{border-bottom:none}
-  .arow dt{font-weight:700;font-size:.88rem;color:var(--muted);padding-top:1px}
-  .arow dd{margin:0;font-size:.95rem}
-  .biz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-  .bizcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
-  .bizcard h3{margin:2px 0 0;font-size:1.2rem;line-height:1.4}
-  .bizcard h3 .sub{display:block;font-size:.83rem;font-weight:500;color:var(--muted);margin-top:2px}
-  .bizcard p{color:var(--muted);font-size:.9rem;margin:0}
-  .gobtn{margin-top:auto;padding-top:10px}
-  .gobtn button{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;min-height:40px}
-  .gobtn button:hover{opacity:.85}
-  .steps{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px}
-  .step{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .step:last-child{border-bottom:none}
-  .step .num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem;color:var(--muted);padding-top:2px}
-  .step h3{margin:0 0 2px;font-size:1rem}
-  .step p{margin:0;font-size:.9rem;color:var(--muted)}
-  .cta-band{margin-top:28px;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-  .cta-band h2{font-family:"Shippori Mincho B1",serif;font-size:1.35rem;margin:0;font-weight:800}
-  .cta-band p{margin:4px 0 0;font-size:.88rem;color:color-mix(in srgb,var(--bg) 70%,transparent)}
-  .cta-band button{appearance:none;border:1px solid var(--bg);background:var(--bg);color:var(--ink);border-radius:999px;padding:11px 22px;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer;min-height:46px;white-space:nowrap}
-  .hidden{display:none!important}
-  /* SNS VIEW (credit button only, no tab) */
-  .credit-btn{appearance:none;font:inherit;cursor:pointer;text-align:left}
-  .credit-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-  .sns-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(23,21,18,.05)}
-  .sns-card h3{margin:2px 0 0;font-size:1.2rem;line-height:1.4}
-  .sns-card h3 .sub{display:block;font-size:.83rem;font-weight:500;color:var(--muted);margin-top:2px}
-  .sns-card p{color:var(--muted);font-size:.9rem;margin:0}
-  .sns-card .gobtn{margin-top:auto}
-  .sns-card .gobtn a{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.88rem;text-decoration:none;min-height:40px}
-  .sns-card .gobtn a:hover{opacity:.85}
-  .backrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-  .backrow button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:44px}
-  .backrow button:hover{background:var(--surface2)}
-  @media (max-width:760px){.sns-grid{grid-template-columns:1fr}}
-  /* ===== REFINED + MOTION (logo palette: #F2EFE8 base, black-led) ===== */
-  body{background-image:none}
-  .wrap{position:relative}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .logo-plate{display:block;background:#f2efe8;border:1px solid var(--line);border-radius:18px;padding:30px 36px 24px;margin-top:24px;max-width:580px}
-  .logo-plate img{display:block;width:100%;height:auto}
-  .co-hero h1,.hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.01em;color:var(--ink);background:none;-webkit-background-clip:initial;background-clip:initial}
-  .date-chip{border:1px solid var(--line);font-weight:500;color:var(--muted);box-shadow:none;background:var(--surface);letter-spacing:.08em}
-  .tabbar{gap:10px}
-  .tabbtn{border:1px solid var(--line);border-radius:999px;box-shadow:0 1px 2px rgba(23,21,18,.05);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,background .18s,color .18s}
-  .tabbtn:hover{transform:translateY(-2px)}
-  .tabbtn:active{transform:translateY(1px);box-shadow:none}
-  .tabbtn[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .stat,.co-point,.game,.bizcard,.icard,.ncard,.vcard{border:1px solid var(--line);box-shadow:0 1px 3px rgba(23,21,18,.05);transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s}
-  .stat:hover,.co-point:hover,.game:hover,.bizcard:hover,.icard:hover,.ncard:hover,.vcard:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,21,18,.10)}
-  .bizcard{border-top:1px solid var(--line)}
-  .fbtn{border:1px solid var(--line);font-weight:700;box-shadow:0 1px 2px rgba(23,21,18,.05);transition:transform .15s,box-shadow .15s,background .15s,color .15s}
-  .fbtn:hover{transform:translateY(-2px)}
-  .fbtn:active{transform:translateY(1px);box-shadow:none}
-  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .gobtn button,.cta-band button{border:1px solid var(--ink);box-shadow:none;transition:transform .15s,box-shadow .15s}
-  .gobtn button:hover,.cta-band button:hover{transform:translateY(-2px);opacity:1}
-  .gobtn button:active,.cta-band button:active{transform:translateY(1px);box-shadow:none}
-  .cta-band{background:var(--ink);border:1px solid var(--ink);box-shadow:0 14px 28px rgba(23,21,18,.14)}
-  .cta-band p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
-  .sec-head{border-bottom:1px solid var(--ink)}
-  .sec-head h2{font-family:"Shippori Mincho B1",serif;font-weight:800}
-  .sec-head h2::before{content:"";display:inline-block;width:26px;height:2px;background:var(--ink);margin-right:12px;vertical-align:middle}
-  .badge{border:1px solid var(--line)}
-  .b-live{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .b-sched{background:var(--surface2);color:var(--ink)}
-  .b-hold{background:transparent;color:var(--muted);border-style:dashed}
-  .b-done{background:var(--surface2);color:var(--muted)}
-  .vlist,.about,.steps,.tl{border:1px solid var(--line);box-shadow:0 1px 3px rgba(23,21,18,.05)}
-  .vrow{transition:background .15s,transform .15s} .vrow:hover{transform:translateX(4px)}
-  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);margin-top:26px;padding:10px 0;white-space:nowrap}
-  .marquee-track{display:inline-block;animation:marquee 22s linear infinite;font-weight:700;font-size:.88rem;letter-spacing:.06em}
-  .marquee-track span{margin:0 14px}
-  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .float-deco{display:none}
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-  .reveal{opacity:0;transform:translateY(26px) scale(.98)}
-  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,1.4,.36,1)}
-  .view-pop{animation:viewpop .45s cubic-bezier(.22,1.4,.36,1)}
-  @keyframes viewpop{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
-  .history{display:grid;gap:0;margin-top:16px}
-  .hrow{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(23,21,18,.05);transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s}
-  .hrow:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,21,18,.10)}
-  .hrow .hdate{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92rem}
-  .hrow .hchip{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:6px;background:var(--surface2);color:var(--ink)}
-  .hrow h3{margin:0 0 4px;font-size:1.05rem}
-  .hrow p{margin:0;color:var(--muted);font-size:.9rem}
+
+  /* ---------- MOTION (gentle fade only) ---------- */
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}
+  .view-pop{animation:rise .5s ease both}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     .reveal{opacity:1;transform:none}
-    .marquee-track{animation:none}
   }
-  @media (max-width:760px){.hrow{grid-template-columns:1fr}}
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-    .reveal{opacity:1;transform:none}
-    .marquee-track{animation:none}
-  }
+
+  /* ---------- RESPONSIVE ---------- */
   @media (max-width:760px){
-    .co-points{grid-template-columns:1fr}
+    .wrap{padding:0 18px 72px}
+    .co-points{grid-template-columns:1fr;gap:0}
+    .co-point{padding:18px 0 2px;margin-right:0}
+    .co-point+.co-point{border-left:none;border-top:1px solid var(--line-soft);padding-left:0}
     .biz{grid-template-columns:1fr}
-    .arow{grid-template-columns:1fr}
-    .tabbtn{font-size:.92rem}
-  }
-  @media (max-width:760px){
-    .stats{grid-template-columns:1fr 1fr}
-    .games,.ilist,.vgrid{grid-template-columns:1fr}
+    .arow{grid-template-columns:1fr;gap:2px}
+    .stats{grid-template-columns:1fr 1fr;gap:22px}
+    .games,.ilist,.vgrid,.sns-grid{grid-template-columns:1fr}
     .vrow{grid-template-columns:52px 1fr;grid-template-rows:auto auto}
     .vrow .badge,.vrow .watch,.vrow .vact{grid-column:2}
     .vrow .vact{align-items:flex-start}
     .ncard{grid-template-columns:1fr}
-    .tlrow{grid-template-columns:70px 1fr}
+    .hrow{grid-template-columns:1fr;gap:6px}
+    .tlrow{grid-template-columns:64px 1fr}
+    .filterbar{top:69px}
+    .tabbar{gap:24px}
+    .tabbtn{font-size:.9rem}
+    .tabbtn small{display:none}
   }
 </style>
 </head>
@@ -317,7 +294,6 @@
       <h1 class="sr-only">AILight（アイライト）</h1>
       <p class="co-reading" style="margin-top:18px">アイライト</p>
       <p class="co-lead">AILightは、<strong>AIエージェントと協働してコンテンツを作る制作会社</strong>です。<strong>2025年7月に設立</strong>し、約1年半の間は<strong>複数人のAIイラスト技師の案件仲介者</strong>として活動してきました。そして<strong>2026年12月、本格始動</strong>。パーソナルAIエージェント「Muse」とともに、動画・ゲーム・AIイラスト・デジタル記事の4つの制作ラインを自社で運営し、企画から公開・運用までを一貫して手がけています。</p>
-      <div class="marquee" aria-hidden="true"><span class="marquee-track"><span>★ 動画制作</span><span>★ ゲーム開発</span><span>★ AIイラスト</span><span>★ note記事</span><span>✦ 2025.07 設立</span><span>✦ 2026.12 本格始動</span><span>★ 動画制作</span><span>★ ゲーム開発</span><span>★ AIイラスト</span><span>★ note記事</span><span>✦ 2025.07 設立</span><span>✦ 2026.12 本格始動</span></span></div>
       <div class="co-points">
         <div class="co-point"><b>AI × 人の協働制作</b><span>企画・制作・進行管理をAIエージェント「Muse」が担い、代表・如月 爛花が最終確認を行う制作体制です。</span></div>
         <div class="co-point"><b>4つの制作ライン</b><span>YouTube動画、ゲーム開発、AIイラスト、note有料記事を並行して運営しています。</span></div>
@@ -401,7 +377,7 @@
     <div class="cta-band">
       <div>
         <h2>制作実績はこちら</h2>
-        <p>動画26案件・ゲーム5本・AIイラスト11件・note7原稿の実績をまとめています。</p>
+        <p>動画26案件・ゲーム5本・AIイラスト13件・note10原稿の実績をまとめています。</p>
       </div>
       <button type="button" data-goto="all">事業内容紹介を見る →</button>
     </div>
@@ -413,7 +389,7 @@
   <!-- HERO -->
   <header class="hero">
     <div class="hero-top">
-      <span class="date-chip">PORTFOLIO — 2026.12.20 時点の記録</span>
+      <span class="date-chip">PORTFOLIO — 2026.12.21 時点の記録</span>
       <button type="button" class="date-chip credit-btn" data-view-link="sns" aria-label="如月 爛花のSNSページを開く">制作：Muse × 如月 爛花 →</button>
     </div>
     <h1>制作実績まとめ
@@ -422,10 +398,10 @@
     <p class="hero-lead">YouTubeチャンネル<strong>「卵かけ7番」</strong>の「もしも」シリーズを中心に、遊べるゲーム5本、Xで発信するAIイラスト、noteの有料記事まで。<strong>4つの制作ライン</strong>が並行して動いています。</p>
 
     <div class="stats" aria-label="実績サマリー">
-      <div class="stat"><i class="c-red"></i><b>26<span style="font-size:1rem"> 本</span></b><span>YouTube動画の制作案件<br>うち8本が公開済み</span></div>
+      <div class="stat"><i class="c-red"></i><b>26<span style="font-size:1rem"> 本</span></b><span>YouTube動画の制作案件<br>うち10本が公開済み</span></div>
       <div class="stat"><i class="c-teal"></i><b>5<span style="font-size:1rem"> 本</span></b><span>遊べるゲーム<br>「ゲームまとめ」とGitHub Pagesで公開</span></div>
-      <div class="stat"><i class="c-violet"></i><b>11<span style="font-size:1rem"> 件</span></b><span>AIイラスト案件（IL-001〜011）<br>X @AILight0719 で発信</span></div>
-      <div class="stat"><i class="c-amber"></i><b>5<span style="font-size:1rem"> 本</span></b><span>note有料記事を公開済み<br>完成稿は全7原稿</span></div>
+      <div class="stat"><i class="c-violet"></i><b>13<span style="font-size:1rem"> 件</span></b><span>AIイラスト案件（IL-001〜013）<br>X @AILight0719 で発信</span></div>
+      <div class="stat"><i class="c-amber"></i><b>6<span style="font-size:1rem"> 本</span></b><span>note有料記事を公開済み<br>完成稿は全10原稿</span></div>
     </div>
   </header>
 
@@ -435,8 +411,8 @@
       <button class="fbtn" data-filter="all" aria-pressed="true">すべて</button>
       <button class="fbtn" data-filter="video" aria-pressed="false">動画<small>26</small></button>
       <button class="fbtn" data-filter="game" aria-pressed="false">ゲーム<small>5</small></button>
-      <button class="fbtn" data-filter="illust" aria-pressed="false">イラスト<small>11</small></button>
-      <button class="fbtn" data-filter="note" aria-pressed="false">note<small>7</small></button>
+      <button class="fbtn" data-filter="illust" aria-pressed="false">イラスト<small>13</small></button>
+      <button class="fbtn" data-filter="note" aria-pressed="false">note<small>10</small></button>
     </div>
     <div class="searchrow">
       <input type="search" id="q" placeholder="タイトルで検索（例：重力、カタツムリ、Excel）" aria-label="タイトルで検索">
@@ -449,61 +425,67 @@
     <div class="sec-head">
       <h2>YouTube動画</h2><span class="en">Video — Tamagokake 7ban</span><span class="count">YT-001 〜 YT-026</span>
     </div>
-    <p class="sec-note">チャンネル <a href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">「卵かけ7番」</a>。主力は縦型ショート約40秒の「もしも」シリーズ（シンプルなローポリ3DCG、上部タイトル＋下部字幕、日本語ナレーション＋BGM）。毎日19:00に1本ずつ公開しています。登録者5人・総再生回数3,239回（2026年12月19日23:00時点・運営まとめボードの指標）。再生数は同日時点のアナリティクスの値です。公開済みの8本のうち、個別URLが記録されている6本は、このページのプレイヤーでそのまま再生できます。</p>
+    <p class="sec-note">チャンネル <a href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">「卵かけ7番」</a>。主力は縦型ショート約40秒の「もしも」シリーズ（シンプルなローポリ3DCG、上部タイトル＋下部字幕、日本語ナレーション＋BGM）。毎日19:00に1本ずつ公開しています。登録者7人（2026年12月20日23:00時点）。各動画の再生数は、2026年12月20日23:00時点のアナリティクスおよび運営まとめボードに基づく値です。公開済みの10本のうち、個別URLが記録されている8本は、このページのプレイヤーでそのまま再生できます。</p>
 
     <div class="vgrid">
       <article class="vcard" data-title="そのAI、答えるだけ？Museは『やってくれる』AIだった Muse紹介">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/WBoz8FzrBAo" title="そのAI、答えるだけ？Museは『やってくれる』AIだった（YT-008）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-008</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">そのAI、答えるだけ？Museは『やってくれる』AIだった</div><div class="vmeta">2026/12/14 公開 ・ 特別編（シネマティックアニメ調・50秒） ・ 再生 <span class="views">8</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-008</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">そのAI、答えるだけ？Museは『やってくれる』AIだった</div><div class="vmeta">2026/12/14 公開 ・ 特別編（シネマティックアニメ調・50秒） ・ 再生 <span class="views">9</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも海が全部甘かったら">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/IQWAkgmenm8" title="もしも海が全部甘かったら（YT-003）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-003</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも海が全部甘かったら</div><div class="vmeta">2026/12/15 公開 ・ 再生 <span class="views">796</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-003</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも海が全部甘かったら</div><div class="vmeta">2026/12/15 公開 ・ 再生 <span class="views">798</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/bXhStXj_7EI" title="もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら？（YT-004）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-004</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら？</div><div class="vmeta">2026/12/16 公開 ・ 全編ローポリ3DCGに統一して再制作したv2 ・ 再生 <span class="views">174</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-004</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら？</div><div class="vmeta">2026/12/16 公開 ・ 全編ローポリ3DCGに統一して再制作したv2 ・ 再生 <span class="views">176</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも急に異世界に飛ばされて無双したら">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/0tcnOtRQbWg" title="もしも急に異世界に飛ばされて無双したら？（YT-005）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-005</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも急に異世界に飛ばされて無双したら？</div><div class="vmeta">2026/12/17 公開 ・ 再生 <span class="views">201</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-005</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも急に異世界に飛ばされて無双したら？</div><div class="vmeta">2026/12/17 公開 ・ 再生 <span class="views">203</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら 歌うほど株価上昇">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/ydxVEG3z44w" title="もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら？【歌うほど株価上昇】（YT-006）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-006</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら？【歌うほど株価上昇】</div><div class="vmeta">2026/12/18 公開 ・ 再生 <span class="views">316</span> 回（前日比+241で最速成長）</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-006</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら？【歌うほど株価上昇】</div><div class="vmeta">2026/12/18 公開 ・ 再生 <span class="views">374</span> 回</div></div>
       </article>
       <article class="vcard" data-title="ストリートで踊る彼女がかっこよすぎる">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/Wp_ZnydOGPk" title="ストリートで踊る彼女がかっこよすぎる（YT-007）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-007</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">ストリートで踊る彼女がかっこよすぎる</div><div class="vmeta">2026/12/19 公開 ・ ネオンの夜の街で踊るアニメ調ショート（40秒） ・ 再生 <span class="views">16</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-007</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">ストリートで踊る彼女がかっこよすぎる</div><div class="vmeta">2026/12/19 公開 ・ ネオンの夜の街で踊るアニメ調ショート（40秒） ・ 再生 <span class="views">39</span> 回</div></div>
+      </article>
+      <article class="vcard" data-title="ドパガキ大歓喜！気持ちいいが止まらない動画">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/pSWbQfhJbFc" title="ドパガキ大歓喜！気持ちいいが止まらない動画（YT-009）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-009</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">ドパガキ大歓喜！気持ちいいが止まらない動画</div><div class="vmeta">2026/12/20 公開 ・ BGMを168 BPMのチップチューンに差し替えたv2 ・ 再生 <span class="views">429</span> 回</div></div>
+      </article>
+      <article class="vcard" data-title="もしも重力が逆になったら？生き残る必勝法とは？">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/DGmKawRDO2A" title="もしも重力が逆になったら？生き残る必勝法とは？（YT-010）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-010</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも重力が逆になったら？生き残る必勝法とは？</div><div class="vmeta">2026/12/20 公開 ・ 重力シリーズ続編 ・ 再生 <span class="views">176</span> 回</div></div>
       </article>
     </div>
 
     <div class="vlist" id="vlist">
       <!-- 公開済み（個別URLの記録がないためチャンネルへリンク） -->
-      <div class="vrow" data-title="もしも重力が半分になったら"><span class="vcode">YT-001</span><div><div class="vtitle">もしも重力が半分になったら</div><div class="vmeta">2026/12/12 公開 ・ 再生 <span class="views">1,545</span> 回（最多）</div></div><span class="vact"><span class="badge b-live">● 公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る →</a></span></div>
+      <div class="vrow" data-title="もしも重力が半分になったら"><span class="vcode">YT-001</span><div><div class="vtitle">もしも重力が半分になったら</div><div class="vmeta">2026/12/12 公開 ・ 再生 <span class="views">1,546</span> 回（最多）</div></div><span class="vact"><span class="badge b-live">● 公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る →</a></span></div>
       <div class="vrow" data-title="もしも恐竜が絶滅せずに現代にいたら"><span class="vcode">YT-002</span><div><div class="vtitle">もしも恐竜が絶滅せずに現代にいたら</div><div class="vmeta">2026/12/13 公開 ・ 再生 <span class="views">199</span> 回</div></div><span class="vact"><span class="badge b-live">● 公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る →</a></span></div>
-      <!-- 公開予定 -->
-      <div class="vrow" data-title="ドパガキ大歓喜！気持ちいいが止まらない動画"><span class="vcode">YT-009</span><div><div class="vtitle">ドパガキ大歓喜！気持ちいいが止まらない動画</div><div class="vmeta">2026/12/20 18:00 公開予定（社長確認済み） ・ BGMを168 BPMのチップチューンに差し替えたv2</div></div><span class="badge b-sched">12/20 18:00 公開予定</span></div>
-      <div class="vrow" data-title="もしも重力が逆になったら？生き残る必勝法とは？"><span class="vcode">YT-010</span><div><div class="vtitle">もしも重力が逆になったら？生き残る必勝法とは？</div><div class="vmeta">2026/12/20 22:00 公開予定（社長確認済み） ・ 重力シリーズ続編</div></div><span class="badge b-sched">12/20 22:00 公開予定</span></div>
-      <div class="vrow" data-title="もしも地球の自転が1日だけ止まったら"><span class="vcode">YT-011</span><div><div class="vtitle">もしも地球の自転が1日だけ止まったら？</div><div class="vmeta">2026/12/22 公開予定</div></div><span class="badge b-sched">12/22 公開予定</span></div>
-      <div class="vrow" data-title="もしも重力が10秒だけ消えたら"><span class="vcode">YT-012</span><div><div class="vtitle">もしも重力が10秒だけ消えたら？</div><div class="vmeta">2026/12/23 公開予定 ・ 重力シリーズ第3弾</div></div><span class="badge b-sched">12/23 公開予定</span></div>
-      <div class="vrow" data-title="もしも10秒ごとに別の場所へワープしたらどうなる"><span class="vcode">YT-013</span><div><div class="vtitle">もしも10秒ごとに別の場所へワープしたらどうなる？</div><div class="vmeta">2026/12/24 公開予定</div></div><span class="badge b-sched">12/24 公開予定</span></div>
-      <div class="vrow" data-title="紫ボブ×丸眼鏡の彼女が街を撮る 15秒ファッションMV"><span class="vcode">YT-014</span><div><div class="vtitle">紫ボブ×丸眼鏡の彼女が街を撮る｜15秒ファッションMV</div><div class="vmeta">2026/12/25 公開予定 ・ 特別編：16:9・セルアニメ調・全10カット（ナレーションなし）</div></div><span class="badge b-sched">12/25 公開予定</span></div>
-      <div class="vrow" data-title="もしも不死のカタツムリに一生追いかけられたら？逃げ切る必勝法とは？"><span class="vcode">YT-015</span><div><div class="vtitle">もしも不死のカタツムリに一生追いかけられたら？逃げ切る必勝法とは？</div><div class="vmeta">2026/12/26 公開予定 ・ 距離バッジ 100m→30m→5m→封印</div></div><span class="badge b-sched">12/26 公開予定</span></div>
-      <div class="vrow" data-title="もしも重力が10秒ごとに2倍になったら"><span class="vcode">YT-016</span><div><div class="vtitle">もしも重力が10秒ごとに2倍になったら？</div><div class="vmeta">2026/12/27 公開予定 ・ 重力シリーズ第4弾（×2→×4→×8→×16）</div></div><span class="badge b-sched">12/27 公開予定</span></div>
-      <div class="vrow" data-title="もしも月が少しずつ地球に近づいたら"><span class="vcode">YT-017</span><div><div class="vtitle">もしも月が少しずつ地球に近づいたら？最初→1週間後→1年後</div><div class="vmeta">台本まで完了 ・ 動画生成の上限到達のため制作保留中</div></div><span class="badge b-hold">制作保留中</span></div>
+      <!-- 公開予定（いずれも社長確認済み） -->
+      <div class="vrow" data-title="もしも地球の自転が1日だけ止まったら"><span class="vcode">YT-011</span><div><div class="vtitle">もしも地球の自転が1日だけ止まったら？</div><div class="vmeta">2026/12/21 公開予定（社長確認済み）</div></div><span class="badge b-sched">12/21 公開予定</span></div>
+      <div class="vrow" data-title="もしも重力が10秒だけ消えたら"><span class="vcode">YT-012</span><div><div class="vtitle">もしも重力が10秒だけ消えたら？</div><div class="vmeta">2026/12/22 公開予定（社長確認済み） ・ 重力シリーズ第3弾</div></div><span class="badge b-sched">12/22 公開予定</span></div>
+      <div class="vrow" data-title="もしも10秒ごとに別の場所へワープしたらどうなる"><span class="vcode">YT-013</span><div><div class="vtitle">もしも10秒ごとに別の場所へワープしたらどうなる？</div><div class="vmeta">2026/12/23 公開予定（社長確認済み）</div></div><span class="badge b-sched">12/23 公開予定</span></div>
+      <div class="vrow" data-title="紫ボブ×丸眼鏡の彼女が街を撮る 15秒ファッションMV"><span class="vcode">YT-014</span><div><div class="vtitle">紫ボブ×丸眼鏡の彼女が街を撮る｜15秒ファッションMV</div><div class="vmeta">2026/12/24 公開予定（社長確認済み） ・ 特別編：16:9通常動画・セルアニメ調・全10カット（ナレーションなし）</div></div><span class="badge b-sched">12/24 公開予定</span></div>
+      <div class="vrow" data-title="もしも不死のカタツムリに一生追いかけられたら？逃げ切る必勝法とは？"><span class="vcode">YT-015</span><div><div class="vtitle">もしも不死のカタツムリに一生追いかけられたら？逃げ切る必勝法とは？</div><div class="vmeta">2026/12/25 公開予定（社長確認済み） ・ 距離バッジ 100m→30m→5m→封印</div></div><span class="badge b-sched">12/25 公開予定</span></div>
+      <div class="vrow" data-title="もしも重力が10秒ごとに2倍になったら"><span class="vcode">YT-016</span><div><div class="vtitle">もしも重力が10秒ごとに2倍になったら？</div><div class="vmeta">2026/12/26 18:00 公開予定（社長確認済み） ・ 重力シリーズ第4弾（×2→×4→×8→×16）</div></div><span class="badge b-sched">12/26 18:00 公開予定</span></div>
+      <div class="vrow" data-title="もしも月が少しずつ地球に近づいたら"><span class="vcode">YT-017</span><div><div class="vtitle">もしも月が少しずつ地球に近づいたら？最初→1週間後→1年後</div><div class="vmeta">2026/12/26 22:00 公開予定（社長確認済み）</div></div><span class="badge b-sched">12/26 22:00 公開予定</span></div>
       <div class="vrow" data-title="レンズの向こうで挑発する 15秒ストリートファッションMV"><span class="vcode">YT-018</span><div><div class="vtitle">レンズの向こうで挑発する｜15秒ストリートファッションMV</div><div class="vmeta">2026/12/18 制作完了・納品済み ・ 特別編：15秒・16:9のストリートファッションMV（YT-014と同じ紫ボブのキャラクター）・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
       <!-- 社長確認待ち・未公開（2026/12/19 納品分） -->
       <div class="vrow" data-title="整理券のおばあちゃんが最強だった 銀行強盗を1人で制圧するアニメ"><span class="vcode">YT-019</span><div><div class="vtitle">整理券のおばあちゃんが最強だった｜銀行強盗を1人で制圧するアニメ</div><div class="vmeta">2026/12/19 制作完了・納品済み ・ v3（英語音声・日本語字幕版）・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
-      <div class="vrow" data-title="もしも地球が空洞だったら"><span class="vcode">YT-020</span><div><div class="vtitle">もしも地球が空洞だったら？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
-      <div class="vrow" data-title="住めない重力3選"><span class="vcode">YT-021</span><div><div class="vtitle">住めない重力3選</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
-      <div class="vrow" data-title="もしも音が10倍速で伝わったら"><span class="vcode">YT-022</span><div><div class="vtitle">もしも音が10倍速で伝わったら？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
-      <div class="vrow" data-title="もしも水が5秒だけ消えたら プール 海 お風呂"><span class="vcode">YT-023</span><div><div class="vtitle">もしも水が5秒だけ消えたら？プール・海・お風呂はどうなる</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
-      <div class="vrow" data-title="紙を何枚重ねれば人が浮く"><span class="vcode">YT-024</span><div><div class="vtitle">紙を何枚重ねれば人が浮く？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
-      <div class="vrow" data-title="もしもくしゃみをするたび身長が1cm伸び続けたら"><span class="vcode">YT-025</span><div><div class="vtitle">もしもくしゃみをするたび身長が1cm伸び続けたら？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
+      <div class="vrow" data-title="もしも地球が空洞だったら"><span class="vcode">YT-020</span><div><div class="vtitle">もしも地球が空洞だったら？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
+      <div class="vrow" data-title="住めない重力3選"><span class="vcode">YT-021</span><div><div class="vtitle">住めない重力3選</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
+      <div class="vrow" data-title="もしも音が10倍速で伝わったら"><span class="vcode">YT-022</span><div><div class="vtitle">もしも音が10倍速で伝わったら？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
+      <div class="vrow" data-title="もしも水が5秒だけ消えたら プール 海 お風呂"><span class="vcode">YT-023</span><div><div class="vtitle">もしも水が5秒だけ消えたら？プール・海・お風呂はどうなる</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
+      <div class="vrow" data-title="紙を何枚重ねれば人が浮く"><span class="vcode">YT-024</span><div><div class="vtitle">紙を何枚重ねれば人が浮く？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
+      <div class="vrow" data-title="もしもくしゃみをするたび身長が1cm伸び続けたら"><span class="vcode">YT-025</span><div><div class="vtitle">もしもくしゃみをするたび身長が1cm伸び続けたら？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
       <div class="vrow" data-title="おばあちゃんと孫娘が最強だった 銀行 セルアニメ"><span class="vcode">YT-026</span><div><div class="vtitle">おばあちゃんと孫娘が最強だった</div><div class="vmeta">2026/12/19 制作完了・納品済み ・ 特別編：約90秒・16:9のセルアニメ（銀行×最強おばあちゃん＆孫娘）・ 未アップロード</div></div><span class="badge b-hold">社長確認待ち</span></div>
     </div>
-    <p class="series-note">📌 <b>重力シリーズ</b>は全4本（YT-001／YT-010／YT-012／YT-016）。毎晩のアナリティクス分析から次の企画案が生まれ、選ばれた案がそのまま制作ラインに乗る流れが定着しています。</p>
+    <p class="series-note"><b>重力シリーズ</b>は全4本（YT-001／YT-010／YT-012／YT-016）。毎晩のアナリティクス分析から次の企画案が生まれ、選ばれた案がそのまま制作ラインに乗る流れが定着しています。</p>
   </section>
 
   <!-- GAMES -->
@@ -554,7 +536,7 @@
   <!-- ILLUST -->
   <section data-cat="illust" id="sec-illust">
     <div class="sec-head">
-      <h2>AIイラスト</h2><span class="en">Illustration — X @AILight0719</span><span class="count">IL-001 〜 IL-011</span>
+      <h2>AIイラスト</h2><span class="en">Illustration — X @AILight0719</span><span class="count">IL-001 〜 IL-013</span>
     </div>
     <p class="sec-note">Xアカウント <a href="https://x.com/AILight0719" target="_blank" rel="noopener">@AILight0719</a> 向けに、毎朝8:00（夜用）と毎晩19:00（翌朝用）の1日2回、トレンド調査をもとに生成しているAIイラスト。季節感のある風景と少女の組み合わせがテーマです。投稿はXの予約投稿で本人が行っています。各カードには、実際に投稿した（投稿予定の）文章の全文を掲載し、そのままコピーできるようにしています。</p>
     <div class="ilist">
@@ -577,7 +559,7 @@
 ツリーの灯りに包まれて、今日も一日お疲れさまでした❄️
 あたたかくして、ゆっくり休んでね
 #AIイラスト #AIart #AIクリスマス #銀髪 #ロングヘア #クリスマス</p></div></article>
-      <article class="icard" data-title="金髪ツインテール サンタコートドレス プレゼント袋 雪の商店街 イラスト"><div class="ihead"><div class="swatch s8" aria-hidden="true"></div><div><div class="icode">IL-008 ・ 2026/12/19 朝</div><h3>金髪ツインテール × サンタコートドレス × プレゼント袋 × 雪の商店街</h3><div class="imeta">朝の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+      <article class="icard" data-title="金髪ツインテール サンタコートドレス プレゼント袋 雪の商店街 イラスト"><div class="ihead"><div class="swatch s8" aria-hidden="true"></div><div><div class="icode">IL-008 ・ 2026/12/19 朝</div><h3>金髪ツインテール × サンタコートドレス × プレゼント袋 × 雪の商店街</h3><div class="imeta">朝の投稿素材 ・ 見送り・未予約</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
 土曜日の朝です。
 雪の商店街で、プレゼントを届けに出発です🎁
 朝日のきらめきとイルミネーションに元気をもらって、今日も笑顔でいってらっしゃい✨
@@ -589,15 +571,29 @@
 白い息が出るくらい冷えるけど、このきらめきを見ると心はぽかぽかします。
 あたたかくして、ゆっくり休んでね。
 #AIイラスト #AI美少女 #イルミネーション #冬の夜 #観覧車</p></div></article>
-      <article class="icard" data-title="黒髪ロング 巫女 雪 神社参道 朱い鳥居 朝日 イラスト"><div class="ihead"><div class="swatch s10" aria-hidden="true"></div><div><div class="icode">IL-010 ・ 2026/12/20 朝</div><h3>黒髪ロング巫女 × 雪化粧の神社参道 × 朱い鳥居・朝日</h3><div class="imeta">朝の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">テーマ：黒髪ロングの巫女と、雪化粧の神社参道、朱い鳥居と朝日。2026年12月20日の朝の投稿用に生成したイラストです（投稿文は未定）。</p></div></article>
+      <article class="icard" data-title="黒髪ロング 巫女 雪 神社参道 朱い鳥居 朝日 イラスト"><div class="ihead"><div class="swatch s10" aria-hidden="true"></div><div><div class="icode">IL-010 ・ 2026/12/20 朝</div><h3>黒髪ロング巫女 × 雪化粧の神社参道 × 朱い鳥居・朝日</h3><div class="imeta">朝の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+雪化粧の神社に朝日が差して、空気がぴんと澄んでいました⛩️❄️
+クリスマスまであと少し。今日も温かくして、いい一日になりますように✨
+#AIイラスト #AI美少女 #巫女 #冬</p></div></article>
       <article class="icard" data-title="クリスマスマーケット ホットチョコレート イラスト"><div class="ihead"><div class="swatch s11" aria-hidden="true"></div><div><div class="icode">IL-011 ・ 2026/12/20 夜</div><h3>クリスマスマーケット × ホットチョコレート</h3><div class="imeta">夜の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">テーマ：クリスマスマーケットでホットチョコレートを楽しむ冬の夜のイラスト。2026年12月20日の夜の投稿用に生成したイラストです（投稿文は未定）。</p></div></article>
+      <article class="icard" data-title="冬至 ゆず かぼちゃ 白ニット えんじマフラー 栗色ロングウェーブ イラスト"><div class="ihead"><div class="swatch s12" aria-hidden="true"></div><div><div class="icode">IL-012 ・ 2026/12/21 朝</div><h3>冬至の朝 × ゆずとかぼちゃ × 白ニット＋えんじマフラー × 栗色ロングウェーブ少女（雪の見える台所窓辺）</h3><div class="imeta">朝の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+今日は冬至ですね🍊
+ゆずの香りでほっと温まって、かぼちゃを食べて、夜はゆず湯でぽかぽかにしませんか？
+一年でいちばん夜が長い日も、明るい朝の光と一緒にゆるやかに過ごせますように✨
+今週もよろしくお願いします❄️
+#AIイラスト #AI美少女 #冬至</p></div></article>
+      <article class="icard" data-title="冬至 雪 帰り道 本屋 窓明かり イラスト"><div class="ihead"><div class="swatch s13" aria-hidden="true"></div><div><div class="icode">IL-013 ・ 2026/12/21 夜</div><h3>冬至の夜 × 雪の帰り道 × 小さな本屋さんの窓明かり</h3><div class="imeta">夜の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">今日もおつかれさまでした❄️
+今日は冬至。一年でいちばん長い夜ですね。
+雪の帰り道、小さな本屋さんの窓明かりにほっとする——そんな静かな夜の温もりを描きました📚✨
+寒い夜だからこそ、暖かい場所でゆっくり過ごせますように。
+#AIイラスト #AIart #冬至 #雪 #クリスマス</p></div></article>
     </div>
   </section>
 
   <!-- NOTE -->
   <section data-cat="note" id="sec-note">
     <div class="sec-head">
-      <h2>note有料記事</h2><span class="en">note — Prompt Workbooks</span><span class="count">公開5本 ／ 完成稿7原稿</span>
+      <h2>note有料記事</h2><span class="en">note — Prompt Workbooks</span><span class="count">公開6本 ／ 完成稿10原稿</span>
     </div>
     <p class="sec-note">「会社員のためのAIプロンプト見本帳」シリーズ。コピペで使えるプロンプト全文を収録し、毎日19:00に1本ずつ公開しています。アカウントは <a href="https://note.com/kisaragi_ranka_" target="_blank" rel="noopener">note（kisaragi_ranka_）</a>。</p>
     <div class="nlist">
@@ -632,13 +628,28 @@
       </article>
       <article class="ncard" data-title="ChatGPT 指示文30本 会議 メール 資料づくり">
         <h3>ChatGPTを開いて固まる人のための、会議・メール・資料づくり指示文30本</h3><div class="price">¥980</div>
-        <p class="ndesc">シリーズ第6弾。完成稿。次の公開予定（2026年12月20日公開予定）。</p>
-        <div class="ntags"><span class="badge b-sched">12/20 公開予定</span><span>完成稿 ・ 未公開</span></div>
+        <p class="ndesc">シリーズ第6弾。2026年12月20日公開。</p>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n78f52f504366" target="_blank" rel="noopener">noteで読む →</a></div>
       </article>
       <article class="ncard" data-title="転職書類特化編 職務経歴書 志望動機見本帳">
         <h3>「経歴をどう書けばいいか分からない」会社員のための、AIと整える職務経歴書・志望動機見本帳</h3><div class="price">¥1,480</div>
         <p class="ndesc">転職書類特化編。プロンプト19本（無料2＋有料17）。完成稿キュー第7弾として登録済み。2026年12月21日公開予定。</p>
         <div class="ntags"><span class="badge b-sched">12/21 公開予定</span><span>完成稿 ・ 未公開</span></div>
+      </article>
+      <article class="ncard" data-title="文章推敲特化編 書いた文章が長くて伝わらない 推敲見本帳">
+        <h3>「書いた文章が長くて伝わらない」会社員のための、AIと読み直して直す推敲見本帳</h3><div class="price">¥1,280</div>
+        <p class="ndesc">文章推敲特化編。完成稿キュー第8弾として登録済み。2026年12月22日公開予定。</p>
+        <div class="ntags"><span class="badge b-sched">12/22 公開予定</span><span>完成稿 ・ 未公開</span></div>
+      </article>
+      <article class="ncard" data-title="学習・資格特化編 仕事のあとの勉強が続かず覚えられない 資格学習見本帳">
+        <h3>「仕事のあとの勉強が続かず覚えられない」会社員のための、AIと進める資格学習見本帳</h3><div class="price">¥1,480</div>
+        <p class="ndesc">学習・資格特化編。完成稿キュー第9弾として登録済み。2026年12月23日公開予定。</p>
+        <div class="ntags"><span class="badge b-sched">12/23 公開予定</span><span>完成稿 ・ 未公開</span></div>
+      </article>
+      <article class="ncard" data-title="面談・評価特化編 評価面談で成果をうまく話せない 自己評価・面談見本帳">
+        <h3>「評価面談で成果をうまく話せない」会社員のための、AIと準備する自己評価・面談見本帳</h3><div class="price">¥1,480</div>
+        <p class="ndesc">面談・評価特化編。完成稿キュー第10弾として登録済み。2026年12月24日公開予定。</p>
+        <div class="ntags"><span class="badge b-sched">12/24 公開予定</span><span>完成稿 ・ 未公開</span></div>
       </article>
     </div>
   </section>
@@ -711,7 +722,7 @@
 
 
   <footer>
-    <p>このページは2026年12月20日時点の制作記録をもとに作成しています。再生数などの数値は2026年12月19日23:00時点のアナリティクスおよび運営まとめボードに基づきます。ゲームはMuse内の「ゲームまとめ」とGitHub Pagesで公開し、案件の進行管理は「運営まとめ」で行っています。</p>
+    <p>このページは2026年12月21日時点の制作記録をもとに作成しています。再生数などの数値は2026年12月20日23:00時点のアナリティクスおよび運営まとめボードに基づきます。ゲームはMuse内の「ゲームまとめ」とGitHub Pagesで公開し、案件の進行管理は「運営まとめ」で行っています。</p>
   </footer>
 </div>
 

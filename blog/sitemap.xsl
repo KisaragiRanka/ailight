@@ -10,7 +10,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <title>サイトマップ｜AILightブログ</title>
         <style>
-          body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;margin:0;background:#fff;color:#111827;}
+          body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;margin:0;background:#F2EFE8;color:#111827;}
           header{background:#111827;color:#fff;padding:14px 16px;font-weight:700;font-size:18px;}
           main{max-width:860px;margin:0 auto;padding:16px;}
           p.note{color:#6b7280;font-size:13px;line-height:1.7;}

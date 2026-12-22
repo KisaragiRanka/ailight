@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>自作ゲーム5本を無料公開中｜ブラウザで遊べるAILight作品｜AILightブログ</title>
+<meta name="description" content="AILightの自作ゲーム5本を紹介。NEO DARTS RUSH、歩数タウン、蒼波グランプリ、バイバイブロック、疾風グランプリをGitHub Pagesで無料公開中。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#ffffff; --surface:#f8fafc; --surface2:#f1f5f9; --ink:#111827; --muted:#5b6472; --line:#d7dce3; --line-soft:#e7ebef;
+    --cat:#374151; --cat-dark:#374151;
+    --radius:8px;
+    color-scheme:light;
+  }
+  body.theme-items{--cat:#f59e0b; --cat-dark:#b45309}
+  body.theme-ai{--cat:#06b6d4; --cat-dark:#0e7490}
+  body.theme-games{--cat:#ec4899; --cat-dark:#be185d}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,-apple-system,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+  a{color:#1d4ed8;text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  ::selection{background:#111827;color:#fff}
+  /* ---------- HEADER (dark news bar) ---------- */
+  .site-head{position:sticky;top:0;z-index:30;display:flex;gap:18px;align-items:center;background:#111827;color:#fff;margin:0 -20px;padding:14px 20px}
+  .brand{font-weight:900;font-size:1.25rem;letter-spacing:.04em;text-decoration:none;color:#fff}
+  .brand small{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#fbbf24;margin-left:9px}
+  .site-head nav{margin-left:auto;display:flex;gap:20px}
+  .site-head nav a{font-size:.95rem;font-weight:700;text-decoration:none;color:#e5e7eb}
+  .site-head nav a:hover{color:#fff;text-decoration:underline}
+  /* ---------- HERO / ARTICLE HEAD ---------- */
+  .hero{padding:30px 0 6px}
+  .meta-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .meta-bar time{font-size:.95rem;font-weight:700;color:var(--muted)}
+  .cat{display:inline-block;min-width:92px;text-align:center;padding:5px 12px;border-radius:5px;color:#fff;font-size:.85rem;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+  .cat-items{background:#f59e0b}
+  .cat-ai{background:#06b6d4}
+  .cat-games{background:#ec4899}
+  .cat-news{background:#374151}
+  h1{font-weight:900;font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.45;margin:16px 0 12px;letter-spacing:.02em}
+  .lead{max-width:760px;color:var(--muted);font-size:1.02rem;margin:0;line-height:1.95}
+  .lead strong{color:var(--ink)}
+  .pr-note{margin-top:18px;border:1px solid var(--line);border-left:6px solid var(--cat);border-radius:var(--radius);background:var(--surface);padding:10px 16px;font-size:.9rem;font-weight:700;color:var(--ink);max-width:760px}
+  /* ---------- ARTICLE LIST (news rows) ---------- */
+  .list-head{margin-top:34px;background:#111827;color:#fff;font-weight:800;font-size:1rem;padding:9px 14px;border-radius:6px 6px 0 0}
+  .postlist{border:1px solid var(--line);border-top:none;border-radius:0 0 6px 6px;overflow:hidden}
+  .postrow{display:flex;gap:14px;align-items:flex-start;padding:16px 14px;border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ink)}
+  .postrow:last-child{border-bottom:none}
+  .postrow:hover{background:var(--surface);text-decoration:none}
+  .postrow .pmain{flex:1 1 auto;min-width:0}
+  .postrow .ptitle{display:block;font-size:1.12rem;font-weight:800;line-height:1.55;color:var(--ink)}
+  .postrow:hover .ptitle{color:#1d4ed8;text-decoration:underline}
+  .postrow .pdesc{display:block;font-size:.92rem;font-weight:400;color:var(--muted);margin-top:4px;line-height:1.75}
+  .postrow time{flex:0 0 auto;font-size:.88rem;font-weight:700;color:var(--muted);padding-top:5px;white-space:nowrap}
+  /* ---------- ARTICLE BODY ---------- */
+  article{max-width:800px}
+  .toc{margin-top:30px;border:2px solid var(--ink);border-radius:var(--radius);padding:16px 20px 10px;background:var(--surface)}
+  .toc h2{font-size:1rem;letter-spacing:.08em;margin:0 0 8px;font-weight:900;color:var(--ink)}
+  .toc ol{margin:0;padding-left:1.4em}
+  .toc li{margin:6px 0;font-size:.98rem}
+  article section{margin-top:44px}
+  article h2{font-size:clamp(1.25rem,3.2vw,1.55rem);font-weight:900;letter-spacing:.02em;border-left:7px solid var(--cat);background:var(--surface);padding:10px 14px;margin:0 0 16px;line-height:1.5;border-radius:0 6px 6px 0}
+  article p{margin:0 0 16px;font-size:1rem;line-height:2}
+  article ul{margin:0 0 16px;padding-left:1.3em}
+  article li{margin:7px 0;font-size:.98rem;line-height:1.9}
+  .itemrow{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px 20px;margin:18px 0}
+  .itemrow .iname{font-weight:700;line-height:1.6}
+  .itemrow .iview{white-space:nowrap;font-weight:800;text-decoration:none;color:var(--cat-dark)}
+  .itemrow .iview:hover{text-decoration:underline}
+  .related{margin-top:52px;border-top:2px solid var(--ink);padding-top:18px}
+  .related h2{border-left:none;background:none;font-size:1.1rem;padding:0}
+  .related ul{list-style:none;padding:0;margin:0}
+  .related li{border-bottom:1px solid var(--line-soft);padding:10px 0;margin:0}
+  /* ---------- AD (忍者AdMax 記事内バナー 300x250) ---------- */
+  .ad-box{margin:28px 0;text-align:center}
+  .ad-box .ad-label{display:block;font-size:.72rem;letter-spacing:.18em;color:var(--muted);margin-bottom:6px}
+  .ad-box script{display:inline-block}
+  .ad-box{max-width:100%;overflow:hidden}
+  .ad-box ins,.ad-box iframe,.ad-box img{max-width:100%}
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:18px;color:var(--muted);font-size:.9rem;line-height:1.9}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+  footer a{font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:640px){
+    .postrow{flex-wrap:wrap;gap:8px}
+    .postrow .cat{min-width:84px}
+    .postrow time{padding-top:0}
+    .postrow .pmain{flex:1 1 100%;order:3}
+    .itemrow{flex-direction:column;align-items:flex-start;gap:8px}
+    .site-head{flex-wrap:wrap;gap:8px}
+  }
+</style>
+</head>
+<body class="theme-games">
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="./index.html">AILight<small>Blog</small></a>
+    <nav>
+      <a href="../index.html">会社紹介・事業内容</a>
+      <a href="./index.html">ブログ</a>
+    </nav>
+  </header>
+
+  <div class="hero fade">
+    <div class="meta-bar"><span class="cat cat-games">ゲーム</span><time datetime="2026-12-22">2026年12月22日</time></div>
+    <h1>自作ゲーム5本を無料公開中｜ブラウザで遊べるAILight作品</h1>
+    <p class="lead">AILightが制作したゲームは、<strong>全5本をGitHub Pagesで無料公開</strong>しています。インストール不要で、ブラウザからそのまま遊べます。この記事では5本それぞれの特徴と遊びどころを紹介します。</p>
+    <p class="pr-note">本ページはプロモーションが含まれています</p>
+  </div>
+  <article class="fade2">
+    <div class="toc">
+      <h2>目次 — Contents</h2>
+      <ol>
+        <li>AILightのゲーム制作について</li>
+        <li>NEO DARTS RUSH</li>
+        <li>歩数タウン</li>
+        <li>蒼波グランプリ</li>
+        <li>バイバイブロック</li>
+        <li>疾風グランプリ</li>
+        <li>まとめ</li>
+      </ol>
+    </div>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+    <section>
+      <h2>AILightのゲーム制作について</h2>
+      <p>AILightのゲーム制作は、企画・リサーチからシナリオ・世界観、システム開発、グラフィック・サウンド、テスト・デバッグ、リリース・運営までの部門体制で進められます。完成したゲームは「ファイルだけ」ではなく、実際に遊べる形で公開することを大切にしており、全タイトルをGitHub Pagesで無料公開しています。</p>
+      <p>制作の考え方はイラストや動画とも共通しています。AIイラストの工程については<a href="./ai-illustration-workflow.html">AIイラスト制作の流れを全公開｜企画から投稿までの工程紹介</a>で紹介しています。</p>
+    </section>
+    <section>
+      <h2>NEO DARTS RUSH</h2>
+      <p>AILightの看板タイトルである本格ダーツゲームです。501／701／Cricketに対応し、端末を渡し合うローカル2人対戦（LEG形式）と、スコア・マーク・コンボまで完全に巻き戻せる「1投取消」機能を搭載しています。最も長く育てているタイトルで、継続的にアップデートを重ねています。</p>
+      <div class="itemrow"><span class="iname">NEO DARTS RUSH<br><span style="font-weight:400;color:var(--muted);font-size:.8rem">GAME-001 / VER 3.5.0</span></span><a class="iview" href="https://kisaragiranka.github.io/NeoDartsRushGame/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+    </section>    <section>
+      <h2>歩数タウン</h2>
+      <p>歩くほど町が育つ、まちづくりゲームです。歩数を連携し、1歩＝1TPとして建物を建てて町を発展させます。建物は10種、区画は最大12列・60区画まで拡張可能。GitHub Pages版は歩数を手入力する版で、普段の歩きがそのままゲームの資源になる設計です。</p>
+      <div class="itemrow"><span class="iname">歩数タウン<br><span style="font-weight:400;color:var(--muted);font-size:.8rem">GAME-002 / 歩数連動</span></span><a class="iview" href="https://kisaragiranka.github.io/step-town/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+    </section>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+    <section>
+      <h2>蒼波グランプリ</h2>
+      <p>6艇・舟券7種のボートレース・シミュレーターです。オッズは全720通りの着順確率から払戻率75%で算出。3DCGのレース表示、グレード開催（一般〜SG）、フライングや転覆の判定、実況まで入った本格仕様になっています。</p>
+      <div class="itemrow"><span class="iname">蒼波グランプリ<br><span style="font-weight:400;color:var(--muted);font-size:.8rem">GM-003 / ボートレース・シミュレーター</span></span><a class="iview" href="https://kisaragiranka.github.io/souhaku-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+    </section>    <section>
+      <h2>バイバイブロック</h2>
+      <p>ブロックを崩すたびにボールが2倍に増える、増殖系ブロック崩しです。増えたボールで残りブロックも増えていく独特のルールで、「バイバイモード」では増えたブロックが縮小し、クリア可能なバランスに調整されます。短時間で遊べるカジュアルな1本です。</p>
+      <div class="itemrow"><span class="iname">バイバイブロック<br><span style="font-weight:400;color:var(--muted);font-size:.8rem">GM-004 / 増殖系ブロック崩し</span></span><a class="iview" href="https://kisaragiranka.github.io/baibai-block/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+    </section>    <section>
+      <h2>疾風グランプリ</h2>
+      <p>3Dで描かれる競馬場を舞台に、馬の育成と投票を楽しむ競馬ゲームです。スタンドや電光掲示板、発走ゲートまで作り込んだレースシーンと、払戻金一覧・速度切替を備えています。育てた馬でレースに挑む楽しさと、投票の駆け引きを両方味わえます。</p>
+      <div class="itemrow"><span class="iname">疾風グランプリ<br><span style="font-weight:400;color:var(--muted);font-size:.8rem">GM-005 / 3D競馬 育成＆投票</span></span><a class="iview" href="https://kisaragiranka.github.io/hayate-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+    </section>
+    <section>
+      <h2>まとめ</h2>
+      <p>ダーツ、まちづくり、ボートレース、ブロック崩し、競馬と、ジャンルの異なる5本を無料公開しています。どれもブラウザですぐに遊べるので、気になったタイトルから触ってみてください。制作に使っているアイテムに興味があれば<a href="./recommended-items.html">制作の現場で使うおすすめアイテム5選｜AILight厳選</a>もどうぞ。その他の記事は<a href="./index.html">ブログトップ</a>からご覧いただけます。</p>
+    </section>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+  </article>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">AILight トップ</a>
+      <a href="./index.html">ブログトップ</a>
+    </div>
+    <p>Amazonのアソシエイトとして、AILightは適格販売により収入を得ています。</p>
+    <p>AILight（アイライト）ブログ — AIイラスト・動画・ゲーム・noteの制作記録とおすすめアイテム。</p>
+  </footer>
+</div>
+</body>
+</html>

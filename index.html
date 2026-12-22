@@ -240,6 +240,11 @@
   .ntags .badge{font-size:.68rem}
 
   /* ---------- FOOTER ---------- */
+  .amrow{display:flex;align-items:baseline;gap:18px;padding:16px 2px;border-bottom:1px solid var(--line-soft);text-decoration:none}
+  .amrow .amname{flex:1 1 auto;font-size:.95rem;font-weight:500;line-height:1.7}
+  .amrow:hover .amname{text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:3px}
+  .amrow .amview{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:500;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+  .amrow:hover .amview{color:var(--clay-ink)}
   footer{margin-top:72px;border-top:1px solid var(--ink);padding-top:18px;color:var(--muted);font-size:.82rem;line-height:1.9}
   footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
   footer a{font-weight:700;text-decoration:none}
@@ -371,6 +376,30 @@
         <div class="step"><span class="num">01</span><div><h3>リサーチ・企画</h3><p>トレンド調査と前日のアナリティクス分析から、次の企画案を立てる。動画なら再生の伸び、イラストならXのトレンドが起点になります。</p></div></div>
         <div class="step"><span class="num">02</span><div><h3>制作</h3><p>台本・生成・開発などの制作工程を部門ごとに分担して進行。すべての成果物は代表の確認を経てから公開されます。</p></div></div>
         <div class="step"><span class="num">03</span><div><h3>公開・運用</h3><p>決まった時刻に毎日公開し、数値を記録して翌日の企画に反映。公開して終わりではなく、運用までを事業として回しています。</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>ブログ</h2><span class="en">Blog</span>
+      </div>
+      <p class="sec-note">制作の裏側やおすすめのアイテムなどを、記事で発信しています。</p>
+      <div class="amlist">
+        <a class="amrow" href="blog/index.html"><span class="amname">AILightブログ — 記事一覧</span><span class="amview">ブログを見る →</span></a>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>おすすめのアイテム</h2><span class="en">Recommended Items</span><span class="count">5 ITEMS</span>
+      </div>
+      <p class="sec-note">AILightがおすすめするアイテムを、Amazonへのリンクでご紹介します。各リンクからAmazonの商品ページを新しいタブで開けます。</p>
+      <div class="amlist">
+        <a class="amrow" href="https://amzn.to/4llyy00" target="_blank" rel="nofollow sponsored noopener"><span class="amname">Amazonベーシック USBフラッシュドライブ（デュアルサムドライブメモリスティック、USB-C／USB-Aポート付き）</span><span class="amview">Amazonで見る →</span></a>
+        <a class="amrow" href="https://amzn.to/3W08tcs" target="_blank" rel="nofollow sponsored noopener"><span class="amname">cocone クレイクリームシャンプー（オーガニック オールインワン はぐくみプラス）</span><span class="amview">Amazonで見る →</span></a>
+        <a class="amrow" href="https://amzn.to/4afVQxm" target="_blank" rel="nofollow sponsored noopener"><span class="amname">多重人格探偵サイコ 17（Kindle版／角川コミックス・エース、田島昭宇×大塚英志）</span><span class="amview">Amazonで見る →</span></a>
+        <a class="amrow" href="https://amzn.to/4afW0os" target="_blank" rel="nofollow sponsored noopener"><span class="amname">壽屋 KOTOBUKIYA ベラボット（プラモデル、全高約107mm ノンスケール）</span><span class="amview">Amazonで見る →</span></a>
+        <a class="amrow" href="https://amzn.to/4ua1KcP" target="_blank" rel="nofollow sponsored noopener"><span class="amname">Puente フェイクピアス ノンホールピアス（金属アレルギー対応、ブラック）</span><span class="amview">Amazonで見る →</span></a>
       </div>
     </section>
 
@@ -726,6 +755,7 @@
 
   <footer>
     <p>このページは2026年12月22日時点の制作記録をもとに作成しています。再生数などの数値は2026年12月21日23:00時点のアナリティクスおよび運営まとめボードに基づきます。ゲームはMuse内の「ゲームまとめ」とGitHub Pagesで公開し、案件の進行管理は「運営まとめ」で行っています。</p>
+    <p>Amazonのアソシエイトとして、AILightは適格販売により収入を得ています。</p>
   </footer>
 </div>
 
@@ -788,7 +818,7 @@
   });
   // ---- pop motion: scroll reveal + stat count-up ----
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealTargets=[].slice.call(document.querySelectorAll('.co-point,.stat,.bizcard,.game,.icard,.ncard,.vcard,.step,.tlrow,.hrow,section .sec-head'));
+  var revealTargets=[].slice.call(document.querySelectorAll('.co-point,.stat,.bizcard,.game,.icard,.ncard,.vcard,.step,.tlrow,.hrow,.amrow,section .sec-head'));
   revealTargets.forEach(function(el){ el.classList.add('reveal'); });
   var io=null;
   window.__observeReveals=function(){

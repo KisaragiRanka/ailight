@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AIイラスト制作の流れを全公開｜企画から投稿までの工程紹介｜AILightブログ</title>
+<meta name="description" content="AILightのAIイラスト制作の流れを一次情報で紹介。トレンド調査・テーマ企画・生成・選定仕上げ・投稿文作成・投稿運用の6工程を1日2回回す体制を解説。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#ffffff; --surface:#f8fafc; --surface2:#f1f5f9; --ink:#111827; --muted:#5b6472; --line:#d7dce3; --line-soft:#e7ebef;
+    --cat:#374151; --cat-dark:#374151;
+    --radius:8px;
+    color-scheme:light;
+  }
+  body.theme-items{--cat:#f59e0b; --cat-dark:#b45309}
+  body.theme-ai{--cat:#06b6d4; --cat-dark:#0e7490}
+  body.theme-games{--cat:#ec4899; --cat-dark:#be185d}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,-apple-system,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+  a{color:#1d4ed8;text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  ::selection{background:#111827;color:#fff}
+  /* ---------- HEADER (dark news bar) ---------- */
+  .site-head{position:sticky;top:0;z-index:30;display:flex;gap:18px;align-items:center;background:#111827;color:#fff;margin:0 -20px;padding:14px 20px}
+  .brand{font-weight:900;font-size:1.25rem;letter-spacing:.04em;text-decoration:none;color:#fff}
+  .brand small{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#fbbf24;margin-left:9px}
+  .site-head nav{margin-left:auto;display:flex;gap:20px}
+  .site-head nav a{font-size:.95rem;font-weight:700;text-decoration:none;color:#e5e7eb}
+  .site-head nav a:hover{color:#fff;text-decoration:underline}
+  /* ---------- HERO / ARTICLE HEAD ---------- */
+  .hero{padding:30px 0 6px}
+  .meta-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .meta-bar time{font-size:.95rem;font-weight:700;color:var(--muted)}
+  .cat{display:inline-block;min-width:92px;text-align:center;padding:5px 12px;border-radius:5px;color:#fff;font-size:.85rem;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+  .cat-items{background:#f59e0b}
+  .cat-ai{background:#06b6d4}
+  .cat-games{background:#ec4899}
+  .cat-news{background:#374151}
+  h1{font-weight:900;font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.45;margin:16px 0 12px;letter-spacing:.02em}
+  .lead{max-width:760px;color:var(--muted);font-size:1.02rem;margin:0;line-height:1.95}
+  .lead strong{color:var(--ink)}
+  .pr-note{margin-top:18px;border:1px solid var(--line);border-left:6px solid var(--cat);border-radius:var(--radius);background:var(--surface);padding:10px 16px;font-size:.9rem;font-weight:700;color:var(--ink);max-width:760px}
+  /* ---------- ARTICLE LIST (news rows) ---------- */
+  .list-head{margin-top:34px;background:#111827;color:#fff;font-weight:800;font-size:1rem;padding:9px 14px;border-radius:6px 6px 0 0}
+  .postlist{border:1px solid var(--line);border-top:none;border-radius:0 0 6px 6px;overflow:hidden}
+  .postrow{display:flex;gap:14px;align-items:flex-start;padding:16px 14px;border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ink)}
+  .postrow:last-child{border-bottom:none}
+  .postrow:hover{background:var(--surface);text-decoration:none}
+  .postrow .pmain{flex:1 1 auto;min-width:0}
+  .postrow .ptitle{display:block;font-size:1.12rem;font-weight:800;line-height:1.55;color:var(--ink)}
+  .postrow:hover .ptitle{color:#1d4ed8;text-decoration:underline}
+  .postrow .pdesc{display:block;font-size:.92rem;font-weight:400;color:var(--muted);margin-top:4px;line-height:1.75}
+  .postrow time{flex:0 0 auto;font-size:.88rem;font-weight:700;color:var(--muted);padding-top:5px;white-space:nowrap}
+  /* ---------- ARTICLE BODY ---------- */
+  article{max-width:800px}
+  .toc{margin-top:30px;border:2px solid var(--ink);border-radius:var(--radius);padding:16px 20px 10px;background:var(--surface)}
+  .toc h2{font-size:1rem;letter-spacing:.08em;margin:0 0 8px;font-weight:900;color:var(--ink)}
+  .toc ol{margin:0;padding-left:1.4em}
+  .toc li{margin:6px 0;font-size:.98rem}
+  article section{margin-top:44px}
+  article h2{font-size:clamp(1.25rem,3.2vw,1.55rem);font-weight:900;letter-spacing:.02em;border-left:7px solid var(--cat);background:var(--surface);padding:10px 14px;margin:0 0 16px;line-height:1.5;border-radius:0 6px 6px 0}
+  article p{margin:0 0 16px;font-size:1rem;line-height:2}
+  article ul{margin:0 0 16px;padding-left:1.3em}
+  article li{margin:7px 0;font-size:.98rem;line-height:1.9}
+  .itemrow{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px 20px;margin:18px 0}
+  .itemrow .iname{font-weight:700;line-height:1.6}
+  .itemrow .iview{white-space:nowrap;font-weight:800;text-decoration:none;color:var(--cat-dark)}
+  .itemrow .iview:hover{text-decoration:underline}
+  .related{margin-top:52px;border-top:2px solid var(--ink);padding-top:18px}
+  .related h2{border-left:none;background:none;font-size:1.1rem;padding:0}
+  .related ul{list-style:none;padding:0;margin:0}
+  .related li{border-bottom:1px solid var(--line-soft);padding:10px 0;margin:0}
+  /* ---------- AD (忍者AdMax 記事内バナー 300x250) ---------- */
+  .ad-box{margin:28px 0;text-align:center}
+  .ad-box .ad-label{display:block;font-size:.72rem;letter-spacing:.18em;color:var(--muted);margin-bottom:6px}
+  .ad-box script{display:inline-block}
+  .ad-box{max-width:100%;overflow:hidden}
+  .ad-box ins,.ad-box iframe,.ad-box img{max-width:100%}
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:18px;color:var(--muted);font-size:.9rem;line-height:1.9}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+  footer a{font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:640px){
+    .postrow{flex-wrap:wrap;gap:8px}
+    .postrow .cat{min-width:84px}
+    .postrow time{padding-top:0}
+    .postrow .pmain{flex:1 1 100%;order:3}
+    .itemrow{flex-direction:column;align-items:flex-start;gap:8px}
+    .site-head{flex-wrap:wrap;gap:8px}
+  }
+</style>
+</head>
+<body class="theme-ai">
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="./index.html">AILight<small>Blog</small></a>
+    <nav>
+      <a href="../index.html">会社紹介・事業内容</a>
+      <a href="./index.html">ブログ</a>
+    </nav>
+  </header>
+
+  <div class="hero fade">
+    <div class="meta-bar"><span class="cat cat-ai">AI制作</span><time datetime="2026-12-22">2026年12月22日</time></div>
+    <h1>AIイラスト制作の流れを全公開｜企画から投稿までの工程紹介</h1>
+    <p class="lead">AILightのAIイラストは、<strong>トレンド調査から投稿・運用まで6つの工程</strong>を1日2回の生成サイクルで回しています。この記事では、その制作の流れを一次情報としてそのまま紹介します。</p>
+    <p class="pr-note">本ページはプロモーションが含まれています</p>
+  </div>
+  <article class="fade2">
+    <div class="toc">
+      <h2>目次 — Contents</h2>
+      <ol>
+        <li>AILightのAIイラスト制作体制</li>
+        <li>工程1：トレンド調査</li>
+        <li>工程2：テーマ・企画</li>
+        <li>工程3：イラスト生成</li>
+        <li>工程4：選定・仕上げ</li>
+        <li>工程5：投稿文作成と工程6：投稿・運用</li>
+        <li>動画・ゲーム・noteへ広がる制作ライン</li>
+        <li>まとめ</li>
+      </ol>
+    </div>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+    <section>
+      <h2>AILightのAIイラスト制作体制</h2>
+      <p>AILightは、AIエージェントと協働してコンテンツを作る制作会社です。AIイラストの制作は「トレンド調査 → テーマ・企画 → イラスト生成 → 選定・仕上げ → 投稿文作成 → 投稿・運用」という6部門の流れで進みます。生成は毎日2回、朝（夜の投稿用）と夜（翌朝の投稿用）に行い、完成したイラストと投稿文はX（@AILight0719）への投稿に使われます。</p>
+      <p>制作会社の体制全体や実績は<a href="../index.html">AILightトップページ</a>にまとめています。この記事では、その中でもAIイラストの工程に絞って順番に説明します。</p>
+    </section>
+    <section>
+      <h2>工程1：トレンド調査</h2>
+      <p>最初に行うのは、Xで注目を集めているAIイラストの傾向調査です。季節のモチーフ、衣装、配色、構図といった要素を拾い上げ、「今どんな表現が伸びているか」を把握します。調査で得た傾向は次の企画工程への入力になり、行き当たりばったりで生成しないための土台になります。</p>
+      <p>たとえば冬の時期であれば、雪景色やクリスマスといった季節要素と、鮮やかなアニメ塗り・縦長の構図・人物を大きめに置く構成が組み合わさる傾向が見られます。こうした観察を毎日積み重ねることが、企画の精度を上げます。</p>
+    </section>
+    <section>
+      <h2>工程2：テーマ・企画</h2>
+      <p>調査結果をもとに、その回に生成するイラストのテーマを決めます。キャラクターの髪型や衣装、舞台となる場所、小物といった要素を具体的に組み立て、「黒髪ロングの巫女と雪の神社」のような一枚の絵として成立する企画に落とし込みます。</p>
+      <p>企画の段階で要素を言語化しておくことが重要です。生成工程ではこの企画文がそのまま指示になるため、曖昧な企画は曖昧な絵に直結します。逆に、季節・場所・小物まで決まった企画は、生成後の選定でも判断がぶれません。</p>
+    </section>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+    <section>
+      <h2>工程3：イラスト生成</h2>
+      <p>企画をもとにAIでイラストを生成します。生成は1日2回、朝と夜の決まったタイミングで行い、それぞれ夜の投稿用・翌朝の投稿用に充てます。同じ企画でも生成ごとに表情や構図の差が出るため、複数枚を生成して次工程の選定に回すのが基本です。</p>
+      <p>生成したイラストは制作会社の案件として登録され、進捗が管理されます。どの企画で何を生成したかが記録に残るため、後から傾向を振り返って企画に活かすこともできます。</p>
+    </section>
+    <section>
+      <h2>工程4：選定・仕上げ</h2>
+      <p>生成された複数枚の中から、企画に最も合う1枚を選びます。顔や手の崩れがないか、衣装や小物が企画どおりか、全体の色調がテーマに合っているかを確認し、必要に応じて仕上げを行います。選定の基準は「企画文と並べて見たときに、意図がそのまま伝わるか」です。</p>
+      <p>この工程を省いて生成した順に投稿すると、品質のばらつきがそのまま表に出てしまいます。毎日投稿を続けるうえで、選定は生成と同じくらい重要な工程です。</p>
+    </section>
+    <section>
+      <h2>工程5：投稿文作成と工程6：投稿・運用</h2>
+      <p>選んだイラストには、短い挨拶文とハッシュタグ（#AIイラスト等）を組み合わせた投稿文を作成します。投稿文はイラストとセットで用意され、Xの予約投稿で朝・夜の決まった時刻に投稿されます。投稿後は予約状況や投稿済みかどうかを管理し、次の企画の参考にします。</p>
+      <p>制作に使う道具については<a href="./recommended-items.html">制作の現場で使うおすすめアイテム5選｜AILight厳選</a>でも紹介しています。工程を回し続けるための環境づくりも、制作の一部です。</p>
+    </section>
+    <section>
+      <h2>動画・ゲーム・noteへ広がる制作ライン</h2>
+      <p>同じ「企画 → 制作 → 選定 → 公開」という考え方は、AILightの他の制作ラインにも共通しています。動画はリサーチからアップロード・収益まで、ゲームは企画からリリース・運営まで、noteは完成稿の執筆から販売まで、それぞれ部門を分けて一貫して手がけています。</p>
+      <p>ゲームについては、完成した作品をブラウザで遊べる形で無料公開しています。<a href="./our-games.html">自作ゲーム5本を無料公開中｜ブラウザで遊べるAILight作品</a>で5本まとめて紹介しているので、ぜひ触ってみてください。</p>
+    </section>
+    <section>
+      <h2>まとめ</h2>
+      <p>AILightのAIイラスト制作は、トレンド調査・テーマ企画・生成・選定仕上げ・投稿文作成・投稿運用の6工程を、1日2回のサイクルで回す仕組みです。生成そのものよりも、その前後の工程を毎日欠かさず回すことが、安定した投稿と品質につながっています。その他の記事は<a href="./index.html">ブログトップ</a>からご覧いただけます。</p>
+    </section>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+  </article>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">AILight トップ</a>
+      <a href="./index.html">ブログトップ</a>
+    </div>
+    <p>Amazonのアソシエイトとして、AILightは適格販売により収入を得ています。</p>
+    <p>AILight（アイライト）ブログ — AIイラスト・動画・ゲーム・noteの制作記録とおすすめアイテム。</p>
+  </footer>
+</div>
+</body>
+</html>

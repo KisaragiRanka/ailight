@@ -45,6 +45,11 @@
   .co-hero{padding:56px 0 8px}
   .logo-plate{display:block;margin-top:30px;max-width:500px}
   .logo-plate img{display:block;width:100%;height:auto}
+  /* ダークモード時：ロゴ（黒文字の透過PNG）が濃色背景に沈まないよう、濃色プレート＋反転で明色表示にする */
+  @media (prefers-color-scheme: dark){
+    .logo-plate{background:#171613;padding:18px 20px}
+    .logo-plate img{filter:invert(1)}
+  }
   .co-hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Shippori Mincho B1",Georgia,serif;font-weight:600;font-size:clamp(2.6rem,8vw,4.4rem);line-height:1.2;margin:26px 0 6px;letter-spacing:.04em}
   .co-reading{font-size:.82rem;font-weight:500;letter-spacing:.42em;color:var(--muted);margin:0}
   .co-lead{max-width:700px;font-size:1.02rem;margin:26px 0 0;line-height:2;color:var(--ink)}

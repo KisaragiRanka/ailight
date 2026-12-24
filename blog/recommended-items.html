@@ -115,6 +115,54 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   }
+
+  /* ===== UX COMPONENTS + LIQUID GLASS (2026-12-24) =====
+     Patterns: Preline UI (Scroll Indicator / Scrollspy / Progress ring),
+     Scrolltide (Sunlens row lens / Glow Ring), HyperUI (Blog Cards hover),
+     affectUI (Badge with pulsing live dot),
+     Liquid Glass UI (backdrop blur+saturate, SVG feTurbulence/feDisplacementMap
+     refraction on backdrop, moving sheen). Fallbacks keep the plain look. */
+  .read-progress{position:fixed;top:0;left:0;z-index:80;width:100%;height:4px;background:linear-gradient(90deg,var(--cat),var(--cat-dark));transform:scaleX(0);transform-origin:0 50%}
+  .site-head{overflow:hidden}
+  .site-head>*{position:relative;z-index:1}
+  .site-head::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.13) 50%,transparent 68%);transform:translateX(-130%);animation:lg-sheen 10s ease-in-out infinite;pointer-events:none}
+  @keyframes lg-sheen{0%,55%{transform:translateX(-130%)}90%,100%{transform:translateX(130%)}}
+  @supports (backdrop-filter:blur(12px)){
+    .site-head{background:rgba(17,24,39,.86);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
+  }
+  .glass{background:rgba(248,250,252,.58);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(17,24,39,.12),inset 0 1px 0 rgba(255,255,255,.85)}
+  @supports (backdrop-filter:blur(10px)){
+    .glass{backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%)}
+    .glass-refract{backdrop-filter:url(#lg-refract) blur(6px) saturate(160%)}
+  }
+  .toc{background:rgba(248,250,252,.66);box-shadow:0 8px 32px rgba(17,24,39,.10),inset 0 1px 0 rgba(255,255,255,.85)}
+  @supports (backdrop-filter:blur(10px)){
+    .toc{backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)}
+  }
+  .toc li a{border-left:3px solid transparent;padding-left:var(--space-2);transition:background .25s ease,border-color .25s ease,color .25s ease}
+  .toc li a:hover{background:rgba(255,255,255,.55);text-decoration:none}
+  .toc li a.spy-active{border-left-color:var(--cat);background:rgba(255,255,255,.6);color:var(--cat-dark);font-weight:900}
+  body.reveal-ready article section,body.reveal-ready .postrow{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease,background .2s ease}
+  body.reveal-ready article section.reveal-in,body.reveal-ready .postrow.reveal-in{opacity:1;transform:none}
+  .postrow{position:relative}
+  .postrow::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.8),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+  .postrow:hover::before{opacity:1}
+  .postrow>*{position:relative}
+  .new-badge{display:inline-flex;align-items:center;gap:6px;background:#b91c1c;color:#fff;font-size:.75rem;font-weight:900;letter-spacing:.08em;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:2px}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:live-pulse 1.6s ease-in-out infinite}
+  @keyframes live-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 5px rgba(255,255,255,0)}}
+  .share-bar{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;max-width:800px;margin-top:var(--space-12);border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
+  .share-label{font-weight:900;font-size:.875rem}
+  .share-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-4);border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.65);color:var(--ink);font-weight:800;font-size:.875rem;cursor:pointer;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+  .share-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,24,39,.16);text-decoration:none}
+  .copy-done{font-size:.875rem;font-weight:700;color:var(--cat-dark)}
+  .to-top{position:fixed;right:16px;bottom:16px;z-index:70;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-family:inherit;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
+  .to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .to-top.show:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(17,24,39,.2),inset 0 1px 0 rgba(255,255,255,.85)}
+  .to-top svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .to-top .ring-bg{fill:none;stroke:rgba(17,24,39,.14);stroke-width:3}
+  .to-top .ring-fg{fill:none;stroke:var(--cat-dark);stroke-width:3;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+  .to-top-arrow{font-size:1.25rem;font-weight:900;line-height:1}
 </style>
 </head>
 <body class="theme-items">
@@ -187,6 +235,8 @@
     <div class="ad-box"><span class="ad-label">広告</span>
     <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
   </div>
+  
+    <div class="share-bar glass"><span class="share-label">この記事をシェア</span><a class="share-btn" href="https://twitter.com/intent/tweet?text=%E5%88%B6%E4%BD%9C%E3%81%AE%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%86%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A05%E9%81%B8%EF%BD%9CAILight%E5%8E%B3%E9%81%B8%EF%BD%9CAILight%E3%83%96%E3%83%AD%E3%82%B0&url=https%3A%2F%2Fkisaragiranka.github.io%2Failight%2Fblog%2Frecommended-items.html" target="_blank" rel="noopener">Xでシェア</a><button class="share-btn" type="button" data-copy-link="https://kisaragiranka.github.io/ailight/blog/recommended-items.html">リンクをコピー</button><span class="copy-done" role="status" aria-live="polite"></span></div>
   </article>
 
   <footer>
@@ -199,5 +249,104 @@
     <p>AILight（アイライト）ブログ — AIイラスト・動画・ゲーム・noteの制作記録とおすすめアイテム。</p>
   </footer>
 </div>
+
+<div class="read-progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="lg-refract" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs></svg>
+<button type="button" id="toTop" class="to-top glass glass-refract" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" cx="24" cy="24" r="20"/></svg><span class="to-top-arrow" aria-hidden="true">↑</span></button>
+<script>
+(function(){
+  var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = document.documentElement;
+  /* Reading progress bar + back-to-top ring (Preline Scroll Indicator style) */
+  var bar = document.querySelector('.read-progress');
+  var btn = document.getElementById('toTop');
+  var ring = btn ? btn.querySelector('.ring-fg') : null;
+  var CIRC = 125.66;
+  function onScroll(){
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p + ')';
+    if (ring) ring.style.strokeDashoffset = (CIRC * (1 - p)).toFixed(2);
+    if (btn) btn.classList.toggle('show', doc.scrollTop > 400);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (btn) btn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: REDUCE ? 'auto' : 'smooth'});
+  });
+  /* TOC: linkify items + scrollspy (Preline Scrollspy style) */
+  var tocItems = document.querySelectorAll('.toc ol li');
+  var sections = document.querySelectorAll('article section');
+  if (tocItems.length && tocItems.length === sections.length) {
+    var links = [];
+    tocItems.forEach(function(li, i){
+      var id = 'sec-' + (i + 1);
+      sections[i].id = id;
+      var a = document.createElement('a');
+      a.href = '#' + id;
+      a.textContent = li.textContent.trim();
+      li.textContent = '';
+      li.appendChild(a);
+      links.push(a);
+    });
+    if ('IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) {
+            links.forEach(function(l){
+              l.classList.toggle('spy-active', l.getAttribute('href') === '#' + e.target.id);
+            });
+          }
+        });
+      }, {rootMargin: '-25% 0px -65% 0px'});
+      sections.forEach(function(s){ spy.observe(s); });
+    }
+  }
+  /* Reveal on scroll for sections / list rows (skipped with reduced motion) */
+  var revealTargets = document.querySelectorAll('article section, .postrow');
+  if (!REDUCE && 'IntersectionObserver' in window && revealTargets.length) {
+    document.body.classList.add('reveal-ready');
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('reveal-in'); ro.unobserve(e.target); }
+      });
+    }, {threshold: 0.06});
+    revealTargets.forEach(function(t){ ro.observe(t); });
+  }
+  /* List row lens highlight following the pointer (Scrolltide Sunlens style) */
+  if (window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.postrow').forEach(function(r){
+      r.addEventListener('pointermove', function(e){
+        var b = r.getBoundingClientRect();
+        r.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 100) + '%');
+        r.style.setProperty('--my', ((e.clientY - b.top) / b.height * 100) + '%');
+      });
+    });
+  }
+  /* Copy link button (Preline Copy Markup style) */
+  document.querySelectorAll('[data-copy-link]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var url = b.getAttribute('data-copy-link');
+      var done = b.parentElement.querySelector('.copy-done');
+      function ok(){ if (done) done.textContent = 'コピーしました'; }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
 </body>
 </html>

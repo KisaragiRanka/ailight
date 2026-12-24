@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>AILight（アイライト）｜会社紹介・事業内容</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,16 +14,10 @@
   body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   *{box-sizing:border-box}
   :root{
-    --bg:#f2efe8; --surface:#faf8f1; --surface2:#eae5d6; --ink:#141413; --muted:#6f6a5c; --line:#d8d2bf; --line-soft:#e3ddcc;
+    --bg:#f0e6d2; --surface:#faf3e3; --surface2:#e9dcbf; --ink:#141413; --muted:#6f6a5c; --line:#d8c9a3; --line-soft:#e6d9bc;
     --clay:#c6613f; --clay-ink:#a34d2f;
     --radius:3px;
-    color-scheme:light dark;
-  }
-  @media (prefers-color-scheme:dark){
-    :root{
-      --bg:#171613; --surface:#1f1e1a; --surface2:#29271f; --ink:#f2efe8; --muted:#a49c8b; --line:#3c392f; --line-soft:#2c2a24;
-      --clay:#d97e5b; --clay-ink:#e08e6d;
-    }
+    color-scheme:light;
   }
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,-apple-system,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
@@ -149,10 +143,10 @@
   .games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
   .game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:9px;transition:border-color .25s ease}
   .game:hover{border-color:var(--ink)}
-  .game.feature{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .game.feature .gmeta,.game.feature .gdesc{color:color-mix(in srgb,var(--bg) 68%,transparent)}
-  .game.feature .gtag{color:color-mix(in srgb,var(--bg) 60%,transparent)}
-  .game.feature h3 .sub{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+  .game.feature{grid-column:1/-1;background:var(--surface2);color:var(--ink);border-color:var(--line)}
+  .game.feature .gmeta,.game.feature .gdesc{color:var(--muted)}
+  .game.feature .gtag{color:var(--muted)}
+  .game.feature h3 .sub{color:var(--muted)}
   .game h3{margin:2px 0 0;font-family:"Hiragino Mincho ProN","Yu Mincho","Shippori Mincho B1",Georgia,serif;font-size:1.22rem;font-weight:600;line-height:1.45}
   .game.feature h3{font-size:1.55rem}
   .gdesc{color:var(--muted);font-size:.9rem;margin:0;line-height:1.95}
@@ -160,7 +154,7 @@
   .glinks{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
   .gplay{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:var(--radius);padding:10px 20px;font-weight:700;font-size:.86rem;letter-spacing:.05em;text-decoration:none;min-height:42px;transition:opacity .2s ease}
   .gplay:hover{opacity:.82}
-  .game.feature .gplay{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+  .game.feature .gplay{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .gnote{font-size:.78rem;color:var(--muted);line-height:1.6}
   .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
   .sns-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:9px;transition:border-color .25s ease}

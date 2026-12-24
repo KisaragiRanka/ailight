@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI動画制作の工程を全公開｜台本・映像・音声の作り方を解説｜AILightブログ</title>
+<meta name="description" content="AILightのAI動画制作の工程を一次情報で紹介。リサーチ・企画・台本・映像生成・ナレーション・サムネイルまでの流れと、約40秒の縦型ショートを続ける工夫を解説します。" />
+<link rel="canonical" href="https://kisaragiranka.github.io/ailight/blog/ai-video-production-workflow.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AILightブログ" />
+<meta property="og:title" content="AI動画制作の工程を全公開｜台本・映像・音声の作り方を解説｜AILightブログ" />
+<meta property="og:description" content="AILightのAI動画制作の工程を一次情報で紹介。リサーチ・企画・台本・映像生成・ナレーション・サムネイルまでの流れと、約40秒の縦型ショートを続ける工夫を解説します。" />
+<meta property="og:url" content="https://kisaragiranka.github.io/ailight/blog/ai-video-production-workflow.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#F0E6D2; --surface:#f8fafc; --surface2:#f1f5f9; --ink:#111827; --muted:#5b6472; --line:#d7dce3; --line-soft:#e7ebef;
+    --cat:#374151; --cat-dark:#374151;
+    --radius:8px;
+    color-scheme:light;
+  }
+  body.theme-items{--cat:#f59e0b; --cat-dark:#b45309}
+  body.theme-ai{--cat:#06b6d4; --cat-dark:#0e7490}
+  body.theme-games{--cat:#ec4899; --cat-dark:#be185d}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,-apple-system,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+  a{color:#1d4ed8;text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  ::selection{background:#111827;color:#fff}
+  /* ---------- HEADER (dark news bar) ---------- */
+  .site-head{position:sticky;top:0;z-index:30;display:flex;gap:18px;align-items:center;background:#111827;color:#fff;margin:0 -20px;padding:14px 20px}
+  .brand{font-weight:900;font-size:1.25rem;letter-spacing:.04em;text-decoration:none;color:#fff}
+  .brand small{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#fbbf24;margin-left:9px}
+  .site-head nav{margin-left:auto;display:flex;gap:20px}
+  .site-head nav a{font-size:.95rem;font-weight:700;text-decoration:none;color:#e5e7eb}
+  .site-head nav a:hover{color:#fff;text-decoration:underline}
+  /* ---------- HERO / ARTICLE HEAD ---------- */
+  .hero{padding:30px 0 6px}
+  .meta-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .meta-bar time{font-size:.95rem;font-weight:700;color:var(--muted)}
+  .cat{display:inline-block;min-width:92px;text-align:center;padding:5px 12px;border-radius:5px;color:#fff;font-size:.85rem;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+  .cat-items{background:#f59e0b}
+  .cat-ai{background:#06b6d4}
+  .cat-games{background:#ec4899}
+  .cat-news{background:#374151}
+  h1{font-weight:900;font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.45;margin:16px 0 12px;letter-spacing:.02em}
+  .lead{max-width:760px;color:var(--muted);font-size:1.02rem;margin:0;line-height:1.95}
+  .lead strong{color:var(--ink)}
+  .pr-note{margin-top:18px;border:1px solid var(--line);border-left:6px solid var(--cat);border-radius:var(--radius);background:var(--surface);padding:10px 16px;font-size:.9rem;font-weight:700;color:var(--ink);max-width:760px}
+  /* ---------- ARTICLE LIST (news rows) ---------- */
+  .list-head{margin-top:34px;background:#111827;color:#fff;font-weight:800;font-size:1rem;padding:9px 14px;border-radius:6px 6px 0 0}
+  .postlist{border:1px solid var(--line);border-top:none;border-radius:0 0 6px 6px;overflow:hidden}
+  .postrow{display:flex;gap:14px;align-items:flex-start;padding:16px 14px;border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ink)}
+  .postrow:last-child{border-bottom:none}
+  .postrow:hover{background:var(--surface);text-decoration:none}
+  .postrow .pmain{flex:1 1 auto;min-width:0}
+  .postrow .ptitle{display:block;font-size:1.12rem;font-weight:800;line-height:1.55;color:var(--ink)}
+  .postrow:hover .ptitle{color:#1d4ed8;text-decoration:underline}
+  .postrow .pdesc{display:block;font-size:.92rem;font-weight:400;color:var(--muted);margin-top:4px;line-height:1.75}
+  .postrow time{flex:0 0 auto;font-size:.88rem;font-weight:700;color:var(--muted);padding-top:5px;white-space:nowrap}
+  /* ---------- ARTICLE BODY ---------- */
+  article{max-width:800px}
+  .toc{margin-top:30px;border:2px solid var(--ink);border-radius:var(--radius);padding:16px 20px 10px;background:var(--surface)}
+  .toc h2{font-size:1rem;letter-spacing:.08em;margin:0 0 8px;font-weight:900;color:var(--ink)}
+  .toc ol{margin:0;padding-left:1.4em}
+  .toc li{margin:6px 0;font-size:.98rem}
+  article section{margin-top:44px}
+  article h2{font-size:clamp(1.25rem,3.2vw,1.55rem);font-weight:900;letter-spacing:.02em;border-left:7px solid var(--cat);background:var(--surface);padding:10px 14px;margin:0 0 16px;line-height:1.5;border-radius:0 6px 6px 0}
+  article p{margin:0 0 16px;font-size:1rem;line-height:2}
+  article ul{margin:0 0 16px;padding-left:1.3em}
+  article li{margin:7px 0;font-size:.98rem;line-height:1.9}
+  .itemrow{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px 20px;margin:18px 0}
+  .itemrow .iname{font-weight:700;line-height:1.6}
+  .itemrow .iview{white-space:nowrap;font-weight:800;text-decoration:none;color:var(--cat-dark)}
+  .itemrow .iview:hover{text-decoration:underline}
+  .related{margin-top:52px;border-top:2px solid var(--ink);padding-top:18px}
+  .related h2{border-left:none;background:none;font-size:1.1rem;padding:0}
+  .related ul{list-style:none;padding:0;margin:0}
+  .related li{border-bottom:1px solid var(--line-soft);padding:10px 0;margin:0}
+  /* ---------- AD (忍者AdMax 記事内バナー 300x250) ---------- */
+  .ad-box{margin:28px 0;text-align:center}
+  .ad-box .ad-label{display:block;font-size:.72rem;letter-spacing:.18em;color:var(--muted);margin-bottom:6px}
+  .ad-box script{display:inline-block}
+  .ad-box{max-width:100%;overflow:hidden}
+  .ad-box ins,.ad-box iframe,.ad-box img{max-width:100%}
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:18px;color:var(--muted);font-size:.9rem;line-height:1.9}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+  footer a{font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:640px){
+    .postrow{flex-wrap:wrap;gap:8px}
+    .postrow .cat{min-width:84px}
+    .postrow time{padding-top:0}
+    .postrow .pmain{flex:1 1 100%;order:3}
+    .itemrow{flex-direction:column;align-items:flex-start;gap:8px}
+    .site-head{flex-wrap:wrap;gap:8px}
+  }
+</style>
+</head>
+<body class="theme-ai">
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="./index.html">AILight<small>Blog</small></a>
+    <nav>
+      <a href="../index.html">会社紹介・事業内容</a>
+      <a href="./index.html">ブログ</a>
+    </nav>
+  </header>
+
+  <div class="hero fade">
+    <div class="meta-bar"><span class="cat cat-ai">AI制作</span><time datetime="2026-12-24">2026年12月24日</time></div>
+    <h1>AI動画制作の工程を全公開｜台本・映像・音声の作り方を解説</h1>
+    <p class="lead">AILightの動画制作は、<strong>リサーチからアップロードまで部門を分けた工程</strong>で進めています。この記事では、YouTube「卵かけ7番」の縦型ショートを例に、台本・映像・音声の作り方を一次情報として紹介します。</p>
+    <p class="pr-note">本ページはプロモーションが含まれています</p>
+  </div>
+  <article class="fade2">
+    <div class="toc">
+      <h2>目次 — Contents</h2>
+      <ol>
+        <li>AILightの動画制作体制</li>
+        <li>工程1：リサーチと企画</li>
+        <li>工程2：台本づくり</li>
+        <li>工程3：映像生成と再現実験スタイル</li>
+        <li>工程4：ナレーションとBGM</li>
+        <li>工程5：サムネイル・タイトルと社長確認</li>
+        <li>まとめ</li>
+      </ol>
+    </div>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+    <section>
+      <h2>AILightの動画制作体制</h2>
+      <p>AILightの動画制作会社では、「リサーチ → 企画 → 台本 → 動画作成 → サムネ・タイトル → アップロード・収益」という流れで案件を進めます。1本の動画を思いつきで作るのではなく、工程ごとに担当と判断基準を分けることで、毎日制作を続けても品質がぶれないようにしています。</p>
+      <p>この考え方はAIイラストとも共通です。イラスト側の6工程は<a href="./ai-illustration-workflow.html">AIイラスト制作の流れを全公開｜企画から投稿までの工程紹介</a>で紹介しました。動画ではそこに「台本」と「音声」が加わり、時間の流れを持つ作品として組み立てる点が大きく違います。</p>
+    </section>
+    <section>
+      <h2>工程1：リサーチと企画</h2>
+      <p>最初の工程はリサーチです。YouTubeで伸びているショートのテーマや見せ方を確認し、前日までの自チャンネルの再生の伸びと合わせて、「次に作るべき題材」を決めます。毎晩のアナリティクスで最も伸びた動画を確認する習慣が、この工程の土台になっています。</p>
+      <p>企画では「もしも○○だったら？」という問いを1本の柱にします。重力が半分になる、海が全部甘くなる、地球の自転が止まる——条件を1つだけ変えることで、視聴者が最初の数秒で状況を理解でき、結末への興味が続きます。条件を盛り込みすぎないことが、約40秒のショートでは特に重要です。公開済み動画の歩みは<a href="./youtube-tamagokake-published.html">YouTube「卵かけ7番」の公開動画｜もしも系ショートの歩み</a>にまとめています。</p>
+    </section>
+    <section>
+      <h2>工程2：台本づくり</h2>
+      <p>企画が決まったら台本を作ります。縦型ショートの標準は約40秒で、冒頭で問いを提示し、中盤で変化を見せ、最後にオチや余韻で締める構成が基本です。ナレーションの文章量もこの段階で決まるため、長すぎる説明は削り、映像で見せられる部分は映像に任せます。</p>
+      <p>台本の段階でタイトル案も一緒に考えます。画面上部に表示するタイトルがそのまま視聴者の第一印象になるため、「何が起きる動画か」が一目で伝わる言葉を選ぶことが、台本づくりの一部になっています。</p>
+    </section>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+    <section>
+      <h2>工程3：映像生成と再現実験スタイル</h2>
+      <p>映像は、シンプルなローポリ3DCGで作る「再現実験」スタイルが標準です。フラットな色面で、顔の描き込みが少ない人形風のキャラクターを使うことで、題材が変わってもチャンネル全体の見た目が統一されます。写実に寄せすぎない分、非現実的な「もしも」の世界も自然に受け入れてもらえます。</p>
+      <p>案件によって参考画像が添えられる場合は、制作前に必ず開いて企画へ反映し、どう使ったかを記録に残します。開けない画像を黙って無視せず、保留として扱うことも、工程の一部として決めています。</p>
+    </section>
+    <section>
+      <h2>工程4：ナレーションとBGM</h2>
+      <p>音声は、自社TTSによる日本語ナレーションが既定です。現在の標準は男性音声で、テンポは速めに設定しています。短い動画では、ゆったりした読み上げだと情報が間延びしてしまうため、映像の切り替わりに合う速さが大切です。声の印象を固定することで、シリーズを通して聞いても違和感がありません。</p>
+      <p>BGMはナレーションを邪魔しない音量で合わせ、字幕は画面下部に表示します。上部にタイトル、下部に字幕という配置を全動画で統一しているため、視聴者はどの動画から見ても迷わず内容を追えます。</p>
+    </section>
+    <section>
+      <h2>工程5：サムネイル・タイトルと社長確認</h2>
+      <p>映像と音声が揃ったら、サムネイルとタイトルを仕上げます。その後、社長の確認が済んだ動画だけが公開対象になります。確認は制作のついでに行わず、必ず最後の工程として独立させている点が、AILightの3つの制作会社に共通するルールです。</p>
+      <p>公開スケジュールは、平日は19時に1本、土日祝日は18時と22時に1本ずつです。確認済みの動画を決まった順番で自動投稿することで、公開の抜けや順番の入れ替わりを防いでいます。企画を案件化してから完成稿まで止めない流れは、note販売でも同じ考え方で運用しており、<a href="./note-sales-guide.html">note販売の始め方を公開｜完成稿を毎日1本届ける仕組み</a>で紹介しています。</p>
+    </section>
+    <section>
+      <h2>まとめ</h2>
+      <p>AILightのAI動画制作は、リサーチ・企画・台本・映像生成・ナレーション・サムネイルと確認という工程を分け、形式を固定することで、約40秒の縦型ショートを毎日作り続けられる仕組みにしています。生成の速さだけでなく、前後の工程を欠かさないことが継続の鍵です。動画以外の作品は<a href="./our-games.html">自作ゲーム5本を無料公開中｜ブラウザで遊べるAILight作品</a>でも紹介しています。その他の記事は<a href="./index.html">ブログトップ</a>からご覧いただけます。</p>
+    </section>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+  </article>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">AILight トップ</a>
+      <a href="./index.html">ブログトップ</a>
+      <a href="./privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>Amazonのアソシエイトとして、AILightは適格販売により収入を得ています。</p>
+    <p>AILight（アイライト）ブログ — AIイラスト・動画・ゲーム・noteの制作記録とおすすめアイテム。</p>
+  </footer>
+</div>
+</body>
+</html>

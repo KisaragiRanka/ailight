@@ -11,11 +11,11 @@
         <title>サイトマップ｜AILightブログ</title>
         <style>
           body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;margin:0;background:#F0E6D2;color:#111827;}
-          header{background:#111827;color:#fff;padding:14px 16px;font-weight:700;font-size:18px;}
+          header{background:#111827;color:#fff;padding:12px 16px;font-weight:700;font-size:18px;}
           main{max-width:860px;margin:0 auto;padding:16px;}
-          p.note{color:#6b7280;font-size:13px;line-height:1.7;}
+          p.note{color:#5b6472;font-size:13px;line-height:1.7;}
           table{width:100%;border-collapse:collapse;margin-top:12px;}
-          th,td{border-bottom:1px solid #e5e7eb;padding:10px 8px;text-align:left;font-size:14px;vertical-align:top;}
+          th,td{border-bottom:1px solid #e5e7eb;padding:8px;text-align:left;font-size:14px;vertical-align:top;}
           th{background:#f9fafb;color:#374151;}
           a{color:#2563eb;text-decoration:none;word-break:break-all;}
           a:hover{text-decoration:underline;}

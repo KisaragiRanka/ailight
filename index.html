@@ -76,13 +76,13 @@
 
   /* hero line-by-line rise */
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-  .co-hero .date-chip,.hero .hero-top{animation:rise .9s ease both}
-  .co-hero .logo-plate{animation:rise .9s ease .12s both}
-  .co-hero h1,.hero h1{animation:rise .9s ease .1s both}
-  .hero h1 .thin{animation:rise .9s ease .32s both}
-  .co-hero .co-reading{animation:rise .9s ease .22s both}
-  .co-hero .co-lead,.hero .hero-lead{animation:rise .9s ease .45s both}
-  .co-hero .co-points,.hero .stats{animation:rise .9s ease .58s both}
+  .co-hero .date-chip,.hero .hero-top{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+  .co-hero .logo-plate{animation:rise .9s cubic-bezier(.22,1,.36,1) .12s both}
+  .co-hero h1,.hero h1{animation:rise .9s cubic-bezier(.22,1,.36,1) .1s both}
+  .hero h1 .thin{animation:rise .9s cubic-bezier(.22,1,.36,1) .32s both}
+  .co-hero .co-reading{animation:rise .9s cubic-bezier(.22,1,.36,1) .22s both}
+  .co-hero .co-lead,.hero .hero-lead{animation:rise .9s cubic-bezier(.22,1,.36,1) .45s both}
+  .co-hero .co-points,.hero .stats{animation:rise .9s cubic-bezier(.22,1,.36,1) .58s both}
 
   /* ---------- STATS (ruled, no cards) ---------- */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:48px 0 8px;border-top:1px solid var(--ink);padding-top:24px}
@@ -263,8 +263,8 @@
 
   /* ---------- MOTION (gentle fade only) ---------- */
   .reveal{opacity:0;transform:translateY(14px)}
-  .reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}
-  .view-pop{animation:rise .5s ease both}
+  .reveal.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+  .view-pop{animation:rise .5s cubic-bezier(.22,1,.36,1) both}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     .reveal{opacity:1;transform:none}
@@ -330,19 +330,19 @@
   }
 
   /* Buttons: gentle swell on hover/press (scale <= 1.02, soft spring, no bounce) */
-  .gplay,.nbtn,.sns-card .gobtn a,.gobtn button{transition:opacity .2s ease,transform .35s cubic-bezier(.22,1.2,.36,1)}
-  .cta-band button{transition:background .2s ease,border-color .2s ease,transform .35s cubic-bezier(.22,1.2,.36,1)}
-  .fbtn{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .35s cubic-bezier(.22,1.2,.36,1)}
+  .gplay,.nbtn,.sns-card .gobtn a,.gobtn button{transition:opacity .2s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+  .cta-band button{transition:background .2s ease,border-color .2s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+  .fbtn{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .35s cubic-bezier(.22,1,.36,1)}
   @media (hover:hover) and (pointer:fine){
     .gplay:hover,.nbtn:hover,.sns-card .gobtn a:hover,.gobtn button:hover,.cta-band button:hover,.fbtn:hover{transform:scale(1.02)}
   }
   .gplay:active,.nbtn:active,.sns-card .gobtn a:active,.gobtn button:active,.cta-band button:active,.fbtn:active{transform:scale(.99)}
 
   /* Underline that grows from the left (HyperUI 由来): clay line, text color unchanged */
-  .sec-note a,.watch,footer .links a{text-decoration:none;background-image:linear-gradient(var(--clay),var(--clay));background-repeat:no-repeat;background-size:0% 1px;background-position:0 100%;transition:background-size .35s ease}
+  .sec-note a,.watch,footer .links a{text-decoration:none;background-image:linear-gradient(var(--clay),var(--clay));background-repeat:no-repeat;background-size:0% 1px;background-position:0 100%;transition:background-size .35s cubic-bezier(.22,1,.36,1)}
   .sec-note a:hover,.sec-note a:focus-visible,.watch:hover,.watch:focus-visible,footer .links a:hover,footer .links a:focus-visible{background-size:100% 1px}
   .watch:hover,footer a:hover{text-decoration:none}
-  .amrow .amname{background-image:linear-gradient(var(--clay),var(--clay));background-repeat:no-repeat;background-size:0% 1px;background-position:0 100%;transition:background-size .35s ease}
+  .amrow .amname{background-image:linear-gradient(var(--clay),var(--clay));background-repeat:no-repeat;background-size:0% 1px;background-position:0 100%;transition:background-size .35s cubic-bezier(.22,1,.36,1)}
   .amrow:hover .amname,.amrow:focus-visible .amname{background-size:100% 1px;text-decoration:none}
 
   /* Agent Trail (affectUI 由来): quiet dot-and-line steps for 制作体制 */
@@ -358,15 +358,15 @@
   .acc-head{margin:0}
   .acc-btn{appearance:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;border:none;border-radius:0;padding:16px 4px;font:inherit;font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;min-height:var(--tap);text-align:left}
   .acc-btn:hover{color:var(--clay-ink)}
-  .acc-chev{flex:0 0 auto;width:10px;height:10px;margin-right:6px;border-right:1.5px solid var(--clay-ink);border-bottom:1.5px solid var(--clay-ink);transform:rotate(45deg);transition:transform .35s ease}
+  .acc-chev{flex:0 0 auto;width:10px;height:10px;margin-right:6px;border-right:1.5px solid var(--clay-ink);border-bottom:1.5px solid var(--clay-ink);transform:rotate(45deg);transition:transform .35s cubic-bezier(.22,1,.36,1)}
   .acc-btn[aria-expanded="true"] .acc-chev{transform:rotate(225deg)}
-  .acc-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s ease,visibility 0s linear .45s}
-  .acc-panel.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s ease}
+  .acc-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s}
+  .acc-panel.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
   .acc-inner{overflow:hidden;min-height:0}
   .acc-inner p{margin:0;padding:0 4px 20px;font-size:.9375rem;color:var(--muted);line-height:1.95;max-width:720px}
 
   /* Back to top (Float UI 由来): glass disc, thin shadow, safe-area aware */
-  #totop{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(250,243,227,.82);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(20,20,19,.12);transform:translateY(96px);pointer-events:none;transition:transform .45s cubic-bezier(.22,1.2,.36,1)}
+  #totop{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(250,243,227,.82);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(20,20,19,.12);transform:translateY(96px);pointer-events:none;transition:transform .45s cubic-bezier(.22,1,.36,1)}
   #totop::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(120% 90% at 30% 18%,rgba(255,255,255,.65),rgba(255,255,255,0) 55%);filter:url(#lg-refract);pointer-events:none}
   #totop svg{position:relative;display:block}
   #totop.show{transform:none;pointer-events:auto}
@@ -385,6 +385,42 @@
     #progress{display:none}
     #totop{transition:none}
   }
+
+  /* ---------- ICONS + BADGE DOTS + PAPER TEXTURE (2026-12-25 additions) ---------- */
+  /* Hugeicons-style stroke icons: decorative only, ink / deep-ink single color */
+  .ext-ic{flex:0 0 auto}
+  .amview{display:inline-flex;align-items:center;gap:6px}
+  .watch{gap:6px}
+  footer .links a{gap:6px}
+  .bizcard h3 .li{display:inline-block;vertical-align:-5px;margin-right:10px;color:var(--clay-ink)}
+  .sns-card .gobtn a svg{flex:0 0 auto}
+
+  /* Accordion chevron: smooth stroke SVG (replaces the border-drawn mark) */
+  .acc-chev{width:18px;height:18px;border:none;color:var(--clay-ink);transform:none;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .acc-btn[aria-expanded="true"] .acc-chev{transform:rotate(180deg)}
+
+  /* affectUI Badge pattern: leading status dot on existing status chips.
+     Wording, order and counts are unchanged; the dot is decorative. */
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#8a8474;flex:0 0 auto}
+  .badge.b-live::before{background:#2e7d46;animation:badge-pulse 2.6s ease-in-out infinite}
+  .badge.b-sched::before{background:var(--clay-ink)}
+  .badge.b-hold::before{background:var(--clay-ink)}
+  .badge.b-done::before{background:#8a8474}
+  @keyframes badge-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  /* Illustration card status (inside .imeta) gets the same leading dot */
+  .istat{white-space:nowrap}
+  .istat::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:2px;background:#8a8474}
+  .istat-live::before{background:#2e7d46;animation:badge-pulse 2.6s ease-in-out infinite}
+  .istat-wait::before{background:var(--clay-ink)}
+  .istat-mut::before{background:#8a8474}
+  @media (prefers-reduced-motion:reduce){
+    .badge.b-live::before,.istat-live::before{animation:none}
+  }
+
+  /* Paper grain (backgrounds.supply freebies idea, self-implemented):
+     SVG feTurbulence noise tiled over the beige at very low opacity.
+     No gradient, no color change; text and cards keep their own surfaces. */
+  body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -450,25 +486,25 @@
       <div class="biz">
         <article class="bizcard">
           <div class="gtags"><span class="gtag">動画制作</span><span class="gtag">YouTube</span></div>
-          <h3>YouTube動画制作<span class="sub">チャンネル「卵かけ7番」の運営</span></h3>
+          <h3><svg class="li" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M10.3 8.9l5.2 3.1-5.2 3.1z"/></svg>YouTube動画制作<span class="sub">チャンネル「卵かけ7番」の運営</span></h3>
           <p>縦型ショート約40秒の「もしも」シリーズを中心に、ローポリ3DCGの再現実験スタイルで毎日1本を公開。リサーチ→企画→台本→動画作成→サムネ・タイトル→公開・運営の6部門体制で制作しています。</p>
           <div class="gobtn"><button type="button" data-goto="video">動画の実績を見る →</button></div>
         </article>
         <article class="bizcard">
           <div class="gtags"><span class="gtag">ゲーム開発</span><span class="gtag">ブラウザゲーム</span></div>
-          <h3>ゲーム開発<span class="sub">そのまま遊べるゲームを制作・公開</span></h3>
+          <h3><svg class="li" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="8" width="19" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><path d="M15.8 11.2h.01M17.8 13.8h.01" stroke-width="2.6"/></svg>ゲーム開発<span class="sub">そのまま遊べるゲームを制作・公開</span></h3>
           <p>本格ダーツ「NEO DARTS RUSH」や歩数連動の「歩数タウン」など、ブラウザでそのまま遊べるゲームを開発。全5タイトルはGitHub Pagesでも公開しており、「事業内容紹介」タブの各ゲームのカードから公開ページへ飛べます。企画・リサーチからリリース・運営まで6部門の制作体制で作っています。</p>
           <div class="gobtn"><button type="button" data-goto="game">ゲームの実績を見る →</button></div>
         </article>
         <article class="bizcard">
           <div class="gtags"><span class="gtag">AIイラスト</span><span class="gtag">X</span></div>
-          <h3>AIイラスト制作<span class="sub">X @AILight0719 での発信</span></h3>
+          <h3><svg class="li" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.7"/><path d="M3.2 17.8L8.7 12.3l3 3 4.1-4.1 5 5"/></svg>AIイラスト制作<span class="sub">X @AILight0719 での発信</span></h3>
           <p>トレンド調査をもとに、季節感のある風景と少女をテーマにしたAIイラストを1日2回（朝・夜）生成。トレンド調査→テーマ・企画→生成→選定・仕上げ→投稿文作成→投稿・運用の流れで発信しています。</p>
           <div class="gobtn"><button type="button" data-goto="illust">イラストの実績を見る →</button></div>
         </article>
         <article class="bizcard">
           <div class="gtags"><span class="gtag">デジタルコンテンツ</span><span class="gtag">note</span></div>
-          <h3>note有料記事<span class="sub">「会社員のためのAIプロンプト見本帳」シリーズ</span></h3>
+          <h3><svg class="li" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.9 3.9a2.4 2.4 0 0 1 3.4 3.4L8 19.6l-4.3 1.1L4.8 16.4z"/><path d="M14.8 6l3.4 3.4"/></svg>note有料記事<span class="sub">「会社員のためのAIプロンプト見本帳」シリーズ</span></h3>
           <p>コピペで使えるプロンプト全文を収録した実用記事を企画・執筆し、noteで販売。業務別・Excel特化・会議ワークフローなど、テーマ別の見本帳を毎日1本ずつ公開しています。</p>
           <div class="gobtn"><button type="button" data-goto="note">noteの実績を見る →</button></div>
         </article>
@@ -493,19 +529,19 @@
       </div>
       <div class="acc">
         <div class="acc-item">
-          <h3 class="acc-head"><button type="button" class="acc-btn" id="acc-b1" aria-expanded="true" aria-controls="acc-p1">設立と歩み<span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <h3 class="acc-head"><button type="button" class="acc-btn" id="acc-b1" aria-expanded="true" aria-controls="acc-p1">設立と歩み<svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
           <div class="acc-panel open" id="acc-p1" role="region" aria-labelledby="acc-b1"><div class="acc-inner"><p>2025年7月に設立し、約1年半の間は複数人のAIイラスト技師の案件仲介者として活動してきました。そして2026年12月、本格始動。仲介事業で培った「AIイラストの現場感」が、いまの自社制作ラインの土台になっています。</p></div></div>
         </div>
         <div class="acc-item">
-          <h3 class="acc-head"><button type="button" class="acc-btn" id="acc-b2" aria-expanded="false" aria-controls="acc-p2">事業内容<span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <h3 class="acc-head"><button type="button" class="acc-btn" id="acc-b2" aria-expanded="false" aria-controls="acc-p2">事業内容<svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
           <div class="acc-panel" id="acc-p2" role="region" aria-labelledby="acc-b2" aria-hidden="true"><div class="acc-inner"><p>AIを活用した動画制作／ゲーム開発／AIイラスト制作／デジタルコンテンツ（note記事）の企画・制作・販売。AILightの事業は4つの制作ラインで構成されています。</p></div></div>
         </div>
         <div class="acc-item">
-          <h3 class="acc-head"><button type="button" class="acc-btn" id="acc-b3" aria-expanded="false" aria-controls="acc-p3">制作体制<span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <h3 class="acc-head"><button type="button" class="acc-btn" id="acc-b3" aria-expanded="false" aria-controls="acc-p3">制作体制<svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
           <div class="acc-panel" id="acc-p3" role="region" aria-labelledby="acc-b3" aria-hidden="true"><div class="acc-inner"><p>企画・制作・進行管理をAIエージェント「Muse」が担い、代表・如月 爛花が最終確認を行う制作体制です。すべての成果物は代表の確認を経てから公開されます。</p></div></div>
         </div>
         <div class="acc-item">
-          <h3 class="acc-head"><button type="button" class="acc-btn" id="acc-b4" aria-expanded="false" aria-controls="acc-p4">公開サイクル<span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <h3 class="acc-head"><button type="button" class="acc-btn" id="acc-b4" aria-expanded="false" aria-controls="acc-p4">公開サイクル<svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
           <div class="acc-panel" id="acc-p4" role="region" aria-labelledby="acc-b4" aria-hidden="true"><div class="acc-inner"><p>動画は毎日19:00に1本、イラストは1日2回、noteは毎日1本——継続的な発信を仕組み化しています。決まった時刻に毎日公開し、数値を記録して翌日の企画に反映しています。</p></div></div>
         </div>
       </div>
@@ -517,11 +553,11 @@
       </div>
       <p class="sec-note">AILightがおすすめするアイテムを、Amazonへのリンクでご紹介します。各リンクからAmazonの商品ページを新しいタブで開けます。</p>
       <div class="amlist">
-        <a class="amrow" href="https://amzn.to/4llyy00" target="_blank" rel="nofollow sponsored noopener"><span class="amname">Amazonベーシック USBフラッシュドライブ（デュアルサムドライブメモリスティック、USB-C／USB-Aポート付き）</span><span class="amview">Amazonで見る →</span></a>
-        <a class="amrow" href="https://amzn.to/3W08tcs" target="_blank" rel="nofollow sponsored noopener"><span class="amname">cocone クレイクリームシャンプー（オーガニック オールインワン はぐくみプラス）</span><span class="amview">Amazonで見る →</span></a>
-        <a class="amrow" href="https://amzn.to/4afVQxm" target="_blank" rel="nofollow sponsored noopener"><span class="amname">多重人格探偵サイコ 17（Kindle版／角川コミックス・エース、田島昭宇×大塚英志）</span><span class="amview">Amazonで見る →</span></a>
-        <a class="amrow" href="https://amzn.to/4afW0os" target="_blank" rel="nofollow sponsored noopener"><span class="amname">壽屋 KOTOBUKIYA ベラボット（プラモデル、全高約107mm ノンスケール）</span><span class="amview">Amazonで見る →</span></a>
-        <a class="amrow" href="https://amzn.to/4ua1KcP" target="_blank" rel="nofollow sponsored noopener"><span class="amname">Puente フェイクピアス ノンホールピアス（金属アレルギー対応、ブラック）</span><span class="amview">Amazonで見る →</span></a>
+        <a class="amrow" href="https://amzn.to/4llyy00" target="_blank" rel="nofollow sponsored noopener"><span class="amname">Amazonベーシック USBフラッシュドライブ（デュアルサムドライブメモリスティック、USB-C／USB-Aポート付き）</span><span class="amview">Amazonで見る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></span></a>
+        <a class="amrow" href="https://amzn.to/3W08tcs" target="_blank" rel="nofollow sponsored noopener"><span class="amname">cocone クレイクリームシャンプー（オーガニック オールインワン はぐくみプラス）</span><span class="amview">Amazonで見る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></span></a>
+        <a class="amrow" href="https://amzn.to/4afVQxm" target="_blank" rel="nofollow sponsored noopener"><span class="amname">多重人格探偵サイコ 17（Kindle版／角川コミックス・エース、田島昭宇×大塚英志）</span><span class="amview">Amazonで見る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></span></a>
+        <a class="amrow" href="https://amzn.to/4afW0os" target="_blank" rel="nofollow sponsored noopener"><span class="amname">壽屋 KOTOBUKIYA ベラボット（プラモデル、全高約107mm ノンスケール）</span><span class="amview">Amazonで見る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></span></a>
+        <a class="amrow" href="https://amzn.to/4ua1KcP" target="_blank" rel="nofollow sponsored noopener"><span class="amname">Puente フェイクピアス ノンホールピアス（金属アレルギー対応、ブラック）</span><span class="amview">Amazonで見る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></span></a>
       </div>
     </section>
 
@@ -581,58 +617,58 @@
     <div class="vgrid">
       <article class="vcard" data-title="そのAI、答えるだけ？Museは『やってくれる』AIだった Muse紹介">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/WBoz8FzrBAo" title="そのAI、答えるだけ？Museは『やってくれる』AIだった（YT-008）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-008</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">そのAI、答えるだけ？Museは『やってくれる』AIだった</div><div class="vmeta">2026/12/14 公開 ・ 特別編（シネマティックアニメ調・50秒） ・ 再生 <span class="views">9</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-008</span><span class="badge b-live">公開済み</span></div><div class="vtitle">そのAI、答えるだけ？Museは『やってくれる』AIだった</div><div class="vmeta">2026/12/14 公開 ・ 特別編（シネマティックアニメ調・50秒） ・ 再生 <span class="views">9</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも海が全部甘かったら">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/IQWAkgmenm8" title="もしも海が全部甘かったら（YT-003）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-003</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも海が全部甘かったら</div><div class="vmeta">2026/12/15 公開 ・ 再生 <span class="views">798</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-003</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしも海が全部甘かったら</div><div class="vmeta">2026/12/15 公開 ・ 再生 <span class="views">798</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/bXhStXj_7EI" title="もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら？（YT-004）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-004</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら？</div><div class="vmeta">2026/12/16 公開 ・ 全編ローポリ3DCGに統一して再制作したv2 ・ 再生 <span class="views">176</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-004</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしも大阪のおばちゃんvs岡山のおばちゃんが全面戦争したら？</div><div class="vmeta">2026/12/16 公開 ・ 全編ローポリ3DCGに統一して再制作したv2 ・ 再生 <span class="views">176</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも急に異世界に飛ばされて無双したら">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/0tcnOtRQbWg" title="もしも急に異世界に飛ばされて無双したら？（YT-005）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-005</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも急に異世界に飛ばされて無双したら？</div><div class="vmeta">2026/12/17 公開 ・ 再生 <span class="views">203</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-005</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしも急に異世界に飛ばされて無双したら？</div><div class="vmeta">2026/12/17 公開 ・ 再生 <span class="views">203</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら 歌うほど株価上昇">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/ydxVEG3z44w" title="もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら？【歌うほど株価上昇】（YT-006）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-006</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら？【歌うほど株価上昇】</div><div class="vmeta">2026/12/18 公開 ・ 再生 <span class="views">375</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-006</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしもカラオケで歌うと10秒ごとに日経平均が5%上がったら？【歌うほど株価上昇】</div><div class="vmeta">2026/12/18 公開 ・ 再生 <span class="views">375</span> 回</div></div>
       </article>
       <article class="vcard" data-title="ストリートで踊る彼女がかっこよすぎる">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/Wp_ZnydOGPk" title="ストリートで踊る彼女がかっこよすぎる（YT-007）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-007</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">ストリートで踊る彼女がかっこよすぎる</div><div class="vmeta">2026/12/19 公開 ・ ネオンの夜の街で踊るアニメ調ショート（40秒） ・ 再生 <span class="views">45</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-007</span><span class="badge b-live">公開済み</span></div><div class="vtitle">ストリートで踊る彼女がかっこよすぎる</div><div class="vmeta">2026/12/19 公開 ・ ネオンの夜の街で踊るアニメ調ショート（40秒） ・ 再生 <span class="views">45</span> 回</div></div>
       </article>
       <article class="vcard" data-title="ドパガキ大歓喜！気持ちいいが止まらない動画">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/pSWbQfhJbFc" title="ドパガキ大歓喜！気持ちいいが止まらない動画（YT-009）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-009</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">ドパガキ大歓喜！気持ちいいが止まらない動画</div><div class="vmeta">2026/12/20 公開 ・ BGMを168 BPMのチップチューンに差し替えたv2 ・ 再生 <span class="views">1,028</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-009</span><span class="badge b-live">公開済み</span></div><div class="vtitle">ドパガキ大歓喜！気持ちいいが止まらない動画</div><div class="vmeta">2026/12/20 公開 ・ BGMを168 BPMのチップチューンに差し替えたv2 ・ 再生 <span class="views">1,028</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも重力が逆になったら？生き残る必勝法とは？">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/DGmKawRDO2A" title="もしも重力が逆になったら？生き残る必勝法とは？（YT-010）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-010</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも重力が逆になったら？生き残る必勝法とは？</div><div class="vmeta">2026/12/20 公開 ・ 重力シリーズ続編 ・ 再生 <span class="views">1,082</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-010</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしも重力が逆になったら？生き残る必勝法とは？</div><div class="vmeta">2026/12/20 公開 ・ 重力シリーズ続編 ・ 再生 <span class="views">1,082</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも地球の自転が1日だけ止まったら">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/6vVxTweeBsk" title="もしも地球の自転が1日だけ止まったら？（YT-011）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-011</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも地球の自転が1日だけ止まったら？</div><div class="vmeta">2026/12/21 公開 ・ 再生 <span class="views">969</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-011</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしも地球の自転が1日だけ止まったら？</div><div class="vmeta">2026/12/21 公開 ・ 再生 <span class="views">969</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも重力が10秒だけ消えたら">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/ZJ1m1HprAeM" title="もしも重力が10秒だけ消えたら？（YT-012）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-012</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも重力が10秒だけ消えたら？</div><div class="vmeta">2026/12/22 公開 ・ 重力シリーズ第3弾 ・ 再生 <span class="views">43</span> 回</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-012</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしも重力が10秒だけ消えたら？</div><div class="vmeta">2026/12/22 公開 ・ 重力シリーズ第3弾 ・ 再生 <span class="views">43</span> 回</div></div>
       </article>
       <article class="vcard" data-title="もしも10秒ごとに別の場所へワープしたらどうなる">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/7_QPxZnUOXY" title="もしも10秒ごとに別の場所へワープしたらどうなる？（YT-013）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-013</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">もしも10秒ごとに別の場所へワープしたらどうなる？</div><div class="vmeta">2026/12/23 19:00 公開</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-013</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしも10秒ごとに別の場所へワープしたらどうなる？</div><div class="vmeta">2026/12/23 19:00 公開</div></div>
       </article>
       <article class="vcard" data-title="紫ボブ×丸眼鏡の彼女が街を撮る 15秒ファッションMV">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/JOXPfg8Q_kY" title="紫ボブ×丸眼鏡の彼女が街を撮る｜15秒ファッションMV（YT-014）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="vbody"><div class="vtop"><span class="vcode">YT-014</span><span class="badge b-live">● 公開済み</span></div><div class="vtitle">紫ボブ×丸眼鏡の彼女が街を撮る｜15秒ファッションMV</div><div class="vmeta">2026/12/24 19:00 公開 ・ 特別編：16:9通常動画・15秒・セルアニメ調・全10カット（ナレーションなし） ・ 同日20:11に縦型ショート版も公開（<a href="https://www.youtube.com/shorts/OBn6RP0posg" target="_blank" rel="noopener">ショート版を観る →</a>） ・ カスタムサムネイルは電話番号確認未完了のため未設定</div></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-014</span><span class="badge b-live">公開済み</span></div><div class="vtitle">紫ボブ×丸眼鏡の彼女が街を撮る｜15秒ファッションMV</div><div class="vmeta">2026/12/24 19:00 公開 ・ 特別編：16:9通常動画・15秒・セルアニメ調・全10カット（ナレーションなし） ・ 同日20:11に縦型ショート版も公開（<a href="https://www.youtube.com/shorts/OBn6RP0posg" target="_blank" rel="noopener">ショート版を観る →</a>） ・ カスタムサムネイルは電話番号確認未完了のため未設定</div></div>
       </article>
     </div>
 
     <div class="vlist" id="vlist">
       <!-- 公開済み（個別URLの記録がないためチャンネルへリンク） -->
-      <div class="vrow" data-title="もしも重力が半分になったら"><span class="vcode">YT-001</span><div><div class="vtitle">もしも重力が半分になったら</div><div class="vmeta">2026/12/12 公開 ・ 再生 <span class="views">1,546</span> 回（最多）</div></div><span class="vact"><span class="badge b-live">● 公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る →</a></span></div>
-      <div class="vrow" data-title="もしも恐竜が絶滅せずに現代にいたら"><span class="vcode">YT-002</span><div><div class="vtitle">もしも恐竜が絶滅せずに現代にいたら</div><div class="vmeta">2026/12/13 公開 ・ 再生 <span class="views">199</span> 回</div></div><span class="vact"><span class="badge b-live">● 公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る →</a></span></div>
+      <div class="vrow" data-title="もしも重力が半分になったら"><span class="vcode">YT-001</span><div><div class="vtitle">もしも重力が半分になったら</div><div class="vmeta">2026/12/12 公開 ・ 再生 <span class="views">1,546</span> 回（最多）</div></div><span class="vact"><span class="badge b-live">公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></span></div>
+      <div class="vrow" data-title="もしも恐竜が絶滅せずに現代にいたら"><span class="vcode">YT-002</span><div><div class="vtitle">もしも恐竜が絶滅せずに現代にいたら</div><div class="vmeta">2026/12/13 公開 ・ 再生 <span class="views">199</span> 回</div></div><span class="vact"><span class="badge b-live">公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></span></div>
       <!-- 公開予定（いずれも社長確認済み） -->
       <div class="vrow" data-title="もしも不死のカタツムリに一生追いかけられたら？逃げ切る必勝法とは？"><span class="vcode">YT-015</span><div><div class="vtitle">もしも不死のカタツムリに一生追いかけられたら？逃げ切る必勝法とは？</div><div class="vmeta">2026/12/25 公開予定（社長確認済み） ・ 距離バッジ 100m→30m→5m→封印</div></div><span class="badge b-sched">12/25 公開予定</span></div>
       <div class="vrow" data-title="もしも重力が10秒ごとに2倍になったら"><span class="vcode">YT-016</span><div><div class="vtitle">もしも重力が10秒ごとに2倍になったら？</div><div class="vmeta">2026/12/26 18:00 公開予定（社長確認済み） ・ 重力シリーズ第4弾（×2→×4→×8→×16）</div></div><span class="badge b-sched">12/26 18:00 公開予定</span></div>
@@ -671,35 +707,35 @@
         <h3>NEO DARTS RUSH<span class="sub">本格ダーツゲーム</span></h3>
         <p class="gdesc">501／701／Cricket対応。端末を渡し合うローカル2人対戦（LEG形式）と、スコア・マーク・コンボまで完全に巻き戻せる「1投取消」機能を搭載。ロジックテスト44件を通過した、最も長く育てているタイトルです。</p>
         <div class="gmeta">501 / 701 / CRICKET — 2P PASS &amp; PLAY — UNDO</div>
-        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/NeoDartsRushGame/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/NeoDartsRushGame/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="game" data-title="歩数タウン 歩数 まちづくり">
         <div class="gtags"><span class="gtag">GAME-002</span><span class="gtag">歩数連動</span></div>
         <h3>歩数タウン<span class="sub">歩くほど町が育つ、まちづくりゲーム</span></h3>
         <p class="gdesc">Apple Healthの歩数を連携し、1歩＝1TPとして建物を建てて町を発展させるゲーム。建物10種、区画は最大12列・60区画まで拡張可能。実データ移行時点では建物28件・人口49,200人・Lv.5に到達。</p>
         <div class="gmeta">APPLE HEALTH SYNC — TOWN BUILDING</div>
-        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/step-town/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a><span class="gnote">GitHub版は歩数手入力版です（スペース版の街とは連動しない別データ）</span></div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/step-town/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a><span class="gnote">GitHub版は歩数手入力版です（スペース版の街とは連動しない別データ）</span></div>
       </article>
       <article class="game" data-title="蒼波グランプリ ボートレース">
         <div class="gtags"><span class="gtag">GM-003</span><span class="gtag">3DCG</span></div>
         <h3>蒼波グランプリ<span class="sub">ボートレース・シミュレーター</span></h3>
         <p class="gdesc">6艇・舟券7種。オッズは全720通りの着順確率から払戻率75%で算出。3DCGレース表示、グレード開催（一般〜SG）、フライングや転覆の判定、実況まで入った本格仕様です。</p>
         <div class="gmeta">6 BOATS — 1R〜12R — VIRTUAL POINTS</div>
-        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/souhaku-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/souhaku-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="game" data-title="疾風グランプリ 競馬 3D">
         <div class="gtags"><span class="gtag">GM-005</span><span class="gtag">3DCG</span></div>
         <h3>疾風グランプリ<span class="sub">3D競馬 育成＆投票</span></h3>
         <p class="gdesc">3Dで描かれる競馬場を舞台に、馬の育成と投票を楽しむ競馬ゲーム。スタンドや電光掲示板、発走ゲートまで作り込んだレースシーンと、払戻金一覧・速度切替を備えています。</p>
         <div class="gmeta">3D HORSE RACING — BREEDING &amp; BETTING</div>
-        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/hayate-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/hayate-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="game" data-title="バイバイブロック ブロック崩し">
         <div class="gtags"><span class="gtag">GM-004</span></div>
         <h3>バイバイブロック<span class="sub">崩すたびに玉が2倍</span></h3>
         <p class="gdesc">ブロックを崩すたびにボールが2倍、残りブロックが4倍（上限120個）に増える、増殖系ブロック崩し。「バイバイモード」では増えたブロックが3/4に縮小し、ステージをクリア可能なバランスに調整しています。</p>
         <div class="gmeta">BREAKOUT — MULTIPLYING BALLS</div>
-        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/baibai-block/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+        <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/baibai-block/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
     </div>
   </section>
@@ -711,71 +747,71 @@
     </div>
     <p class="sec-note">Xアカウント <a href="https://x.com/AILight0719" target="_blank" rel="noopener">@AILight0719</a> 向けに、毎朝8:00（夜用）と毎晩19:00（翌朝用）の1日2回、トレンド調査をもとに生成しているAIイラスト。季節感のある風景と少女の組み合わせがテーマです。投稿はXの予約投稿で本人が行っています。各カードには、実際に投稿した（投稿予定の）文章の全文を掲載し、そのままコピーできるようにしています。</p>
     <div class="ilist">
-      <article class="icard" data-title="湖畔 白鳥 イラスト"><div class="ihead"><div class="swatch s1" aria-hidden="true"></div><div><div class="icode">IL-001 ・ 2026/12/16 朝</div><h3>湖畔 × 白鳥</h3><div class="imeta">朝の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 水曜の朝、朝もやの湖で白鳥さんと目が合ったよ🦢❄️ 白い息が出るくらい寒いけど、朝日の光できらきらする水面を見ると心がすっと晴れるね✨ 今日も暖かくして、自分のペースでいってらっしゃい🍀 #AIイラスト #AI美少女 #冬 #おはよう #みんなが主役_AIクリスマスパーティー2026</p></div></article>
-      <article class="icard" data-title="暖炉 プレゼント イラスト"><div class="ihead"><div class="swatch s2" aria-hidden="true"></div><div><div class="icode">IL-002 ・ 2026/12/15 夜</div><h3>暖炉 × プレゼント</h3><div class="imeta">夜の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 火曜の夜、暖炉の前で大きなプレゼントを両手に🎁❄️ 窓の外は雪でも、お部屋の灯りとツリーのきらめきで心までぽかぽかだね🎄✨ 今夜は暖かくしてゆっくり休んで、明日も無理せずいこうね🍀 #AIイラスト #AI美少女 #冬 #クリスマス #みんなが主役_AIクリスマスパーティー2026</p></div></article>
-      <article class="icard" data-title="雪のクリスマスマーケット ランタン ココア 銀髪少女"><div class="ihead"><div class="swatch s3" aria-hidden="true"></div><div><div class="icode">IL-003 ・ 2026/12/16 夜</div><h3>雪のクリスマスマーケット × ランタンとココアを持つ銀髪少女</h3><div class="imeta">Xに投稿済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 水曜の夜、雪のクリスマスマーケットで温かいココアを買ったよ🎄❄️ ランタンの灯りとイルミネーションに、白い息までキラキラして見える夜✨ 寒い一日だったけど、こういう小さな温かさでほっとできるね。帰り道も暖かくしてね🍀 #AIイラスト #AI美少女 #クリスマス #冬 #みんなが主役_AIクリスマスパーティー2026</p></div></article>
+      <article class="icard" data-title="湖畔 白鳥 イラスト"><div class="ihead"><div class="swatch s1" aria-hidden="true"></div><div><div class="icode">IL-001 ・ 2026/12/16 朝</div><h3>湖畔 × 白鳥</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-wait">予約済み</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 水曜の朝、朝もやの湖で白鳥さんと目が合ったよ🦢❄️ 白い息が出るくらい寒いけど、朝日の光できらきらする水面を見ると心がすっと晴れるね✨ 今日も暖かくして、自分のペースでいってらっしゃい🍀 #AIイラスト #AI美少女 #冬 #おはよう #みんなが主役_AIクリスマスパーティー2026</p></div></article>
+      <article class="icard" data-title="暖炉 プレゼント イラスト"><div class="ihead"><div class="swatch s2" aria-hidden="true"></div><div><div class="icode">IL-002 ・ 2026/12/15 夜</div><h3>暖炉 × プレゼント</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">予約済み</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 火曜の夜、暖炉の前で大きなプレゼントを両手に🎁❄️ 窓の外は雪でも、お部屋の灯りとツリーのきらめきで心までぽかぽかだね🎄✨ 今夜は暖かくしてゆっくり休んで、明日も無理せずいこうね🍀 #AIイラスト #AI美少女 #冬 #クリスマス #みんなが主役_AIクリスマスパーティー2026</p></div></article>
+      <article class="icard" data-title="雪のクリスマスマーケット ランタン ココア 銀髪少女"><div class="ihead"><div class="swatch s3" aria-hidden="true"></div><div><div class="icode">IL-003 ・ 2026/12/16 夜</div><h3>雪のクリスマスマーケット × ランタンとココアを持つ銀髪少女</h3><div class="imeta"><span class="istat istat-live">Xに投稿済み</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 水曜の夜、雪のクリスマスマーケットで温かいココアを買ったよ🎄❄️ ランタンの灯りとイルミネーションに、白い息までキラキラして見える夜✨ 寒い一日だったけど、こういう小さな温かさでほっとできるね。帰り道も暖かくしてね🍀 #AIイラスト #AI美少女 #クリスマス #冬 #みんなが主役_AIクリスマスパーティー2026</p></div></article>
       <article class="icard" data-title="朝日の雪の広場 クリスマスツリー 黒髪ロング少女 白コート 赤チェックマフラー"><div class="ihead"><div class="swatch s4" aria-hidden="true"></div><div><div class="icode">IL-004 ・ 2026/12/17 朝</div><h3>朝日の雪の広場 × クリスマスツリー × 黒髪ロング少女（白コート×赤チェックマフラー）</h3><div class="imeta">朝の投稿素材</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 木曜の朝、雪の広場で朝日を浴びたよ❄️🎄 まだほんのり光るクリスマスツリーと、白い息、キラキラ光る雪に元気をもらえた朝✨ 寒いけど、今日も暖かくして一緒にがんばろうね🍀 #AIイラスト #AI美少女 #クリスマス #冬 #みんなが主役_AIクリスマスパーティー2026</p></div></article>
-      <article class="icard" data-title="雪の駅ホーム 最終電車 栗色ロング少女"><div class="ihead"><div class="swatch s5" aria-hidden="true"></div><div><div class="icode">IL-005 ・ 2026/12/17 夜</div><h3>雪の駅ホーム × 最終電車 × 栗色ロング少女</h3><div class="imeta">夜の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">今日も一日おつかれさまでした❄️
+      <article class="icard" data-title="雪の駅ホーム 最終電車 栗色ロング少女"><div class="ihead"><div class="swatch s5" aria-hidden="true"></div><div><div class="icode">IL-005 ・ 2026/12/17 夜</div><h3>雪の駅ホーム × 最終電車 × 栗色ロング少女</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">予約済み</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">今日も一日おつかれさまでした❄️
 雪のホームで最終電車を待つ時間、温かい缶コーヒーがいちばんのごほうび。
 寒い夜だけど、電車の窓の灯りみたいにほっとする夜になりますように🌙
 #AIイラスト #AIart #冬 #雪 #駅</p></div></article>
-      <article class="icard" data-title="霜の窓辺 海の見える冬の朝 プレゼントのラッピング 淡い金髪ロング少女"><div class="ihead"><div class="swatch s6" aria-hidden="true"></div><div><div class="icode">IL-006 ・ 2026/12/18 朝</div><h3>霜の窓辺 × 海の見える冬の朝 × プレゼントのラッピング × 淡い金髪ロング少女</h3><div class="imeta">朝の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+      <article class="icard" data-title="霜の窓辺 海の見える冬の朝 プレゼントのラッピング 淡い金髪ロング少女"><div class="ihead"><div class="swatch s6" aria-hidden="true"></div><div><div class="icode">IL-006 ・ 2026/12/18 朝</div><h3>霜の窓辺 × 海の見える冬の朝 × プレゼントのラッピング × 淡い金髪ロング少女</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-wait">予約済み</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
 金曜日の朝です。
 霜の降りた窓辺で、クリスマスプレゼントに赤いリボンを結んでいます🎁
 温かい紅茶でほっと一息ついたら、今日も笑顔でいってらっしゃい✨
 素敵な一日になりますように。
 #AIイラスト #AI美少女 #おはよう</p></div></article>
-      <article class="icard" data-title="銀髪ロング 赤チェックマフラー ホットココア クリスマスツリー イラスト"><div class="ihead"><div class="swatch s7" aria-hidden="true"></div><div><div class="icode">IL-007 ・ 2026/12/18 夜</div><h3>銀髪ロング × 赤チェックマフラー × ホットココア × クリスマスツリー</h3><div class="imeta">夜の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙
+      <article class="icard" data-title="銀髪ロング 赤チェックマフラー ホットココア クリスマスツリー イラスト"><div class="ihead"><div class="swatch s7" aria-hidden="true"></div><div><div class="icode">IL-007 ・ 2026/12/18 夜</div><h3>銀髪ロング × 赤チェックマフラー × ホットココア × クリスマスツリー</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙
 寒い夜は、あたたかいココアでほっと一息しませんか？
 ツリーの灯りに包まれて、今日も一日お疲れさまでした❄️
 あたたかくして、ゆっくり休んでね
 #AIイラスト #AIart #AIクリスマス #銀髪 #ロングヘア #クリスマス</p></div></article>
-      <article class="icard" data-title="金髪ツインテール サンタコートドレス プレゼント袋 雪の商店街 イラスト"><div class="ihead"><div class="swatch s8" aria-hidden="true"></div><div><div class="icode">IL-008 ・ 2026/12/19 朝</div><h3>金髪ツインテール × サンタコートドレス × プレゼント袋 × 雪の商店街</h3><div class="imeta">朝の投稿素材 ・ 見送り・未予約</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+      <article class="icard" data-title="金髪ツインテール サンタコートドレス プレゼント袋 雪の商店街 イラスト"><div class="ihead"><div class="swatch s8" aria-hidden="true"></div><div><div class="icode">IL-008 ・ 2026/12/19 朝</div><h3>金髪ツインテール × サンタコートドレス × プレゼント袋 × 雪の商店街</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-mut">見送り・未予約</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
 土曜日の朝です。
 雪の商店街で、プレゼントを届けに出発です🎁
 朝日のきらめきとイルミネーションに元気をもらって、今日も笑顔でいってらっしゃい✨
 素敵な週末になりますように。
 #AIイラスト #AI美少女 #AIクリスマス #サンタ #おはよう</p></div></article>
-      <article class="icard" data-title="栗茶色ロングウェーブ 赤ベレー帽 星型ランタン 観覧車イルミネーション 雪の夜 イラスト"><div class="ihead"><div class="swatch s9" aria-hidden="true"></div><div><div class="icode">IL-009 ・ 2026/12/19 夜</div><h3>栗茶色ロングウェーブ × 赤ベレー帽 × 星型ランタン × 観覧車イルミネーション（雪の夜）</h3><div class="imeta">夜の投稿素材 ・ 予約済み</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙
+      <article class="icard" data-title="栗茶色ロングウェーブ 赤ベレー帽 星型ランタン 観覧車イルミネーション 雪の夜 イラスト"><div class="ihead"><div class="swatch s9" aria-hidden="true"></div><div><div class="icode">IL-009 ・ 2026/12/19 夜</div><h3>栗茶色ロングウェーブ × 赤ベレー帽 × 星型ランタン × 観覧車イルミネーション（雪の夜）</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">予約済み</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙
 今日も1日おつかれさまでした。
 寒い夜に、観覧車のイルミネーションと星のランタンにほっと一息❄️✨
 白い息が出るくらい冷えるけど、このきらめきを見ると心はぽかぽかします。
 あたたかくして、ゆっくり休んでね。
 #AIイラスト #AI美少女 #イルミネーション #冬の夜 #観覧車</p></div></article>
-      <article class="icard" data-title="黒髪ロング 巫女 雪 神社参道 朱い鳥居 朝日 イラスト"><div class="ihead"><div class="swatch s10" aria-hidden="true"></div><div><div class="icode">IL-010 ・ 2026/12/20 朝</div><h3>黒髪ロング巫女 × 雪化粧の神社参道 × 朱い鳥居・朝日</h3><div class="imeta">朝の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+      <article class="icard" data-title="黒髪ロング 巫女 雪 神社参道 朱い鳥居 朝日 イラスト"><div class="ihead"><div class="swatch s10" aria-hidden="true"></div><div><div class="icode">IL-010 ・ 2026/12/20 朝</div><h3>黒髪ロング巫女 × 雪化粧の神社参道 × 朱い鳥居・朝日</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-wait">未予約・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
 雪化粧の神社に朝日が差して、空気がぴんと澄んでいました⛩️❄️
 クリスマスまであと少し。今日も温かくして、いい一日になりますように✨
 #AIイラスト #AI美少女 #巫女 #冬</p></div></article>
-      <article class="icard" data-title="クリスマスマーケット ホットチョコレート イラスト"><div class="ihead"><div class="swatch s11" aria-hidden="true"></div><div><div class="icode">IL-011 ・ 2026/12/20 夜</div><h3>クリスマスマーケット × ホットチョコレート</h3><div class="imeta">夜の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">テーマ：クリスマスマーケットでホットチョコレートを楽しむ冬の夜のイラスト。2026年12月20日の夜の投稿用に生成したイラストです（投稿文は未定）。</p></div></article>
-      <article class="icard" data-title="冬至 ゆず かぼちゃ 白ニット えんじマフラー 栗色ロングウェーブ イラスト"><div class="ihead"><div class="swatch s12" aria-hidden="true"></div><div><div class="icode">IL-012 ・ 2026/12/21 朝</div><h3>冬至の朝 × ゆずとかぼちゃ × 白ニット＋えんじマフラー × 栗色ロングウェーブ少女（雪の見える台所窓辺）</h3><div class="imeta">朝の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+      <article class="icard" data-title="クリスマスマーケット ホットチョコレート イラスト"><div class="ihead"><div class="swatch s11" aria-hidden="true"></div><div><div class="icode">IL-011 ・ 2026/12/20 夜</div><h3>クリスマスマーケット × ホットチョコレート</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">未予約・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">テーマ：クリスマスマーケットでホットチョコレートを楽しむ冬の夜のイラスト。2026年12月20日の夜の投稿用に生成したイラストです（投稿文は未定）。</p></div></article>
+      <article class="icard" data-title="冬至 ゆず かぼちゃ 白ニット えんじマフラー 栗色ロングウェーブ イラスト"><div class="ihead"><div class="swatch s12" aria-hidden="true"></div><div><div class="icode">IL-012 ・ 2026/12/21 朝</div><h3>冬至の朝 × ゆずとかぼちゃ × 白ニット＋えんじマフラー × 栗色ロングウェーブ少女（雪の見える台所窓辺）</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
 今日は冬至ですね🍊
 ゆずの香りでほっと温まって、かぼちゃを食べて、夜はゆず湯でぽかぽかにしませんか？
 一年でいちばん夜が長い日も、明るい朝の光と一緒にゆるやかに過ごせますように✨
 今週もよろしくお願いします❄️
 #AIイラスト #AI美少女 #冬至</p></div></article>
-      <article class="icard" data-title="冬至 雪 帰り道 本屋 窓明かり イラスト"><div class="ihead"><div class="swatch s13" aria-hidden="true"></div><div><div class="icode">IL-013 ・ 2026/12/21 夜</div><h3>冬至の夜 × 雪の帰り道 × 小さな本屋さんの窓明かり</h3><div class="imeta">夜の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">今日もおつかれさまでした❄️
+      <article class="icard" data-title="冬至 雪 帰り道 本屋 窓明かり イラスト"><div class="ihead"><div class="swatch s13" aria-hidden="true"></div><div><div class="icode">IL-013 ・ 2026/12/21 夜</div><h3>冬至の夜 × 雪の帰り道 × 小さな本屋さんの窓明かり</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">未予約・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">今日もおつかれさまでした❄️
 今日は冬至。一年でいちばん長い夜ですね。
 雪の帰り道、小さな本屋さんの窓明かりにほっとする——そんな静かな夜の温もりを描きました📚✨
 寒い夜だからこそ、暖かい場所でゆっくり過ごせますように。
 #AIイラスト #AIart #冬至 #雪 #クリスマス</p></div></article>
-      <article class="icard" data-title="茶髪三つ編み 赤チェックマフラー ベーカリー 焼きたてパン 雪 イラスト"><div class="ihead"><div class="swatch s14" aria-hidden="true"></div><div><div class="icode">IL-014 ・ 2026/12/22 朝</div><h3>茶髪三つ編み × 赤チェックマフラー × 雪の朝の小さなベーカリー × 焼きたてパン</h3><div class="imeta">朝の投稿素材 ・ 見送り</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 火曜日の朝です。焼きたてのパンの香りで始まる、雪の朝の小さなベーカリー🥐❄️ 窓の外は寒くても、湯気と朝日の温もりで心までほっとします✨ クリスマスまであと少し。今日も暖かくして、笑顔でいってらっしゃい🍀 #AIイラスト #AI美少女 #クリスマス #ベーカリー #おはよう</p></div></article>
-      <article class="icard" data-title="時計台広場 プレゼント 待ち合わせ ツリー 雪 イラスト"><div class="ihead"><div class="swatch s15" aria-hidden="true"></div><div><div class="icode">IL-015 ・ 2026/12/22 夜</div><h3>雪の夜の時計台広場 × プレゼントを抱えた待ち合わせ × 大きなツリー</h3><div class="imeta">夜の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 火曜日の夜です。雪の夜の時計台広場で、プレゼントをぎゅっと抱えて待ち合わせ🎁❄️ 大きなツリーの灯りに照らされて、寒さも忘れるくらい胸が高鳴ります✨ クリスマスまであと少し。今日も暖かくして、素敵な夜を過ごしてね🍀 #AIイラスト #AI美少女 #クリスマス #イルミネーション #雪</p></div></article>
-      <article class="icard" data-title="サンタコス 雪の朝の広場 温かいココア イラスト"><div class="ihead"><div class="swatch s16" aria-hidden="true"></div><div><div class="icode">IL-016 ・ 2026/12/23 朝</div><h3>サンタコス × 雪の朝の広場 × 温かいココア</h3><div class="imeta">朝の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 水曜日の朝です。雪の朝の広場で、温かいココアを両手にほっと一息☕❄️ サンタコスで気分はもうクリスマス目前🎄✨ クリスマスまであと2日。今日も暖かくして、素敵な1日を過ごしてね🍀 #AIイラスト #AI美少女 #クリスマス #サンタコス #AI色々なクリスマスの娘さん</p></div></article>
-      <article class="icard" data-title="クリスマスマーケット 星のランタン 猫耳 サンタ帽 イラスト"><div class="ihead"><div class="swatch s17" aria-hidden="true"></div><div><div class="icode">IL-017 ・ 2026/12/23 夜</div><h3>クリスマスマーケット × 星のランタン × 猫耳に小さなサンタ帽</h3><div class="imeta">夜の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 水曜日の夜です。クリスマスマーケットの灯りの中で、星のランタンを両手にそっと灯して⭐🎄 猫耳に小さなサンタ帽をのせて、イブ前夜のわくわくを先取りです✨ 明日はクリスマスイブ。今日も暖かくして、素敵な夜を過ごしてね🍀 #AIイラスト #AI美少女 #クリスマス #猫耳 #イルミネーション</p></div></article>
-      <article class="icard" data-title="トナカイ カチューシャ プレゼント 雪の商店街 イラスト"><div class="ihead"><div class="swatch s18" aria-hidden="true"></div><div><div class="icode">IL-018 ・ 2026/12/24 朝</div><h3>栗色ロングウェーブ × トナカイカチューシャ × プレゼント × 雪の商店街（朝日）</h3><div class="imeta">朝の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
+      <article class="icard" data-title="茶髪三つ編み 赤チェックマフラー ベーカリー 焼きたてパン 雪 イラスト"><div class="ihead"><div class="swatch s14" aria-hidden="true"></div><div><div class="icode">IL-014 ・ 2026/12/22 朝</div><h3>茶髪三つ編み × 赤チェックマフラー × 雪の朝の小さなベーカリー × 焼きたてパン</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-mut">見送り</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 火曜日の朝です。焼きたてのパンの香りで始まる、雪の朝の小さなベーカリー🥐❄️ 窓の外は寒くても、湯気と朝日の温もりで心までほっとします✨ クリスマスまであと少し。今日も暖かくして、笑顔でいってらっしゃい🍀 #AIイラスト #AI美少女 #クリスマス #ベーカリー #おはよう</p></div></article>
+      <article class="icard" data-title="時計台広場 プレゼント 待ち合わせ ツリー 雪 イラスト"><div class="ihead"><div class="swatch s15" aria-hidden="true"></div><div><div class="icode">IL-015 ・ 2026/12/22 夜</div><h3>雪の夜の時計台広場 × プレゼントを抱えた待ち合わせ × 大きなツリー</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 火曜日の夜です。雪の夜の時計台広場で、プレゼントをぎゅっと抱えて待ち合わせ🎁❄️ 大きなツリーの灯りに照らされて、寒さも忘れるくらい胸が高鳴ります✨ クリスマスまであと少し。今日も暖かくして、素敵な夜を過ごしてね🍀 #AIイラスト #AI美少女 #クリスマス #イルミネーション #雪</p></div></article>
+      <article class="icard" data-title="サンタコス 雪の朝の広場 温かいココア イラスト"><div class="ihead"><div class="swatch s16" aria-hidden="true"></div><div><div class="icode">IL-016 ・ 2026/12/23 朝</div><h3>サンタコス × 雪の朝の広場 × 温かいココア</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ 水曜日の朝です。雪の朝の広場で、温かいココアを両手にほっと一息☕❄️ サンタコスで気分はもうクリスマス目前🎄✨ クリスマスまであと2日。今日も暖かくして、素敵な1日を過ごしてね🍀 #AIイラスト #AI美少女 #クリスマス #サンタコス #AI色々なクリスマスの娘さん</p></div></article>
+      <article class="icard" data-title="クリスマスマーケット 星のランタン 猫耳 サンタ帽 イラスト"><div class="ihead"><div class="swatch s17" aria-hidden="true"></div><div><div class="icode">IL-017 ・ 2026/12/23 夜</div><h3>クリスマスマーケット × 星のランタン × 猫耳に小さなサンタ帽</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 水曜日の夜です。クリスマスマーケットの灯りの中で、星のランタンを両手にそっと灯して⭐🎄 猫耳に小さなサンタ帽をのせて、イブ前夜のわくわくを先取りです✨ 明日はクリスマスイブ。今日も暖かくして、素敵な夜を過ごしてね🍀 #AIイラスト #AI美少女 #クリスマス #猫耳 #イルミネーション</p></div></article>
+      <article class="icard" data-title="トナカイ カチューシャ プレゼント 雪の商店街 イラスト"><div class="ihead"><div class="swatch s18" aria-hidden="true"></div><div><div class="icode">IL-018 ・ 2026/12/24 朝</div><h3>栗色ロングウェーブ × トナカイカチューシャ × プレゼント × 雪の商店街（朝日）</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️
 木曜日の朝です。
 雪の商店街で、プレゼントをぎゅっと抱えて🎁❄️
 トナカイのカチューシャで、今日はイブの配達係です🦌✨
 今日はクリスマスイブ。暖かくして、素敵な1日を過ごしてね🍀
 
 #AIイラスト #AI美少女 #クリスマスイブ #クリスマス #AI色々なクリスマスの娘さん</p></div></article>
-      <article class="icard" data-title="クリスマスイブ 雪 教会 キャンドル サンタケープ プレゼント イラスト"><div class="ihead"><div class="swatch s19" aria-hidden="true"></div><div><div class="icode">IL-019 ・ 2026/12/24 夜</div><h3>サンタケープの少女 × 雪の教会前 × キャンドルの明かり × 小さなプレゼント（クリスマスイブ）</h3><div class="imeta">夜の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">木曜日の夜、おつかれさまです🎄✨
+      <article class="icard" data-title="クリスマスイブ 雪 教会 キャンドル サンタケープ プレゼント イラスト"><div class="ihead"><div class="swatch s19" aria-hidden="true"></div><div><div class="icode">IL-019 ・ 2026/12/24 夜</div><h3>サンタケープの少女 × 雪の教会前 × キャンドルの明かり × 小さなプレゼント（クリスマスイブ）</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">木曜日の夜、おつかれさまです🎄✨
 今夜はクリスマスイブ。
 雪の教会前にキャンドルの明かりが灯る聖夜に、小さなプレゼントを抱えたサンタケープの少女を描きました🕯️❄️
 あたたかくて素敵なイブの夜になりますように…🎁
 #AIイラスト #AIart #クリスマス #Christmas #クリスマスイブ</p></div></article>
-      <article class="icard" data-title="蜂蜜色 金髪 サンタ プレゼント クリスマスツリー 雪 イラスト"><div class="ihead"><div class="swatch s20" aria-hidden="true"></div><div><div class="icode">IL-020 ・ 2026/12/25 朝</div><h3>蜂蜜色の金髪ロングウェーブ × 白ニットサンタ風ワンピースとサンタ帽 × 朝日のリビングで大きなクリスマスツリーの下のプレゼントを開ける瞬間 × 窓の外の雪景色</h3><div class="imeta">朝の投稿素材 ・ 予約済み・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ メリークリスマス🎄🎁 朝起きたら、ツリーの下にプレゼントが…！ 開ける瞬間のわくわくって、子どもの頃から変わらないですよね✨ 金曜日の朝、みなさんにとって素敵なクリスマスになりますように❄️ #AIイラスト #AI美少女 #クリスマス #メリークリスマス</p></div></article>
-      <article class="icard" data-title="クリスマス 夜 列車 カフェオレ 雪景色 ツリー イラスト"><div class="ihead"><div class="swatch s21" aria-hidden="true"></div><div><div class="icode">IL-021 ・ 2026/12/25 夜</div><h3>クリスマスの夜 × 雪景色を眺めながら帰る列車の中 × 温かいカフェオレ × 窓の外のツリーの灯り</h3><div class="imeta">夜の投稿素材 ・ 未予約・投稿待ち</div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 メリークリスマス🎄✨ クリスマスの夜、雪景色を眺めながら帰る列車の中で、温かいカフェオレでほっと一息☕️ 窓の外のツリーの灯りが、今日一日を優しく締めくくってくれる気がします❄️ 金曜日の夜、みなさんも素敵な聖夜を過ごせますように🌟 #AIイラスト #AI美少女 #クリスマス #メリークリスマス #イルミネーション</p></div></article>
+      <article class="icard" data-title="蜂蜜色 金髪 サンタ プレゼント クリスマスツリー 雪 イラスト"><div class="ihead"><div class="swatch s20" aria-hidden="true"></div><div><div class="icode">IL-020 ・ 2026/12/25 朝</div><h3>蜂蜜色の金髪ロングウェーブ × 白ニットサンタ風ワンピースとサンタ帽 × 朝日のリビングで大きなクリスマスツリーの下のプレゼントを開ける瞬間 × 窓の外の雪景色</h3><div class="imeta">朝の投稿素材 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おはようございます☀️ メリークリスマス🎄🎁 朝起きたら、ツリーの下にプレゼントが…！ 開ける瞬間のわくわくって、子どもの頃から変わらないですよね✨ 金曜日の朝、みなさんにとって素敵なクリスマスになりますように❄️ #AIイラスト #AI美少女 #クリスマス #メリークリスマス</p></div></article>
+      <article class="icard" data-title="クリスマス 夜 列車 カフェオレ 雪景色 ツリー イラスト"><div class="ihead"><div class="swatch s21" aria-hidden="true"></div><div><div class="icode">IL-021 ・ 2026/12/25 夜</div><h3>クリスマスの夜 × 雪景色を眺めながら帰る列車の中 × 温かいカフェオレ × 窓の外のツリーの灯り</h3><div class="imeta">夜の投稿素材 ・ <span class="istat istat-wait">未予約・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button">コピー</button></div><p class="post-text">おつかれさまです🌙 メリークリスマス🎄✨ クリスマスの夜、雪景色を眺めながら帰る列車の中で、温かいカフェオレでほっと一息☕️ 窓の外のツリーの灯りが、今日一日を優しく締めくくってくれる気がします❄️ 金曜日の夜、みなさんも素敵な聖夜を過ごせますように🌟 #AIイラスト #AI美少女 #クリスマス #メリークリスマス #イルミネーション</p></div></article>
     </div>
   </section>
 
@@ -789,57 +825,57 @@
       <article class="ncard" data-title="業務別プロンプト見本帳">
         <h3>業務別プロンプト見本帳</h3><div class="price">¥980</div>
         <p class="ndesc">シリーズ第1弾。業務別プロンプト22本を全文収録（約26,400字）。2026年12月15日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nfccb08d4b921" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nfccb08d4b921" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         <div class="ntags"><span>#生成AI</span><span>#ChatGPT</span><span>#業務効率化</span><span>#プロンプト</span><span>#仕事術</span></div>
       </article>
       <article class="ncard" data-title="Excel特化編 関数が分からない会社員のためのAIに聞いて作るExcel仕事術">
         <h3>「関数が分からない」会社員のための、AIに聞いて作るExcel仕事術 見本帳</h3><div class="price">¥1,280</div>
         <p class="ndesc">Excel特化編。プロンプト21本（無料2＋有料19）、全7章。関数の逆引き、エラー修正、集計、表の整形まで。2026年12月16日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nd3e807907478" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nd3e807907478" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         <div class="ntags"><span>#Excel</span><span>#生成AI</span><span>#業務効率化</span><span>#仕事術</span><span>#スプレッドシート</span></div>
       </article>
       <article class="ncard" data-title="会議・議事録ワークフロー編 議事録が終わらない会社員のための会議ワークフロー見本帳">
         <h3>「議事録が終わらない」会社員のための、文字起こしからタスク管理まで回す会議ワークフロー見本帳</h3><div class="price">¥1,480</div>
         <p class="ndesc">会議・議事録ワークフロー編。プロンプト18本（無料2＋有料16）。会議前→議事録化→タスク管理→フォロー→次回準備まで一気通貫。2026年12月17日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nec761ffd4c00" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nec761ffd4c00" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         <div class="ntags"><span>#議事録</span><span>#生成AI</span><span>#業務効率化</span><span>#会議</span><span>#仕事術</span></div>
       </article>
       <article class="ncard" data-title="メール・チャット返信見本帳 何て返せばいいか分からない">
         <h3>「何て返せばいいか分からない」会社員のための、メール・チャット返信見本帳</h3><div class="price">¥1,480</div>
         <p class="ndesc">メール・チャット返信特化編。プロンプト18本（無料2＋有料16）、全6章。謝罪・お断り・クレーム対応・交渉まで。2026年12月18日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n302f685adc10" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n302f685adc10" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         <div class="ntags"><span>#ビジネスメール</span><span>#生成AI</span><span>#業務効率化</span></div>
       </article>
       <article class="ncard" data-title="非エンジニア会社員のAI仕事術 落とし込み方">
         <h3>非エンジニア会社員のAI仕事術：自分の業務への『落とし込み方』だけを解説します</h3><div class="price">¥980</div>
         <p class="ndesc">シリーズ第5弾。2026年12月19日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/na7265462a6c7" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/na7265462a6c7" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="ncard" data-title="ChatGPT 指示文30本 会議 メール 資料づくり">
         <h3>ChatGPTを開いて固まる人のための、会議・メール・資料づくり指示文30本</h3><div class="price">¥980</div>
         <p class="ndesc">シリーズ第6弾。2026年12月20日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n78f52f504366" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n78f52f504366" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="ncard" data-title="転職書類特化編 職務経歴書 志望動機見本帳">
         <h3>「経歴をどう書けばいいか分からない」会社員のための、AIと整える職務経歴書・志望動機見本帳</h3><div class="price">¥1,480</div>
         <p class="ndesc">転職書類特化編。プロンプト19本（無料2＋有料17）。完成稿キュー第7弾。2026年12月21日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n693c48252e00" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n693c48252e00" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         <div class="ntags"><span>#転職</span><span>#生成AI</span><span>#職務経歴書</span><span>#志望動機</span><span>#キャリア</span></div>
       </article>
       <article class="ncard" data-title="学習・資格特化編 仕事のあとの勉強が続かず覚えられない 資格学習見本帳">
         <h3>「仕事のあとの勉強が続かず覚えられない」会社員のための、AIと進める資格学習見本帳</h3><div class="price">¥1,480</div>
         <p class="ndesc">学習・資格特化編。完成稿キュー第8弾。2026年12月22日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n47b09e84ce1a" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n47b09e84ce1a" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="ncard" data-title="面談・評価特化編 評価面談で成果をうまく話せない 自己評価・面談見本帳">
         <h3>「評価面談で成果をうまく話せない」会社員のための、AIと準備する自己評価・面談見本帳</h3><div class="price">¥1,480</div>
         <p class="ndesc">面談・評価特化編。完成稿キュー第9弾。2026年12月23日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n24f62fab2305" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n24f62fab2305" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="ncard" data-title="文章推敲特化編 書いた文章が長くて伝わらない 推敲見本帳">
         <h3>「書いた文章が長くて伝わらない」会社員のための、AIと読み直して直す推敲見本帳</h3><div class="price">¥1,280</div>
         <p class="ndesc">文章推敲特化編。完成稿キュー第10弾。2026年12月24日公開。</p>
-        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nec030d97cefd" target="_blank" rel="noopener">noteで読む →</a></div>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/nec030d97cefd" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="ncard" data-title="年末年始文面・引き継ぎ特化編 年末の挨拶と引き継ぎで慌てない 引き継ぎ見本帳">
         <h3>「年末の挨拶と引き継ぎで慌てない」会社員のための、AIと整える年末年始文面・引き継ぎ見本帳</h3><div class="price">¥1,280</div>
@@ -912,25 +948,25 @@
           <div class="gtags"><span class="gtag">X</span><span class="gtag">旧 Twitter</span></div>
           <h3>X（Twitter）<span class="sub">@kisaragi_ranka</span></h3>
           <p>如月 爛花個人のXアカウントです。日々の発信やお知らせはこちらからご覧いただけます。</p>
-          <div class="gobtn"><a href="https://x.com/kisaragi_ranka" target="_blank" rel="noopener">Xを開く →</a></div>
+          <div class="gobtn"><a href="https://x.com/kisaragi_ranka" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.1 4.8H5.3l11.5 14.3z"/></svg>Xを開く <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         </article>
         <article class="sns-card">
           <div class="gtags"><span class="gtag">Instagram</span></div>
           <h3>Instagram<span class="sub">@kisaragiranka</span></h3>
           <p>如月 爛花個人のInstagramアカウントです。写真や日常の様子を発信しています。</p>
-          <div class="gobtn"><a href="https://www.instagram.com/kisaragiranka" target="_blank" rel="noopener">Instagramを開く →</a></div>
+          <div class="gobtn"><a href="https://www.instagram.com/kisaragiranka" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagramを開く <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         </article>
         <article class="sns-card">
           <div class="gtags"><span class="gtag">Threads</span></div>
           <h3>Threads<span class="sub">@kisaragiranka</span></h3>
           <p>如月 爛花個人のThreadsアカウントです。短い投稿や近況はこちらからご覧いただけます。</p>
-          <div class="gobtn"><a href="https://www.threads.com/@kisaragiranka" target="_blank" rel="noopener">Threadsを開く →</a></div>
+          <div class="gobtn"><a href="https://www.threads.com/@kisaragiranka" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.5 5.4"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7.1 7.1l1.3-1.3"/></svg>Threadsを開く <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         </article>
         <article class="sns-card">
           <div class="gtags"><span class="gtag">Setlog</span><span class="gtag">招待リンク</span></div>
           <h3>セットログ（Setlog）<span class="sub">招待リンク</span></h3>
           <p>セットログへの招待リンクです。リンク先からそのまま参加できます。</p>
-          <div class="gobtn"><a href="https://setlog.kr/invite/c9nupa4?openExternalBrowser=1" target="_blank" rel="noopener">セットログを開く →</a></div>
+          <div class="gobtn"><a href="https://setlog.kr/invite/c9nupa4?openExternalBrowser=1" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.5 5.4"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7.1 7.1l1.3-1.3"/></svg>セットログを開く <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
         </article>
       </div>
       <div class="backrow">
@@ -942,13 +978,13 @@
 
 
   <footer>
-    <div class="links"><a href="https://kisaragiranka.github.io/ailight/blog/" target="_blank" rel="noopener">ブログ →</a></div>
+    <div class="links"><a href="https://kisaragiranka.github.io/ailight/blog/" target="_blank" rel="noopener">ブログ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
     <p>このページは2026年12月25日時点の制作記録をもとに作成しています。再生数などの数値は2026年12月25日時点の運営まとめボードに基づきます。ゲームはMuse内の「ゲームまとめ」とGitHub Pagesで公開し、案件の進行管理は「運営まとめ」で行っています。</p>
     <p>Amazonのアソシエイトとして、AILightは適格販売により収入を得ています。</p>
   </footer>
 </div>
 
-<button type="button" id="totop" aria-label="トップへ戻る"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 15.5 12 7.5l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" id="totop" aria-label="トップへ戻る"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
 
 <script>
 (function(){

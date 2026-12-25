@@ -26,10 +26,15 @@
           a{color:#2563eb;text-decoration:none;word-break:break-all;}
           a:hover{text-decoration:underline;}
           td.date{white-space:nowrap;color:#6b7280;}
+
+          .tide{height:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 15 Q15 7 30 15 T60 15 T90 15 T120 15 V28 H0 Z' fill='%23111827' fill-opacity='0.10'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='28' viewBox='0 0 180 28'%3E%3Cpath d='M0 18 Q22 10 45 18 T90 18 T135 18 T180 18 V28 H0 Z' fill='%23C6713F' fill-opacity='0.14'/%3E%3C/svg%3E");background-repeat:repeat-x;animation:tide-drift 14s linear infinite;}
+          @keyframes tide-drift{from{background-position:0 0,0 0}to{background-position:120px 0,-180px 0}}
+          @media (prefers-reduced-motion:reduce){.tide{animation:none}}
         </style>
       </head>
       <body>
         <header>AILightブログ サイトマップ</header>
+        <div class="tide" aria-hidden="true"></div>
         <main>
           <p class="note">このページは検索エンジン向けのサイトマップを、ブラウザでも見やすい形で表示したものです。各URLをタップするとページへ移動できます。</p>
           <table>

@@ -163,6 +163,28 @@
   .to-top .ring-bg{fill:none;stroke:rgba(17,24,39,.14);stroke-width:3}
   .to-top .ring-fg{fill:none;stroke:var(--cat-dark);stroke-width:3;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
   .to-top-arrow{font-size:1.25rem;font-weight:900;line-height:1}
+
+  /* ===== SCROLLTIDE ROUND 2 (2026-12-25) =====
+     shaders "Flat Tide" (stacked swells in solid inks, each rolling against
+     the one behind) -> lightweight Canvas wave band under the index hero;
+     shaders "Paper Clouds" (paper layers drifting at different depths) ->
+     scroll-parallax glow behind .hero; components "Vellum Card" (frosted
+     glass leaning after the pointer) -> subtle 3D tilt on index rows;
+     videos logo-reveal idea -> staggered brand letters on load.
+     All motion stops under prefers-reduced-motion (global rule above +
+     JS guards). */
+  .hero{position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;right:-48px;top:-16px;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 38% 38%,rgba(17,24,39,.07),rgba(17,24,39,0) 68%);background:radial-gradient(circle at 38% 38%,color-mix(in srgb,var(--cat) 15%,transparent),transparent 68%);transform:translate3d(0,var(--py,0px),0)}
+  .brand-anim .brand-ch{display:inline-block;opacity:0;animation:st-brand .7s cubic-bezier(.22,.8,.3,1) forwards}
+  .brand-anim small{animation:st-fade .9s ease .38s both}
+  @keyframes st-brand{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  @keyframes st-fade{from{opacity:0}to{opacity:1}}
+  .tide-band{height:var(--space-24);margin-top:var(--space-8);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:linear-gradient(180deg,#efe4cb,#eadfc4)}
+  .tide-band canvas{display:block;width:100%;height:100%}
+  .tide-band + .list-head{margin-top:var(--space-4)}
+  @media (max-width:599px){.tide-band{height:var(--space-16)}}
+  body.reveal-ready .postrow.tilting{transition:transform .18s ease-out,background .2s ease,opacity .6s ease}
+  .postrow.tilting{box-shadow:0 12px 28px rgba(17,24,39,.12);z-index:1}
 </style>
 </head>
 <body class="theme-ai">
@@ -359,6 +381,125 @@
       } else { fallback(); }
     });
   });
+})();
+</script>
+
+<script>
+/* ===== Scrolltide round 2 (2026-12-25): brand reveal / hero parallax / row tilt / tide waves ===== */
+(function(){
+  var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Brand logo reveal: staggered letters (Scrolltide Videos logo-reveal idea) */
+  var brand = document.querySelector('.brand');
+  if (brand && !REDUCE) {
+    var node = brand.firstChild;
+    if (node && node.nodeType === 3 && node.textContent.trim()) {
+      var frag = document.createDocumentFragment();
+      node.textContent.split('').forEach(function(ch, i){
+        var s = document.createElement('span');
+        s.className = 'brand-ch';
+        s.style.animationDelay = (i * 45) + 'ms';
+        s.textContent = ch;
+        frag.appendChild(s);
+      });
+      brand.replaceChild(frag, node);
+      brand.classList.add('brand-anim');
+    }
+  }
+  /* Hero parallax glow (Paper Clouds: layers drifting at different depths) */
+  var hero = document.querySelector('.hero');
+  if (hero && !REDUCE) {
+    var ticking = false;
+    var upd = function(){
+      var r = hero.getBoundingClientRect();
+      var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      p = Math.max(-1, Math.min(1, p));
+      hero.style.setProperty('--py', (p * -16).toFixed(1) + 'px');
+      ticking = false;
+    };
+    window.addEventListener('scroll', function(){
+      if (!ticking) { ticking = true; window.requestAnimationFrame(upd); }
+    }, {passive:true});
+    upd();
+  }
+  /* Subtle 3D tilt on index rows (Vellum Card: glass leaning after the pointer) */
+  if (!REDUCE && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.postrow').forEach(function(r){
+      r.addEventListener('pointermove', function(e){
+        var b = r.getBoundingClientRect();
+        var dx = (e.clientX - b.left) / b.width - 0.5;
+        var dy = (e.clientY - b.top) / b.height - 0.5;
+        r.classList.add('tilting');
+        r.style.transform = 'perspective(900px) rotateX(' + (-dy * 3).toFixed(2) + 'deg) rotateY(' + (dx * 3).toFixed(2) + 'deg)';
+      });
+      r.addEventListener('pointerleave', function(){
+        r.style.transform = '';
+        window.setTimeout(function(){ r.classList.remove('tilting'); }, 200);
+      });
+    });
+  }
+  /* Flat Tide wave band (index only): stacked swells rolling against each other.
+     Canvas 2D, ~30fps throttle, DPR capped at 1.5, runs only while visible. */
+  var cv = document.getElementById('tideCanvas');
+  if (cv) {
+    var ctx = cv.getContext('2d');
+    var W = 0, H = 0, running = false, raf = 0, last = 0;
+    var layers = [
+      {base:0.34, amp:9,  len:0.010,  speed:0.30,  par:0.010, color:'rgba(17,24,39,0.08)'},
+      {base:0.52, amp:12, len:0.0075, speed:-0.22, par:0.018, color:'rgba(198,113,63,0.12)'},
+      {base:0.70, amp:8,  len:0.013,  speed:0.42,  par:0.028, color:'rgba(17,24,39,0.15)'}
+    ];
+    function size(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.max(1, Math.round(W * dpr));
+      cv.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function draw(t){
+      var sc = window.scrollY || 0;
+      ctx.clearRect(0, 0, W, H);
+      layers.forEach(function(L){
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (var x = 0; x <= W; x += 4) {
+          var y = H * L.base
+            + Math.sin(x * L.len + t * L.speed + sc * L.par) * L.amp
+            + Math.sin(x * L.len * 0.45 - t * L.speed * 0.6 + sc * L.par * 0.5) * L.amp * 0.6;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fillStyle = L.color;
+        ctx.fill();
+      });
+    }
+    function loop(ts){
+      if (!running) return;
+      if (ts - last >= 33) { last = ts; draw(ts / 1000); }
+      raf = window.requestAnimationFrame(loop);
+    }
+    function start(){ if (!running && !REDUCE) { running = true; raf = window.requestAnimationFrame(loop); } }
+    function stop(){ running = false; if (raf) window.cancelAnimationFrame(raf); }
+    size();
+    draw(0);
+    if (!REDUCE) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(en){
+          if (en[0].isIntersecting) start(); else stop();
+        }, {threshold: 0.02}).observe(cv);
+      } else { start(); }
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden) { stop(); return; }
+        var r = cv.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) start();
+      });
+      var rto;
+      window.addEventListener('resize', function(){
+        window.clearTimeout(rto);
+        rto = window.setTimeout(function(){ size(); draw(0); }, 200);
+      });
+    }
+  }
 })();
 </script>
 </body>

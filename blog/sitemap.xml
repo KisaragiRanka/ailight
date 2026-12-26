@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="sitemap.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kisaragiranka.github.io/ailight/blog/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://kisaragiranka.github.io/ailight/blog/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://kisaragiranka.github.io/ailight/blog/note-sales-improvement.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://kisaragiranka.github.io/ailight/blog/neo-darts-rush-guide.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://kisaragiranka.github.io/ailight/blog/ai-video-production-workflow.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://kisaragiranka.github.io/ailight/blog/youtube-tamagokake-published.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://kisaragiranka.github.io/ailight/blog/note-sales-guide.html</loc><lastmod>2026-12-22</lastmod></url>

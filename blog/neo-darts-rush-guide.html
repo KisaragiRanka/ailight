@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>NEO DARTS RUSH完全ガイド｜ルールと対戦の楽しみ方｜AILightブログ</title>
+<meta name="description" content="AILightの看板ダーツゲーム「NEO DARTS RUSH」を紹介。501／701／Cricket、ローカル2人対戦と1投取消の遊び方と開発の裏側を解説します。" />
+<link rel="canonical" href="https://kisaragiranka.github.io/ailight/blog/neo-darts-rush-guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AILightブログ" />
+<meta property="og:title" content="NEO DARTS RUSH完全ガイド｜ルールと対戦の楽しみ方｜AILightブログ" />
+<meta property="og:description" content="AILightの看板ダーツゲーム「NEO DARTS RUSH」を紹介。501／701／Cricket、ローカル2人対戦と1投取消の遊び方と開発の裏側を解説します。" />
+<meta property="og:url" content="https://kisaragiranka.github.io/ailight/blog/neo-darts-rush-guide.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#F0E6D2; --surface:#f8fafc; --surface2:#f1f5f9; --ink:#111827; --muted:#5b6472; --line:#d7dce3; --line-soft:#e7ebef;
+    --cat:#374151; --cat-dark:#374151;
+    --radius:8px;
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
+    --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px; --space-20:80px; --space-24:96px;
+    --page-pad:16px;
+    color-scheme:light;
+  }
+  body.theme-items{--cat:#f59e0b; --cat-dark:#b45309}
+  body.theme-ai{--cat:#06b6d4; --cat-dark:#0e7490}
+  body.theme-games{--cat:#ec4899; --cat-dark:#be185d}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,-apple-system,sans-serif;font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+  a{color:#1d4ed8;text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 var(--page-pad) var(--space-16)}
+  ::selection{background:#111827;color:#fff}
+  /* ---------- HEADER (dark news bar) ---------- */
+  .site-head{position:sticky;top:0;z-index:30;display:flex;gap:var(--space-4);align-items:center;background:#111827;color:#fff;margin:0 calc(var(--page-pad) * -1);padding:var(--space-3) var(--page-pad)}
+  .brand{display:inline-flex;align-items:center;min-height:48px;font-weight:900;font-size:1.25rem;letter-spacing:.04em;text-decoration:none;color:#fff}
+  .brand small{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#fbbf24;margin-left:8px}
+  .site-head nav{margin-left:auto;display:flex;gap:var(--space-5)}
+  .site-head nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-1);font-size:1rem;font-weight:700;text-decoration:none;color:#e5e7eb}
+  .site-head nav a:hover{color:#fff;text-decoration:underline}
+  /* ---------- HERO / ARTICLE HEAD ---------- */
+  .hero{padding:var(--space-8) 0 var(--space-2)}
+  .meta-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .meta-bar time{font-size:1rem;font-weight:700;color:var(--muted)}
+  .cat{display:inline-block;min-width:92px;text-align:center;padding:var(--space-1) var(--space-3);border-radius:5px;color:#fff;font-size:.875rem;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+  .cat-items{background:#b45309}
+  .cat-ai{background:#0e7490}
+  .cat-games{background:#be185d}
+  .cat-news{background:#374151}
+  h1{font-weight:900;font-size:clamp(2.125rem,6vw,2.5rem);line-height:1.3;margin:var(--space-4) 0 var(--space-3);letter-spacing:.02em}
+  .lead{max-width:760px;color:var(--muted);font-size:1.25rem;margin:0;line-height:1.5}
+  .lead strong{color:var(--ink)}
+  .pr-note{margin-top:var(--space-4);border:1px solid var(--line);border-left:6px solid var(--cat);border-radius:var(--radius);background:var(--surface);padding:var(--space-3) var(--space-4);font-size:.875rem;font-weight:700;color:var(--ink);max-width:760px;line-height:1.6}
+  /* ---------- ARTICLE LIST (news rows) ---------- */
+  .list-head{margin-top:var(--space-8);background:#111827;color:#fff;font-weight:800;font-size:1rem;padding:var(--space-2) var(--space-4);border-radius:6px 6px 0 0}
+  .postlist{border:1px solid var(--line);border-top:none;border-radius:0 0 6px 6px;overflow:hidden}
+  .postrow{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-4);border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ink)}
+  .postrow:last-child{border-bottom:none}
+  .postrow:hover{background:var(--surface);text-decoration:none}
+  .postrow .pmain{flex:1 1 auto;min-width:0}
+  .postrow .ptitle{display:block;font-size:1.125rem;font-weight:800;line-height:1.55;color:var(--ink)}
+  .postrow:hover .ptitle{color:#1d4ed8;text-decoration:underline}
+  .postrow .pdesc{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:var(--space-1);line-height:1.6}
+  .postrow time{flex:0 0 auto;font-size:.875rem;font-weight:700;color:var(--muted);padding-top:var(--space-1);white-space:nowrap}
+  /* ---------- ARTICLE BODY ---------- */
+  article{max-width:800px}
+  .toc{margin-top:var(--space-8);border:2px solid var(--ink);border-radius:var(--radius);padding:var(--space-4) var(--space-5);background:var(--surface)}
+  .toc h2{font-size:1rem;letter-spacing:.08em;margin:0 0 8px;font-weight:900;color:var(--ink)}
+  .toc ol{margin:0;padding-left:1.4em}
+  .toc li{margin:0;font-size:1rem}
+  .toc li a{display:flex;align-items:center;min-height:48px;padding:var(--space-1) 0}
+  article section{margin-top:var(--space-12)}
+  article h2{font-size:clamp(1.5rem,3.5vw,1.75rem);font-weight:900;letter-spacing:.02em;border-left:7px solid var(--cat);background:var(--surface);padding:var(--space-3) var(--space-4);margin:0 0 var(--space-4);line-height:1.3;border-radius:0 6px 6px 0}
+  article p{margin:0 0 var(--space-4);font-size:1.125rem;line-height:1.67}
+  article ul{margin:0 0 var(--space-4);padding-left:1.3em}
+  article li{margin:var(--space-2) 0;font-size:1.125rem;line-height:1.67}
+  .itemrow{display:flex;justify-content:space-between;gap:var(--space-4);align-items:center;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:var(--space-4) var(--space-5);margin:var(--space-4) 0}
+  .itemrow .iname{font-weight:700;line-height:1.6}
+  .itemrow .iview{display:inline-flex;align-items:center;min-height:48px;white-space:nowrap;font-weight:800;text-decoration:none;color:var(--cat-dark)}
+  .itemrow .iview:hover{text-decoration:underline}
+  .related{margin-top:var(--space-12);border-top:2px solid var(--ink);padding-top:var(--space-4)}
+  .related h2{border-left:none;background:none;font-size:1.125rem;padding:0}
+  .related ul{list-style:none;padding:0;margin:0}
+  .related li{border-bottom:1px solid var(--line-soft);padding:0;margin:0}
+  .related li a{display:flex;align-items:center;min-height:48px;padding:var(--space-1) 0}
+  /* ---------- AD (忍者AdMax 記事内バナー 300x250) ---------- */
+  .ad-box{margin:var(--space-8) 0;text-align:center}
+  .ad-box .ad-label{display:block;font-size:.75rem;letter-spacing:.18em;color:var(--muted);margin-bottom:var(--space-2)}
+  .ad-box script{display:inline-block}
+  .ad-box{max-width:100%;overflow:hidden}
+  .ad-box ins,.ad-box iframe,.ad-box img{max-width:100%}
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:var(--space-16);border-top:2px solid var(--ink);padding-top:var(--space-4);color:var(--muted);font-size:.875rem;line-height:1.6}
+  footer .links{display:flex;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-2)}
+  footer a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:599px){
+    .postrow{flex-wrap:wrap;gap:8px}
+    .postrow .cat{min-width:84px}
+    .postrow time{padding-top:0}
+    .postrow .pmain{flex:1 1 100%;order:3}
+    .itemrow{flex-direction:column;align-items:flex-start;gap:8px}
+    .site-head{flex-wrap:wrap;gap:8px}
+  }
+  /* ---------- UNIFIED DESIGN TOKENS (2026-12-24, report sec.8) ---------- */
+  @media (min-width:600px){:root{--page-pad:24px}}
+  @media (min-width:1200px){:root{--page-pad:32px}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+
+  /* ===== UX COMPONENTS + LIQUID GLASS (2026-12-24) =====
+     Patterns: Preline UI (Scroll Indicator / Scrollspy / Progress ring),
+     Scrolltide (Sunlens row lens / Glow Ring), HyperUI (Blog Cards hover),
+     affectUI (Badge with pulsing live dot),
+     Liquid Glass UI (backdrop blur+saturate, SVG feTurbulence/feDisplacementMap
+     refraction on backdrop, moving sheen). Fallbacks keep the plain look. */
+  .read-progress{position:fixed;top:0;left:0;z-index:80;width:100%;height:4px;background:linear-gradient(90deg,var(--cat),var(--cat-dark));transform:scaleX(0);transform-origin:0 50%}
+  .site-head{overflow:hidden}
+  .site-head>*{position:relative;z-index:1}
+  .site-head::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.13) 50%,transparent 68%);transform:translateX(-130%);animation:lg-sheen 10s ease-in-out infinite;pointer-events:none}
+  @keyframes lg-sheen{0%,55%{transform:translateX(-130%)}90%,100%{transform:translateX(130%)}}
+  @supports (backdrop-filter:blur(12px)){
+    .site-head{background:rgba(17,24,39,.86);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
+  }
+  .glass{background:rgba(248,250,252,.58);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(17,24,39,.12),inset 0 1px 0 rgba(255,255,255,.85)}
+  @supports (backdrop-filter:blur(10px)){
+    .glass{backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%)}
+    .glass-refract{backdrop-filter:url(#lg-refract) blur(6px) saturate(160%)}
+  }
+  .toc{background:rgba(248,250,252,.66);box-shadow:0 8px 32px rgba(17,24,39,.10),inset 0 1px 0 rgba(255,255,255,.85)}
+  @supports (backdrop-filter:blur(10px)){
+    .toc{backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)}
+  }
+  .toc li a{border-left:3px solid transparent;padding-left:var(--space-2);transition:background .25s ease,border-color .25s ease,color .25s ease}
+  .toc li a:hover{background:rgba(255,255,255,.55);text-decoration:none}
+  .toc li a.spy-active{border-left-color:var(--cat);background:rgba(255,255,255,.6);color:var(--cat-dark);font-weight:900}
+  body.reveal-ready article section,body.reveal-ready .postrow{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease,background .2s ease}
+  body.reveal-ready article section.reveal-in,body.reveal-ready .postrow.reveal-in{opacity:1;transform:none}
+  .postrow{position:relative}
+  .postrow::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.8),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+  .postrow:hover::before{opacity:1}
+  .postrow>*{position:relative}
+  .new-badge{display:inline-flex;align-items:center;gap:6px;background:#b91c1c;color:#fff;font-size:.75rem;font-weight:900;letter-spacing:.08em;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:2px}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:live-pulse 1.6s ease-in-out infinite}
+  @keyframes live-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 5px rgba(255,255,255,0)}}
+  .share-bar{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;max-width:800px;margin-top:var(--space-12);border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
+  .share-label{font-weight:900;font-size:.875rem}
+  .share-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-4);border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.65);color:var(--ink);font-weight:800;font-size:.875rem;cursor:pointer;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+  .share-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,24,39,.16);text-decoration:none}
+  .copy-done{font-size:.875rem;font-weight:700;color:var(--cat-dark)}
+  .to-top{position:fixed;right:16px;bottom:16px;z-index:70;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-family:inherit;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
+  .to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .to-top.show:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(17,24,39,.2),inset 0 1px 0 rgba(255,255,255,.85)}
+  .to-top svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .to-top .ring-bg{fill:none;stroke:rgba(17,24,39,.14);stroke-width:3}
+  .to-top .ring-fg{fill:none;stroke:var(--cat-dark);stroke-width:3;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+  .to-top-arrow{font-size:1.25rem;font-weight:900;line-height:1}
+
+  /* ===== SCROLLTIDE ROUND 2 (2026-12-25) =====
+     shaders "Flat Tide" (stacked swells in solid inks, each rolling against
+     the one behind) -> lightweight Canvas wave band under the index hero;
+     shaders "Paper Clouds" (paper layers drifting at different depths) ->
+     scroll-parallax glow behind .hero; components "Vellum Card" (frosted
+     glass leaning after the pointer) -> subtle 3D tilt on index rows;
+     videos logo-reveal idea -> staggered brand letters on load.
+     All motion stops under prefers-reduced-motion (global rule above +
+     JS guards). */
+  .hero{position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;right:-48px;top:-16px;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 38% 38%,rgba(17,24,39,.07),rgba(17,24,39,0) 68%);background:radial-gradient(circle at 38% 38%,color-mix(in srgb,var(--cat) 15%,transparent),transparent 68%);transform:translate3d(0,var(--py,0px),0)}
+  .brand-anim .brand-ch{display:inline-block;opacity:0;animation:st-brand .7s cubic-bezier(.22,.8,.3,1) forwards}
+  .brand-anim small{animation:st-fade .9s ease .38s both}
+  @keyframes st-brand{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  @keyframes st-fade{from{opacity:0}to{opacity:1}}
+  .tide-band{height:var(--space-24);margin-top:var(--space-8);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:linear-gradient(180deg,#efe4cb,#eadfc4)}
+  .tide-band canvas{display:block;width:100%;height:100%}
+  .tide-band + .list-head{margin-top:var(--space-4)}
+  @media (max-width:599px){.tide-band{height:var(--space-16)}}
+  body.reveal-ready .postrow.tilting{transition:transform .18s ease-out,background .2s ease,opacity .6s ease}
+  .postrow.tilting{box-shadow:0 12px 28px rgba(17,24,39,.12);z-index:1}
+</style>
+</head>
+<body class="theme-games">
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="./index.html">AILight<small>Blog</small></a>
+    <nav>
+      <a href="../index.html">会社紹介・事業内容</a>
+      <a href="./index.html">ブログ</a>
+    </nav>
+  </header>
+
+  <div class="hero fade">
+    <div class="meta-bar"><span class="cat cat-games">ゲーム</span><time datetime="2026-12-25">2026年12月25日</time></div>
+    <h1>NEO DARTS RUSH完全ガイド｜ルールと対戦の楽しみ方</h1>
+    <p class="lead">AILightの看板ダーツゲーム「NEO DARTS RUSH」を紹介。501／701／Cricket、ローカル2人対戦と1投取消の遊び方と開発の裏側を解説します。</p>
+    <p class="pr-note">本ページはプロモーションが含まれています</p>
+  </div>
+  <article class="fade2">
+    <div class="toc">
+      <h2>目次 — Contents</h2>
+      <ol>
+        <li>NEO DARTS RUSHとは</li>
+        <li>選べる3つのルール：501／701／Cricket</li>
+        <li>ローカル2人対戦とLEG形式</li>
+        <li>1投取消で安心して投げられる</li>
+        <li>遊び方：対戦開始までの3ステップ</li>
+        <li>開発の裏話：実機のダーツに寄せる調整</li>
+        <li>まとめ</li>
+      </ol>
+    </div>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+    <section>
+      <h2>NEO DARTS RUSHとは</h2>
+      <p>NEO DARTS RUSHは、AILightの看板タイトルである本格ダーツゲームです。GAME-001として最も長く育ててきた作品で、現在のバージョンはVER 3.5.0。ブラウザでそのまま遊べるため、インストールは不要です。公開中の5本全体の紹介は<a href="./our-games.html">自作ゲーム5本を無料公開中｜ブラウザで遊べるAILight作品</a>にまとめていますが、この記事では1本だけを深掘りします。</p><p>開発で大切にしたのは、スマートフォンやパソコンの画面の中でも「本物のダーツを投げる感覚」に近づけることです。得点計算を自動で行うだけでなく、対戦の流れや緊張感まで再現することを目指しました。ダーツが好きな人はもちろん、ルールをこれから覚える人にも入りやすい作りにしています。</p><div class="itemrow"><span class="iname">NEO DARTS RUSH<br><span style="font-weight:400;color:var(--muted);font-size:.8rem">GAME-001 / VER 3.5.0</span></span><a class="iview" href="https://kisaragiranka.github.io/NeoDartsRushGame/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ →</a></div>
+    </section>
+    <section>
+      <h2>選べる3つのルール：501／701／Cricket</h2>
+      <p>遊べるルールは501、701、Cricketの3種類です。501と701は、持ち点をちょうど0にするまで減らしていく定番のゼロワンゲーム。残り点数をどう組み立てるか、最後の上がり目をどう作るかという駆け引きが醍醐味です。持ち点が多い701は長めの対戦に、501はテンポよく回したいときに合っています。</p><p>Cricketは、決められたナンバーを狙ってマークを重ね、陣地を取り合うルールです。得点を減らすのではなく「先に閉じるか、点を稼ぐか」の読み合いになるため、ゼロワンとはまったく違う頭の使い方をします。気分や相手に合わせてルールを変えるだけで、同じボードでも新鮮に遊べます。</p>
+    </section>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+    <section>
+      <h2>ローカル2人対戦とLEG形式</h2>
+      <p>対戦は、1台の端末を渡し合うローカル2人対戦に対応しています。オンライン対戦ではない分、その場にいる相手と顔を合わせて盛り上がれるのが持ち味です。勝敗はLEG形式で数えるため、1レグで負けても次のレグで取り返す流れが自然に生まれます。</p><p>実際のダーツでも、短い勝負を積み重ねる形式は集中力を保ちやすく、逆転の見せ場も多くなります。家で家族や友人と交代で投げる使い方はもちろん、1人でスコアを詰める練習相手として使うこともできます。</p>
+    </section>
+    <section>
+      <h2>1投取消で安心して投げられる</h2>
+      <p>NEO DARTS RUSHの特徴のひとつが「1投取消」機能です。投げたダーツのスコアだけでなく、マークやコンボの状態まで完全に巻き戻せるため、押し間違いや入力ミスがあっても対戦を最初からやり直す必要がありません。</p><p>端末を渡し合う対戦では、操作に慣れていない人が触る場面も多くなります。間違えても1投だけ戻せると分かっていることで、初めての人でも気負わずに参加できます。この安心感は、対戦ゲームを長く遊んでもらううえで欠かせない要素だと考えて実装しました。</p>
+    </section>
+    <section>
+      <h2>遊び方：対戦開始までの3ステップ</h2>
+      <p>遊び方はシンプルです。まず公開ページを開き、501／701／Cricketの中からルールを選びます。次にプレイヤーを設定して対戦を開始し、あとは画面の案内に沿って投げるだけです。得点や残り点数の計算は自動で行われるため、プレイヤーは狙いと組み立てに集中できます。</p><ul><li>ステップ1：公開ページをブラウザで開く（インストール不要）</li><li>ステップ2：ルールとプレイヤーを選んで対戦開始</li><li>ステップ3：交代で投げ、間違えたら1投取消で戻す</li></ul><p>制作の現場で使っている機材に興味がある方は、<a href="./recommended-items.html">制作の現場で使うおすすめアイテム5選｜AILight厳選</a>もあわせてご覧ください。</p>
+    </section>
+    <section>
+      <h2>開発の裏話：実機のダーツに寄せる調整</h2>
+      <p>開発では、AILight代表が実際にダーツを遊ぶ立場であることが大きな助けになりました。PDCの試合観戦で感じる本格ダーツの空気感を、ブラウザゲームの操作感へどう落とし込むかが、バージョンを重ねるごとのテーマです。VER 3.5.0までアップデートを続けてきたのも、遊ぶたびに見つかる小さな違和感をひとつずつ直してきた積み重ねです。</p><p>ゲーム制作全体の進め方は、企画からリリース・運営までを部門で分ける体制で回しています。動画制作の工程と考え方は近く、<a href="./ai-video-production-workflow.html">AI動画制作の工程を全公開｜台本・映像・音声の作り方を解説</a>でも紹介しています。完成して終わりではなく、公開後も育て続けることがAILightの制作スタイルです。</p>
+    </section>
+    <section>
+      <h2>まとめ</h2>
+      <p>NEO DARTS RUSHは、501／701／Cricketの3ルール、ローカル2人対戦とLEG形式、そしてスコア・マーク・コンボまで巻き戻せる1投取消を備えた、AILightの看板ダーツゲームです。ブラウザでそのまま遊べるので、ダーツ好きの方はもちろん、ルールを覚えたい方の入口としてもおすすめです。他の4本は<a href="./our-games.html">自作ゲーム5本を無料公開中｜ブラウザで遊べるAILight作品</a>で紹介しています。その他の記事は<a href="./index.html">ブログトップ</a>からご覧いただけます。</p>
+    </section>
+    <div class="ad-box"><span class="ad-label">広告</span>
+    <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
+  </div>
+  
+    <div class="share-bar glass"><span class="share-label">この記事をシェア</span><a class="share-btn" href="https://twitter.com/intent/tweet?text=NEO%20DARTS%20RUSH%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E3%83%AB%E3%83%BC%E3%83%AB%E3%81%A8%E5%AF%BE%E6%88%A6%E3%81%AE%E6%A5%BD%E3%81%97%E3%81%BF%E6%96%B9%EF%BD%9CAILight%E3%83%96%E3%83%AD%E3%82%B0&url=https%3A%2F%2Fkisaragiranka.github.io%2Failight%2Fblog%2Fneo-darts-rush-guide.html" target="_blank" rel="noopener">Xでシェア</a><button class="share-btn" type="button" data-copy-link="https://kisaragiranka.github.io/ailight/blog/neo-darts-rush-guide.html">リンクをコピー</button><span class="copy-done" role="status" aria-live="polite"></span></div>
+  </article>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">AILight トップ</a>
+      <a href="./index.html">ブログトップ</a>
+      <a href="./privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>Amazonのアソシエイトとして、AILightは適格販売により収入を得ています。</p>
+    <p>AILight（アイライト）ブログ — AIイラスト・動画・ゲーム・noteの制作記録とおすすめアイテム。</p>
+  </footer>
+</div>
+
+<div class="read-progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="lg-refract" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs></svg>
+<button type="button" id="toTop" class="to-top glass glass-refract" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" cx="24" cy="24" r="20"/></svg><span class="to-top-arrow" aria-hidden="true">↑</span></button>
+<script>
+(function(){
+  var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = document.documentElement;
+  /* Reading progress bar + back-to-top ring (Preline Scroll Indicator style) */
+  var bar = document.querySelector('.read-progress');
+  var btn = document.getElementById('toTop');
+  var ring = btn ? btn.querySelector('.ring-fg') : null;
+  var CIRC = 125.66;
+  function onScroll(){
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p + ')';
+    if (ring) ring.style.strokeDashoffset = (CIRC * (1 - p)).toFixed(2);
+    if (btn) btn.classList.toggle('show', doc.scrollTop > 400);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (btn) btn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: REDUCE ? 'auto' : 'smooth'});
+  });
+  /* TOC: linkify items + scrollspy (Preline Scrollspy style) */
+  var tocItems = document.querySelectorAll('.toc ol li');
+  var sections = document.querySelectorAll('article section');
+  if (tocItems.length && tocItems.length === sections.length) {
+    var links = [];
+    tocItems.forEach(function(li, i){
+      var id = 'sec-' + (i + 1);
+      sections[i].id = id;
+      var a = document.createElement('a');
+      a.href = '#' + id;
+      a.textContent = li.textContent.trim();
+      li.textContent = '';
+      li.appendChild(a);
+      links.push(a);
+    });
+    if ('IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) {
+            links.forEach(function(l){
+              l.classList.toggle('spy-active', l.getAttribute('href') === '#' + e.target.id);
+            });
+          }
+        });
+      }, {rootMargin: '-25% 0px -65% 0px'});
+      sections.forEach(function(s){ spy.observe(s); });
+    }
+  }
+  /* Reveal on scroll for sections / list rows (skipped with reduced motion) */
+  var revealTargets = document.querySelectorAll('article section, .postrow');
+  if (!REDUCE && 'IntersectionObserver' in window && revealTargets.length) {
+    document.body.classList.add('reveal-ready');
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('reveal-in'); ro.unobserve(e.target); }
+      });
+    }, {threshold: 0.06});
+    revealTargets.forEach(function(t){ ro.observe(t); });
+  }
+  /* List row lens highlight following the pointer (Scrolltide Sunlens style) */
+  if (window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.postrow').forEach(function(r){
+      r.addEventListener('pointermove', function(e){
+        var b = r.getBoundingClientRect();
+        r.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 100) + '%');
+        r.style.setProperty('--my', ((e.clientY - b.top) / b.height * 100) + '%');
+      });
+    });
+  }
+  /* Copy link button (Preline Copy Markup style) */
+  document.querySelectorAll('[data-copy-link]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var url = b.getAttribute('data-copy-link');
+      var done = b.parentElement.querySelector('.copy-done');
+      function ok(){ if (done) done.textContent = 'コピーしました'; }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+
+<script>
+/* ===== Scrolltide round 2 (2026-12-25): brand reveal / hero parallax / row tilt / tide waves ===== */
+(function(){
+  var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Brand logo reveal: staggered letters (Scrolltide Videos logo-reveal idea) */
+  var brand = document.querySelector('.brand');
+  if (brand && !REDUCE) {
+    var node = brand.firstChild;
+    if (node && node.nodeType === 3 && node.textContent.trim()) {
+      var frag = document.createDocumentFragment();
+      node.textContent.split('').forEach(function(ch, i){
+        var s = document.createElement('span');
+        s.className = 'brand-ch';
+        s.style.animationDelay = (i * 45) + 'ms';
+        s.textContent = ch;
+        frag.appendChild(s);
+      });
+      brand.replaceChild(frag, node);
+      brand.classList.add('brand-anim');
+    }
+  }
+  /* Hero parallax glow (Paper Clouds: layers drifting at different depths) */
+  var hero = document.querySelector('.hero');
+  if (hero && !REDUCE) {
+    var ticking = false;
+    var upd = function(){
+      var r = hero.getBoundingClientRect();
+      var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      p = Math.max(-1, Math.min(1, p));
+      hero.style.setProperty('--py', (p * -16).toFixed(1) + 'px');
+      ticking = false;
+    };
+    window.addEventListener('scroll', function(){
+      if (!ticking) { ticking = true; window.requestAnimationFrame(upd); }
+    }, {passive:true});
+    upd();
+  }
+  /* Subtle 3D tilt on index rows (Vellum Card: glass leaning after the pointer) */
+  if (!REDUCE && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.postrow').forEach(function(r){
+      r.addEventListener('pointermove', function(e){
+        var b = r.getBoundingClientRect();
+        var dx = (e.clientX - b.left) / b.width - 0.5;
+        var dy = (e.clientY - b.top) / b.height - 0.5;
+        r.classList.add('tilting');
+        r.style.transform = 'perspective(900px) rotateX(' + (-dy * 3).toFixed(2) + 'deg) rotateY(' + (dx * 3).toFixed(2) + 'deg)';
+      });
+      r.addEventListener('pointerleave', function(){
+        r.style.transform = '';
+        window.setTimeout(function(){ r.classList.remove('tilting'); }, 200);
+      });
+    });
+  }
+  /* Flat Tide wave band (index only): stacked swells rolling against each other.
+     Canvas 2D, ~30fps throttle, DPR capped at 1.5, runs only while visible. */
+  var cv = document.getElementById('tideCanvas');
+  if (cv) {
+    var ctx = cv.getContext('2d');
+    var W = 0, H = 0, running = false, raf = 0, last = 0;
+    var layers = [
+      {base:0.34, amp:9,  len:0.010,  speed:0.30,  par:0.010, color:'rgba(17,24,39,0.08)'},
+      {base:0.52, amp:12, len:0.0075, speed:-0.22, par:0.018, color:'rgba(198,113,63,0.12)'},
+      {base:0.70, amp:8,  len:0.013,  speed:0.42,  par:0.028, color:'rgba(17,24,39,0.15)'}
+    ];
+    function size(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.max(1, Math.round(W * dpr));
+      cv.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function draw(t){
+      var sc = window.scrollY || 0;
+      ctx.clearRect(0, 0, W, H);
+      layers.forEach(function(L){
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (var x = 0; x <= W; x += 4) {
+          var y = H * L.base
+            + Math.sin(x * L.len + t * L.speed + sc * L.par) * L.amp
+            + Math.sin(x * L.len * 0.45 - t * L.speed * 0.6 + sc * L.par * 0.5) * L.amp * 0.6;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fillStyle = L.color;
+        ctx.fill();
+      });
+    }
+    function loop(ts){
+      if (!running) return;
+      if (ts - last >= 33) { last = ts; draw(ts / 1000); }
+      raf = window.requestAnimationFrame(loop);
+    }
+    function start(){ if (!running && !REDUCE) { running = true; raf = window.requestAnimationFrame(loop); } }
+    function stop(){ running = false; if (raf) window.cancelAnimationFrame(raf); }
+    size();
+    draw(0);
+    if (!REDUCE) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(en){
+          if (en[0].isIntersecting) start(); else stop();
+        }, {threshold: 0.02}).observe(cv);
+      } else { start(); }
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden) { stop(); return; }
+        var r = cv.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) start();
+      });
+      var rto;
+      window.addEventListener('resize', function(){
+        window.clearTimeout(rto);
+        rto = window.setTimeout(function(){ size(); draw(0); }, 200);
+      });
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

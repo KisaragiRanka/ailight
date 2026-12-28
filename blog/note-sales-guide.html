@@ -185,6 +185,17 @@
   @media (max-width:599px){.tide-band{height:var(--space-16)}}
   body.reveal-ready .postrow.tilting{transition:transform .18s ease-out,background .2s ease,opacity .6s ease}
   .postrow.tilting{box-shadow:0 12px 28px rgba(17,24,39,.12);z-index:1}
+
+  /* ===== ROUND 3 (2026-12-28): unified line icons + quiet micro-motion =====
+     Neat Icons idea (one icon family, one stroke, icons that move on
+     hover) re-implemented with the vendored Lucide set; motionin.design
+     restraint (motion only where it points somewhere). The global
+     reduced-motion rule above stills every transition added here. */
+  .ic{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+  .to-top svg.to-top-arrow{position:relative;width:22px;height:22px;transform:none}
+  .toc h2{display:flex;align-items:center;gap:var(--space-2)}
+  .share-btn{gap:var(--space-2)}
+  .share-btn:hover .ic{transform:translateY(-2px)}
 </style>
 </head>
 <body class="theme-ai">
@@ -205,7 +216,7 @@
   </div>
   <article class="fade2">
     <div class="toc">
-      <h2>目次 — Contents</h2>
+      <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>目次 — Contents</h2>
       <ol>
         <li>AILightのnote販売とは</li>
         <li>企画は「困りごと」から決める</li>
@@ -260,7 +271,7 @@
     <!-- admax --><script src="https://adm.shinobi.jp/s/a8a6a3af13f6fdaa2dfa94bfc663beb3"></script><!-- admax -->
   </div>
   
-    <div class="share-bar glass"><span class="share-label">この記事をシェア</span><a class="share-btn" href="https://twitter.com/intent/tweet?text=note%E8%B2%A9%E5%A3%B2%E3%81%AE%E5%A7%8B%E3%82%81%E6%96%B9%E3%82%92%E5%85%AC%E9%96%8B%EF%BD%9C%E5%AE%8C%E6%88%90%E7%A8%BF%E3%82%92%E6%AF%8E%E6%97%A51%E6%9C%AC%E5%B1%8A%E3%81%91%E3%82%8B%E4%BB%95%E7%B5%84%E3%81%BF%EF%BD%9CAILight%E3%83%96%E3%83%AD%E3%82%B0&url=https%3A%2F%2Fkisaragiranka.github.io%2Failight%2Fblog%2Fnote-sales-guide.html" target="_blank" rel="noopener">Xでシェア</a><button class="share-btn" type="button" data-copy-link="https://kisaragiranka.github.io/ailight/blog/note-sales-guide.html">リンクをコピー</button><span class="copy-done" role="status" aria-live="polite"></span></div>
+    <div class="share-bar glass"><span class="share-label">この記事をシェア</span><a class="share-btn" href="https://twitter.com/intent/tweet?text=note%E8%B2%A9%E5%A3%B2%E3%81%AE%E5%A7%8B%E3%82%81%E6%96%B9%E3%82%92%E5%85%AC%E9%96%8B%EF%BD%9C%E5%AE%8C%E6%88%90%E7%A8%BF%E3%82%92%E6%AF%8E%E6%97%A51%E6%9C%AC%E5%B1%8A%E3%81%91%E3%82%8B%E4%BB%95%E7%B5%84%E3%81%BF%EF%BD%9CAILight%E3%83%96%E3%83%AD%E3%82%B0&url=https%3A%2F%2Fkisaragiranka.github.io%2Failight%2Fblog%2Fnote-sales-guide.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>Xでシェア</a><button class="share-btn" type="button" data-copy-link="https://kisaragiranka.github.io/ailight/blog/note-sales-guide.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg>リンクをコピー</button><span class="copy-done" role="status" aria-live="polite"></span></div>
   </article>
 
   <footer>
@@ -280,7 +291,7 @@
 <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/>
 <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
 </filter></defs></svg>
-<button type="button" id="toTop" class="to-top glass glass-refract" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" cx="24" cy="24" r="20"/></svg><span class="to-top-arrow" aria-hidden="true">↑</span></button>
+<button type="button" id="toTop" class="to-top glass glass-refract" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" cx="24" cy="24" r="20"/></svg><svg class="to-top-arrow ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
 <script>
 (function(){
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

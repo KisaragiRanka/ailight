@@ -183,6 +183,37 @@
   @media (max-width:599px){.tide-band{height:var(--space-16)}}
   body.reveal-ready .postrow.tilting{transition:transform .18s ease-out,background .2s ease,opacity .6s ease}
   .postrow.tilting{box-shadow:0 12px 28px rgba(17,24,39,.12);z-index:1}
+
+  /* ===== ROUND 3 (2026-12-28): unified line icons + quiet micro-motion =====
+     Neat Icons idea (one icon family, one stroke, icons that move on
+     hover) re-implemented with the vendored Lucide set; motionin.design
+     restraint (motion only where it points somewhere). The global
+     reduced-motion rule above stills every transition added here. */
+  .ic{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+  .to-top svg.to-top-arrow{position:relative;width:22px;height:22px;transform:none}
+  .toc h2{display:flex;align-items:center;gap:var(--space-2)}
+  .share-btn{gap:var(--space-2)}
+  .share-btn:hover .ic{transform:translateY(-2px)}
+
+  /* ===== INDEX ROUND 3 (2026-12-28): filter pills / stats / hero CTA =====
+     Category pill bar over a quiet shell: The Internet Designs, Landdding
+     and Wedoflow galleries. Stat strip: Wonderlist. Verb-first hero CTA
+     with an arrow: CTA.gallery patterns. Index only - never into articles. */
+  .stat-strip{display:flex;gap:var(--space-8);flex-wrap:wrap;margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--line)}
+  .stat-strip .stat{display:flex;flex-direction:column}
+  .stat-strip .snum{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600;line-height:1.25}
+  .stat-strip .slabel{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+  .hero-cta{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;margin-top:var(--space-5);padding:0 var(--space-5);border-radius:999px;background:#111827;color:#fff;font-weight:800;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+  .hero-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,24,39,.18);text-decoration:none;color:#fff}
+  .hero-cta:hover .ic{transform:translateX(3px)}
+  .filter-bar{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-6)}
+  .filter-btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-4);border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.875rem;font-weight:800;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
+  .filter-btn .fcount{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;color:var(--muted)}
+  .filter-btn:hover{border-color:var(--ink)}
+  .filter-btn[aria-pressed="true"]{background:#111827;color:#fff;border-color:#111827}
+  .filter-btn[aria-pressed="true"] .fcount{color:#fbbf24}
+  .filter-status{margin:var(--space-3) 0 0;font-size:.875rem;font-weight:700;color:var(--muted)}
+  .postrow.is-hidden{display:none}
 </style>
 </head>
 <body>
@@ -199,9 +230,24 @@
     <div class="meta-bar"><span class="cat cat-news">新着記事</span><time datetime="2026-12-22">2026年12月22日 開始</time></div>
     <h1>AILightブログ</h1>
     <p class="lead">AIイラスト・動画・自作ゲーム・note販売の<strong>制作の裏側と、現場で使っているアイテム</strong>を記録するブログです。本体の会社紹介・事業内容は<a href="../index.html">AILightトップページ</a>をご覧ください。</p>
+    <a class="hero-cta" href="./trending-gadgets-2026.html">最新の記事を読む<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <div class="stat-strip" aria-label="ブログの概要">
+      <span class="stat"><span class="snum" data-stat-posts>11</span><span class="slabel">記事数</span></span>
+      <span class="stat"><span class="snum" data-stat-cats>5</span><span class="slabel">カテゴリ</span></span>
+      <span class="stat"><span class="snum">19:00</span><span class="slabel">毎日更新（JST）</span></span>
+    </div>
   </div>
 
   <div class="tide-band" aria-hidden="true"><canvas id="tideCanvas"></canvas></div>
+  <div class="filter-bar" role="group" aria-label="カテゴリで記事を絞り込む">
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">すべて<span class="fcount"></span></button>
+    <button type="button" class="filter-btn" data-filter="おすすめ商品" aria-pressed="false">おすすめ商品<span class="fcount"></span></button>
+    <button type="button" class="filter-btn" data-filter="AI制作" aria-pressed="false">AI制作<span class="fcount"></span></button>
+    <button type="button" class="filter-btn" data-filter="ゲーム" aria-pressed="false">ゲーム<span class="fcount"></span></button>
+    <button type="button" class="filter-btn" data-filter="note販売" aria-pressed="false">note販売<span class="fcount"></span></button>
+    <button type="button" class="filter-btn" data-filter="動画制作" aria-pressed="false">動画制作<span class="fcount"></span></button>
+  </div>
+  <p class="filter-status" aria-live="polite">すべてのカテゴリの記事 11 件を表示中</p>
   <div class="list-head">記事一覧（新着順）</div>
   <div class="postlist fade2">
     <a class="postrow" href="./trending-gadgets-2026.html">
@@ -278,7 +324,7 @@
 <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/>
 <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
 </filter></defs></svg>
-<button type="button" id="toTop" class="to-top glass glass-refract" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" cx="24" cy="24" r="20"/></svg><span class="to-top-arrow" aria-hidden="true">↑</span></button>
+<button type="button" id="toTop" class="to-top glass glass-refract" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" cx="24" cy="24" r="20"/></svg><svg class="to-top-arrow ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
 <script>
 (function(){
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -487,6 +533,42 @@
       });
     }
   }
+})();
+</script>
+
+<script>
+/* ===== Index round 3 (2026-12-28): stats recount / hero CTA target / category filter ===== */
+(function(){
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.postrow'));
+  function catOf(r){ var c = r.querySelector('.cat'); return c ? c.textContent.trim() : ''; }
+  var postsEl = document.querySelector('[data-stat-posts]');
+  if (postsEl) postsEl.textContent = rows.length;
+  var catsEl = document.querySelector('[data-stat-cats]');
+  if (catsEl) {
+    var seen = {};
+    rows.forEach(function(r){ seen[catOf(r)] = 1; });
+    catsEl.textContent = Object.keys(seen).length;
+  }
+  var cta = document.querySelector('.hero-cta');
+  if (cta && rows.length) cta.setAttribute('href', rows[0].getAttribute('href'));
+  var btns = document.querySelectorAll('.filter-btn');
+  var status = document.querySelector('.filter-status');
+  btns.forEach(function(b){
+    var f = b.getAttribute('data-filter');
+    var n = f === 'all' ? rows.length : rows.filter(function(r){ return catOf(r) === f; }).length;
+    var c = b.querySelector('.fcount');
+    if (c) c.textContent = n;
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var shown = 0;
+      rows.forEach(function(r){
+        var hit = f === 'all' || catOf(r) === f;
+        r.classList.toggle('is-hidden', !hit);
+        if (hit) { shown++; r.classList.add('reveal-in'); }
+      });
+      if (status) status.textContent = (f === 'all' ? 'すべてのカテゴリ' : '「' + f + '」') + 'の記事 ' + shown + ' 件を表示中';
+    });
+  });
 })();
 </script>
 </body>

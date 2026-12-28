@@ -453,6 +453,77 @@
     .co-hero .logo-plate{animation:none;opacity:1;filter:none;transform:none}
     .co-hero::before{animation:none;opacity:.5;transform:none}
   }
+
+  /* ---------- DESIGN UPGRADE (2026-12-28): hero chars / bento / stage frames / CTA / icon motion ---------- */
+  /* 1) Hero headline, per-character entrance (motionin.design idea):
+        JS splits the works-hero h1 lead text into .hchar spans; they rise a
+        few px while un-blurring, staggered, once, only when scrolled into
+        view. The h1's own line-rise is disabled once split so the two never
+        stack. Reduced motion: JS never splits, and this guard keeps any
+        split state fully static. */
+  .hero h1.char-anim{animation:none}
+  .hero h1 .hchar{display:inline-block;opacity:0;transform:translateY(.16em);filter:blur(5px)}
+  .hero h1.chars-in .hchar{opacity:1;transform:translateY(0);filter:blur(0);transition:opacity .65s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*55ms),transform .65s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*55ms),filter .65s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*55ms)}
+  @media (prefers-reduced-motion:reduce){
+    .hero h1 .hchar{opacity:1;transform:none;filter:none;transition:none}
+  }
+
+  /* 3) Bento summary grid (gallery-grid idea): tiles of different sizes
+        separated by hairlines (1px gap over the line color). Numbers and
+        wording are the published ones; hover only deepens the tile a touch. */
+  .stats{grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:1px solid var(--ink);padding-top:0}
+  .stat{background:var(--bg);padding:24px;transition:background-color .3s cubic-bezier(.22,1,.36,1)}
+  .stat:hover{background:#ecdfc0}
+  .stat-video{grid-column:span 2}
+  .stat-note{grid-column:span 2}
+  .stat-subs{display:flex;gap:32px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft)}
+  .stat-sub b{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho","Shippori Mincho B1",Georgia,serif;font-size:1.375rem;line-height:1.2;font-weight:600}
+  .stat-sub>span{display:block;margin-top:4px;font-size:.75rem;color:var(--muted);line-height:1.7}
+  @media (min-width:840px){
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .stat-video{grid-column:span 2;grid-row:span 2}
+    .stat-video>b{font-size:clamp(3rem,6vw,4.5rem)}
+    .stat-game{grid-column:span 2}
+    .stat-note{grid-column:span 1}
+  }
+
+  /* 4) Game stage frames (shotreel idea): each game's title plate sits in a
+        uniform-ratio frame with an inner hairline, on a slightly deeper
+        beige pedestal — a framed work on a stand. No new imagery. */
+  .gstage{display:flex;flex-direction:column}
+  .gframe{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;aspect-ratio:16/9;padding:20px;border:1px solid var(--line);background:#f3ead2}
+  .gframe::after{content:"";position:absolute;inset:6px;border:1px solid var(--line-soft);pointer-events:none}
+  .gframe .gtags{justify-content:center}
+  .gframe h3{margin:0}
+  .game.feature .gframe{aspect-ratio:21/9}
+  .gpedestal{height:14px;margin:0 14px;background:#e2d0a4;border:1px solid var(--line);border-top:none;border-radius:0 0 3px 3px}
+  @media (max-width:599px){
+    .game.feature .gframe{aspect-ratio:16/9}
+  }
+
+  /* 2) Final CTA band (cta.gallery idea): directly before the footer.
+        One clay-filled primary button + one underlined secondary link.
+        Hover only deepens the button color — no scale, no lift. */
+  .cta-final{margin-top:80px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:32px 4px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+  .cta-final h2{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Shippori Mincho B1",Georgia,serif;font-size:1.5rem;margin:0;font-weight:600;letter-spacing:.03em}
+  .cta-final p{margin:4px 0 0;font-size:.875rem;color:var(--muted);line-height:1.9;max-width:560px}
+  .cta-final-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .cta-final-btn{appearance:none;border:1px solid var(--clay-ink);background:var(--clay-ink);color:#fff;border-radius:var(--radius);padding:12px 24px;font:inherit;font-weight:700;font-size:1rem;letter-spacing:.05em;cursor:pointer;min-height:var(--tap);white-space:nowrap;transition:background .2s ease,border-color .2s ease}
+  .cta-final-btn:hover{background:#7e3a22;border-color:#7e3a22}
+  .cta-final-link{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:700;font-size:1rem;text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:4px}
+  @media (min-width:600px){ .cta-final{margin-top:var(--space-16)} }
+  @media (min-width:840px){ .cta-final{margin-top:var(--space-20)} }
+
+  /* 5) Icon hover micro-motion (neaticons idea, existing Hugeicons-style
+        SVGs only): icons lift a couple of px on hover of their control.
+        Fine pointers only; fully off under reduced motion. */
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference){
+    .ext-ic,.bizcard h3 .li,.sns-card .gobtn a svg,#totop svg{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+    a:hover .ext-ic,button:hover .ext-ic{transform:translateY(-1.5px)}
+    .bizcard:hover h3 .li{transform:translateY(-2px)}
+    .sns-card .gobtn a:hover svg{transform:translateY(-1.5px)}
+    #totop:hover svg{transform:translateY(-2px)}
+  }
 </style>
 </head>
 <body>
@@ -617,10 +688,10 @@
     <p class="hero-lead">YouTubeチャンネル<strong>「卵かけ7番」</strong>の「もしも」シリーズを中心に、遊べるゲーム5本、Xで発信するAIイラスト、noteの有料記事まで。<strong>4つの制作ライン</strong>が並行して動いています。</p>
 
     <div class="stats" aria-label="実績サマリー">
-      <div class="stat"><i class="c-red"></i><b>35<span style="font-size:1rem"> 本</span></b><span>YouTube動画の制作案件<br>うち19本が公開済み</span></div>
-      <div class="stat"><i class="c-teal"></i><b>5<span style="font-size:1rem"> 本</span></b><span>遊べるゲーム<br>「ゲームまとめ」とGitHub Pagesで公開</span></div>
-      <div class="stat"><i class="c-violet"></i><b>27<span style="font-size:1rem"> 件</span></b><span>AIイラスト案件（IL-001〜027）<br>X @AILight0719 で発信</span></div>
-      <div class="stat"><i class="c-amber"></i><b>13<span style="font-size:1rem"> 本</span></b><span>note有料記事を公開済み<br>完成稿は全19原稿</span></div>
+      <div class="stat stat-video"><i class="c-red"></i><b>35<span style="font-size:1rem"> 本</span></b><span>YouTube動画の制作案件<br>うち19本が公開済み</span><div class="stat-subs"><div class="stat-sub"><b>9,031<span style="font-size:.75rem"> 回</span></b><span>総再生回数</span></div><div class="stat-sub"><b>12<span style="font-size:.75rem"> 人</span></b><span>チャンネル登録者</span></div></div></div>
+      <div class="stat stat-game"><i class="c-teal"></i><b>5<span style="font-size:1rem"> 本</span></b><span>遊べるゲーム<br>「ゲームまとめ」とGitHub Pagesで公開</span></div>
+      <div class="stat stat-illust"><i class="c-violet"></i><b>27<span style="font-size:1rem"> 件</span></b><span>AIイラスト案件（IL-001〜027）<br>X @AILight0719 で発信</span></div>
+      <div class="stat stat-note"><i class="c-amber"></i><b>13<span style="font-size:1rem"> 本</span></b><span>note有料記事を公開済み<br>完成稿は全19原稿</span></div>
     </div>
   </header>
 
@@ -750,36 +821,36 @@
     <p class="sec-note">制作したゲームはすべて、Muse内の「ゲームまとめ」と <strong>GitHub Pages</strong> の両方で、そのまま遊べる形で公開しています。各ゲームのカードにあるボタンから、GitHub Pagesの公開ページへ新しいタブでそのまま飛べます。企画・リサーチからリリース・運営まで6部門の制作体制で作られました。</p>
     <div class="games">
       <article class="game feature" data-title="NEO DARTS RUSH ダーツ">
-        <div class="gtags"><span class="gtag">GAME-001</span><span class="gtag">VER 3.5.0</span><span class="gtag">看板タイトル</span></div>
-        <h3>NEO DARTS RUSH<span class="sub">本格ダーツゲーム</span></h3>
+        <div class="gstage"><div class="gframe"><div class="gtags"><span class="gtag">GAME-001</span><span class="gtag">VER 3.5.0</span><span class="gtag">看板タイトル</span></div>
+        <h3>NEO DARTS RUSH<span class="sub">本格ダーツゲーム</span></h3></div><div class="gpedestal" aria-hidden="true"></div></div>
         <p class="gdesc">501／701／Cricket対応。端末を渡し合うローカル2人対戦（LEG形式）と、スコア・マーク・コンボまで完全に巻き戻せる「1投取消」機能を搭載。ロジックテスト44件を通過した、最も長く育てているタイトルです。</p>
         <div class="gmeta">501 / 701 / CRICKET — 2P PASS &amp; PLAY — UNDO</div>
         <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/NeoDartsRushGame/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="game" data-title="歩数タウン 歩数 まちづくり">
-        <div class="gtags"><span class="gtag">GAME-002</span><span class="gtag">歩数連動</span></div>
-        <h3>歩数タウン<span class="sub">歩くほど町が育つ、まちづくりゲーム</span></h3>
+        <div class="gstage"><div class="gframe"><div class="gtags"><span class="gtag">GAME-002</span><span class="gtag">歩数連動</span></div>
+        <h3>歩数タウン<span class="sub">歩くほど町が育つ、まちづくりゲーム</span></h3></div><div class="gpedestal" aria-hidden="true"></div></div>
         <p class="gdesc">Apple Healthの歩数を連携し、1歩＝1TPとして建物を建てて町を発展させるゲーム。建物10種、区画は最大12列・60区画まで拡張可能。実データ移行時点では建物28件・人口49,200人・Lv.5に到達。</p>
         <div class="gmeta">APPLE HEALTH SYNC — TOWN BUILDING</div>
         <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/step-town/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a><span class="gnote">GitHub版は歩数手入力版です（スペース版の街とは連動しない別データ）</span></div>
       </article>
       <article class="game" data-title="蒼波グランプリ ボートレース">
-        <div class="gtags"><span class="gtag">GM-003</span><span class="gtag">3DCG</span></div>
-        <h3>蒼波グランプリ<span class="sub">ボートレース・シミュレーター</span></h3>
+        <div class="gstage"><div class="gframe"><div class="gtags"><span class="gtag">GM-003</span><span class="gtag">3DCG</span></div>
+        <h3>蒼波グランプリ<span class="sub">ボートレース・シミュレーター</span></h3></div><div class="gpedestal" aria-hidden="true"></div></div>
         <p class="gdesc">6艇・舟券7種。オッズは全720通りの着順確率から払戻率75%で算出。3DCGレース表示、グレード開催（一般〜SG）、フライングや転覆の判定、実況まで入った本格仕様です。</p>
         <div class="gmeta">6 BOATS — 1R〜12R — VIRTUAL POINTS</div>
         <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/souhaku-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="game" data-title="疾風グランプリ 競馬 3D">
-        <div class="gtags"><span class="gtag">GM-005</span><span class="gtag">3DCG</span></div>
-        <h3>疾風グランプリ<span class="sub">3D競馬 育成＆投票</span></h3>
+        <div class="gstage"><div class="gframe"><div class="gtags"><span class="gtag">GM-005</span><span class="gtag">3DCG</span></div>
+        <h3>疾風グランプリ<span class="sub">3D競馬 育成＆投票</span></h3></div><div class="gpedestal" aria-hidden="true"></div></div>
         <p class="gdesc">3Dで描かれる競馬場を舞台に、馬の育成と投票を楽しむ競馬ゲーム。スタンドや電光掲示板、発走ゲートまで作り込んだレースシーンと、払戻金一覧・速度切替を備えています。</p>
         <div class="gmeta">3D HORSE RACING — BREEDING &amp; BETTING</div>
         <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/hayate-grandprix/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="game" data-title="バイバイブロック ブロック崩し">
-        <div class="gtags"><span class="gtag">GM-004</span></div>
-        <h3>バイバイブロック<span class="sub">崩すたびに玉が2倍</span></h3>
+        <div class="gstage"><div class="gframe"><div class="gtags"><span class="gtag">GM-004</span></div>
+        <h3>バイバイブロック<span class="sub">崩すたびに玉が2倍</span></h3></div><div class="gpedestal" aria-hidden="true"></div></div>
         <p class="gdesc">ブロックを崩すたびにボールが2倍、残りブロックが4倍（上限120個）に増える、増殖系ブロック崩し。「バイバイモード」では増えたブロックが3/4に縮小し、ステージをクリア可能なバランスに調整しています。</p>
         <div class="gmeta">BREAKOUT — MULTIPLYING BALLS</div>
         <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/baibai-block/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
@@ -1046,6 +1117,17 @@
   </div><!-- /view-sns -->
 
 
+  <div class="cta-final">
+    <div>
+      <h2>制作実績をまとめて見る</h2>
+      <p>動画・ゲーム・AIイラスト・noteの実績は「事業内容紹介」タブに、日々の制作の記録はブログに掲載しています。</p>
+    </div>
+    <div class="cta-final-actions">
+      <button type="button" class="cta-final-btn" data-goto="all">事業内容紹介を見る</button>
+      <a class="cta-final-link" href="https://kisaragiranka.github.io/ailight/blog/" target="_blank" rel="noopener">ブログを読む</a>
+    </div>
+  </div>
+
   <footer>
     <div class="links"><a href="https://kisaragiranka.github.io/ailight/blog/" target="_blank" rel="noopener">ブログ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
     <p>このページは2026年12月28日時点の制作記録をもとに作成しています。再生数などの数値は2026年12月28日時点の運営まとめボードに基づきます。ゲームはMuse内の「ゲームまとめ」とGitHub Pagesで公開し、案件の進行管理は「運営まとめ」で行っています。</p>
@@ -1251,6 +1333,39 @@
         card.style.setProperty('--ry','0deg');
       });
     });
+  }
+})();
+</script>
+<script>
+(function(){
+  // Hero headline per-character entrance (works hero only, once, in view).
+  // Reduced motion: never split — the headline stays fully static.
+  var h1=document.querySelector('.hero h1');
+  if(!h1) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var node=h1.firstChild;
+  if(!node || node.nodeType!==3) return;
+  var text=node.nodeValue.replace(/\s+/g,' ').trim();
+  if(!text) return;
+  var frag=document.createDocumentFragment();
+  text.split('').forEach(function(ch,i){
+    var s=document.createElement('span');
+    s.className='hchar';
+    s.style.setProperty('--i', i);
+    s.textContent=ch;
+    frag.appendChild(s);
+  });
+  h1.replaceChild(frag, node);
+  h1.classList.add('char-anim');
+  if('IntersectionObserver' in window){
+    var hio=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ h1.classList.add('chars-in'); hio.disconnect(); }
+      });
+    },{threshold:.3});
+    hio.observe(h1);
+  } else {
+    h1.classList.add('chars-in');
   }
 })();
 </script>

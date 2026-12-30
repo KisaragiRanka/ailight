@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700,900&display=swap" rel="stylesheet">
 <style>
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:var(--tap)}
   body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -228,6 +230,7 @@
   .s24{background:#cfe0ee}.s25{background:#4a3524}
   .s26{background:#aebfd0}.s27{background:#6b3a2a}
   .s28{background:#eef0e9}.s29{background:#3a4668}
+  .s30{background:#eadfc4}.s31{background:#2f3a52}
   .icard h3{margin:0;font-size:1rem;line-height:1.55;font-weight:700}
   .icard .imeta{font-size:.75rem;color:var(--muted);margin-top:4px}
   .icard .icode{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.06em;color:var(--muted)}
@@ -588,6 +591,50 @@
     .ilist .icard{flex:0 0 88%;scroll-snap-align:start}
     .il-pager{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:500;letter-spacing:.14em;color:var(--muted)}
   }
+
+  /* ---------- DESIGN UPGRADE ROUND 5 (2026-12-29): Zodiak (Fontshare) / hero parallax / scale reveal / hero CTA ---------- */
+  /* 1) Zodiak (Fontshare, Indian Type Foundry — free for commercial use) is
+        the display face for Latin letters and digits ONLY: section numbers,
+        English small labels, the big summary figures, and the Latin parts
+        inside headings. Zodiak carries no Japanese glyphs, so Japanese text
+        falls through to the existing mincho / sans stacks unchanged; if the
+        Fontshare CSS fails to load, every stack below resolves to the fonts
+        the page already used (IBM Plex Mono / mincho), so nothing breaks. */
+  :root{--font-latin:"Zodiak","IBM Plex Mono",monospace;--font-display:"Zodiak","Hiragino Mincho ProN","Yu Mincho","YuMincho","Shippori Mincho B1",Georgia,serif}
+  .sec-head::before{font-family:var(--font-latin);font-weight:700}
+  .sec-head .en,.date-chip,.tabbtn small,.gtag,.gmeta,.vcode,.hdate,.tlrow time,.sec-head .count,.fbtn small,.amview,.il-pager,.price{font-family:var(--font-latin)}
+  .stat b,.stat-sub b,.step .num{font-family:var(--font-display)}
+  .sec-head h2,.bizcard h3,.game h3,.sns-card h3,.cta-band h2,.cta-final h2,.co-statement,.pullquote p,.hero h1{font-family:var(--font-display)}
+
+  /* 2) Hero primary CTA (cta.gallery, second use): one clay-filled button
+        inside the company hero, same look and same data-goto jump as the
+        CTA bands' main button. No other new route is added to the hero. */
+  .co-hero-cta{margin-top:40px}
+  .co-hero .co-hero-cta{animation:rise .9s cubic-bezier(.22,1,.36,1) .7s both}
+
+  /* 3) Gallery-walk parallax (motionsites idea, motion only): the company
+        hero's paper ridges (::after) and light shaft (::before) drift a few
+        px at different rates while scrolling, driven by --plx-* custom
+        properties set from JS. The standalone `translate` property is used
+        so it composes with (never fights) the light layer's existing
+        transform animation. JS never sets the properties under
+        prefers-reduced-motion, and this guard pins them off regardless. */
+  .co-hero::after{translate:0 var(--plx-ridge,0px)}
+  .co-hero::before{translate:0 var(--plx-light,0px)}
+
+  /* 4) Gallery-walk reveal: game stage cards and bento tiles fade in with
+        a barely-there scale (.98 -> 1) on top of the shared rise. The
+        standalone `scale` property keeps this independent of the reveal
+        transform and of the cards' pointer tilt. */
+  .stat.reveal-scale{scale:.98}
+  .stat.reveal-scale.in{scale:1;transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),scale .8s cubic-bezier(.22,1,.36,1),background-color .3s ease}
+  .game.reveal-scale{scale:.98}
+  .game.reveal-scale.in{scale:1;transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),scale .8s cubic-bezier(.22,1,.36,1),border-color .25s ease}
+
+  @media (prefers-reduced-motion:reduce){
+    .co-hero::before,.co-hero::after{translate:none}
+    .stat.reveal-scale,.game.reveal-scale{scale:1}
+  }
 </style>
 </head>
 <body>
@@ -618,6 +665,7 @@
         <div class="co-point"><b>4つの制作ライン</b><span>YouTube動画、ゲーム開発、AIイラスト、note有料記事を並行して運営しています。</span></div>
         <div class="co-point"><b>毎日の公開サイクル</b><span>動画は毎日19:00に1本、イラストは1日2回、noteは毎日1本——継続的な発信を仕組み化しています。</span></div>
       </div>
+      <div class="co-hero-cta"><button type="button" class="cta-final-btn" data-goto="all">事業内容紹介を見る</button></div>
     </header>
 
     <section>
@@ -663,7 +711,7 @@
         <article class="bizcard">
           <div class="gtags"><span class="gtag">ゲーム開発</span><span class="gtag">ブラウザゲーム</span></div>
           <h3><svg class="li" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="8" width="19" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><path d="M15.8 11.2h.01M17.8 13.8h.01" stroke-width="2.6"/></svg>ゲーム開発<span class="sub">そのまま遊べるゲームを制作・公開</span></h3>
-          <p>本格ダーツ「NEO DARTS RUSH」や歩数連動の「歩数タウン」など、ブラウザでそのまま遊べるゲームを開発。全5タイトルはGitHub Pagesでも公開しており、「事業内容紹介」タブの各ゲームのカードから公開ページへ飛べます。企画・リサーチからリリース・運営まで6部門の制作体制で作っています。</p>
+          <p>本格ダーツ「NEO DARTS RUSH」や歩数連動の「歩数タウン」など、ブラウザでそのまま遊べるゲームを開発。全6タイトルのうち5タイトルはGitHub Pagesでも公開しており、「事業内容紹介」タブの各ゲームのカードから公開ページへ飛べます。企画・リサーチからリリース・運営まで6部門の制作体制で作っています。</p>
           <div class="gobtn"><button type="button" data-goto="game">ゲームの実績を見る →</button></div>
         </article>
         <article class="bizcard">
@@ -735,7 +783,7 @@
     <div class="cta-band">
       <div>
         <h2>制作実績はこちら</h2>
-        <p>動画35案件・ゲーム5本・AIイラスト29件・note19原稿の実績をまとめています。</p>
+        <p>動画35案件・ゲーム6本・AIイラスト31件・note19原稿の実績をまとめています。</p>
       </div>
       <button type="button" data-goto="all">事業内容紹介を見る →</button>
     </div>
@@ -747,19 +795,19 @@
   <!-- HERO -->
   <header class="hero">
     <div class="hero-top">
-      <span class="date-chip">PORTFOLIO — 2026.12.29 時点の記録</span>
+      <span class="date-chip">PORTFOLIO — 2026.12.30 時点の記録</span>
       <button type="button" class="date-chip credit-btn" data-view-link="sns" aria-label="如月 爛花のSNSページを開く">制作：Muse × 如月 爛花 →</button>
     </div>
     <h1>制作実績まとめ
       <span class="thin">動画・ゲーム・イラスト・note——AIエージェント「Muse」と一緒に作ってきた作品の記録です。2026年12月の本格始動から、公開済みの成果と公開予定までをまとめています。</span>
     </h1>
-    <p class="hero-lead">YouTubeチャンネル<strong>「卵かけ7番」</strong>の「もしも」シリーズを中心に、遊べるゲーム5本、Xで発信するAIイラスト、noteの有料記事まで。<strong>4つの制作ライン</strong>が並行して動いています。</p>
+    <p class="hero-lead">YouTubeチャンネル<strong>「卵かけ7番」</strong>の「もしも」シリーズを中心に、遊べるゲーム6本、Xで発信するAIイラスト、noteの有料記事まで。<strong>4つの制作ライン</strong>が並行して動いています。</p>
 
     <div class="stats" aria-label="実績サマリー">
-      <div class="stat stat-video"><i class="c-red"></i><b>35<span style="font-size:1rem"> 本</span></b><span>YouTube動画の制作案件<br>うち20本が公開済み</span><div class="stat-subs"><div class="stat-sub"><b>9,960<span style="font-size:.75rem"> 回</span></b><span>総再生回数</span></div><div class="stat-sub"><b>12<span style="font-size:.75rem"> 人</span></b><span>チャンネル登録者</span></div></div></div>
-      <div class="stat stat-game"><i class="c-teal"></i><b>5<span style="font-size:1rem"> 本</span></b><span>遊べるゲーム<br>「ゲームまとめ」とGitHub Pagesで公開</span></div>
-      <div class="stat stat-illust"><i class="c-violet"></i><b>29<span style="font-size:1rem"> 件</span></b><span>AIイラスト案件（IL-001〜029）<br>X @AILight0719 で発信</span></div>
-      <div class="stat stat-note"><i class="c-amber"></i><b>14<span style="font-size:1rem"> 本</span></b><span>note有料記事を公開済み<br>完成稿は全19原稿</span></div>
+      <div class="stat stat-video"><i class="c-red"></i><b>35<span style="font-size:1rem"> 本</span></b><span>YouTube動画の制作案件<br>うち21本が公開済み</span><div class="stat-subs"><div class="stat-sub"><b>10,334<span style="font-size:.75rem"> 回</span></b><span>総再生回数</span></div><div class="stat-sub"><b>12<span style="font-size:.75rem"> 人</span></b><span>チャンネル登録者</span></div></div></div>
+      <div class="stat stat-game"><i class="c-teal"></i><b>6<span style="font-size:1rem"> 本</span></b><span>遊べるゲーム<br>「ゲームまとめ」とGitHub Pagesで公開</span></div>
+      <div class="stat stat-illust"><i class="c-violet"></i><b>31<span style="font-size:1rem"> 件</span></b><span>AIイラスト案件（IL-001〜031）<br>X @AILight0719 で発信</span></div>
+      <div class="stat stat-note"><i class="c-amber"></i><b>15<span style="font-size:1rem"> 本</span></b><span>note有料記事を公開済み<br>完成稿は全19原稿</span></div>
     </div>
   </header>
 
@@ -768,8 +816,8 @@
     <div class="filters" role="group" aria-label="カテゴリ絞り込み">
       <button class="fbtn" data-filter="all" aria-pressed="true">すべて</button>
       <button class="fbtn" data-filter="video" aria-pressed="false">動画<small>35</small></button>
-      <button class="fbtn" data-filter="game" aria-pressed="false">ゲーム<small>5</small></button>
-      <button class="fbtn" data-filter="illust" aria-pressed="false">イラスト<small>29</small></button>
+      <button class="fbtn" data-filter="game" aria-pressed="false">ゲーム<small>6</small></button>
+      <button class="fbtn" data-filter="illust" aria-pressed="false">イラスト<small>31</small></button>
       <button class="fbtn" data-filter="note" aria-pressed="false">note<small>19</small></button>
     </div>
     <div class="searchrow">
@@ -783,7 +831,7 @@
     <div class="sec-head">
       <h2>YouTube動画</h2><span class="en">Video — Tamagokake 7ban</span><span class="count">YT-001 〜 YT-037</span>
     </div>
-    <p class="sec-note dropcap">チャンネル <a href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">「卵かけ7番」</a>。主力は縦型ショート約40秒の「もしも」シリーズ（シンプルなローポリ3DCG、上部タイトル＋下部字幕、日本語ナレーション＋BGM）。毎日19:00に1本ずつ公開しています。登録者12人・総再生回数9,960回（いずれも2026年12月29日時点の最新取得値（運営まとめボード））。各動画の再生数は、運営まとめボードに基づく値です。公開済みの20本のうち、個別URLが記録されている18本は、このページのプレイヤーでそのまま再生できます。</p>
+    <p class="sec-note dropcap">チャンネル <a href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">「卵かけ7番」</a>。主力は縦型ショート約40秒の「もしも」シリーズ（シンプルなローポリ3DCG、上部タイトル＋下部字幕、日本語ナレーション＋BGM）。毎日19:00に1本ずつ公開しています。登録者12人・総再生回数10,334回（いずれも2026年12月30日時点の最新取得値（運営まとめボード））。各動画の再生数は、運営まとめボードに基づく値です。公開済みの21本のうち、個別URLが記録されている19本は、このページのプレイヤーでそのまま再生できます。</p>
 
     <div class="vgrid">
       <article class="vcard" data-title="そのAI、答えるだけ？Museは『やってくれる』AIだった Muse紹介">
@@ -858,6 +906,10 @@
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/U3YKLp8Czls" title="住めない重力3選（YT-021）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
         <div class="vbody"><div class="vtop"><span class="vcode">YT-021</span><span class="badge b-live">公開済み</span></div><div class="vtitle">住めない重力3選</div><div class="vmeta">2026/12/28 19:00 公開 ・ Shorts</div></div>
       </article>
+      <article class="vcard" data-title="もしも音が10倍速で伝わったら">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/ory8X8INQGI" title="もしも音が10倍速で伝わったら？（YT-022）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="vbody"><div class="vtop"><span class="vcode">YT-022</span><span class="badge b-live">公開済み</span></div><div class="vtitle">もしも音が10倍速で伝わったら？</div><div class="vmeta">2026/12/29 19:00 公開 ・ Shorts</div></div>
+      </article>
     </div>
 
     <div class="vlist" id="vlist">
@@ -865,7 +917,6 @@
       <div class="vrow" data-title="もしも重力が半分になったら"><span class="vcode">YT-001</span><div><div class="vtitle">もしも重力が半分になったら</div><div class="vmeta">2026/12/12 公開 ・ 再生 <span class="views">1,546</span> 回（最多）</div></div><span class="vact"><span class="badge b-live">公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></span></div>
       <div class="vrow" data-title="もしも恐竜が絶滅せずに現代にいたら"><span class="vcode">YT-002</span><div><div class="vtitle">もしも恐竜が絶滅せずに現代にいたら</div><div class="vmeta">2026/12/13 公開 ・ 再生 <span class="views">199</span> 回</div></div><span class="vact"><span class="badge b-live">公開済み</span><a class="watch" href="https://www.youtube.com/@卵かけ7番" target="_blank" rel="noopener">チャンネルで観る <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></span></div>
       <!-- 社長確認済み・未公開 -->
-      <div class="vrow" data-title="もしも音が10倍速で伝わったら"><span class="vcode">YT-022</span><div><div class="vtitle">もしも音が10倍速で伝わったら？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
       <div class="vrow" data-title="もしも水が5秒だけ消えたら プール 海 お風呂"><span class="vcode">YT-023</span><div><div class="vtitle">もしも水が5秒だけ消えたら？プール・海・お風呂はどうなる</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
       <div class="vrow" data-title="紙を何枚重ねれば人が浮く"><span class="vcode">YT-024</span><div><div class="vtitle">紙を何枚重ねれば人が浮く？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
       <div class="vrow" data-title="もしもくしゃみをするたび身長が1cm伸び続けたら"><span class="vcode">YT-025</span><div><div class="vtitle">もしもくしゃみをするたび身長が1cm伸び続けたら？</div><div class="vmeta">制作完了・納品済み ・ 未アップロード</div></div><span class="badge b-done">社長確認済み（未公開）</span></div>
@@ -887,9 +938,9 @@
   <!-- GAMES -->
   <section data-cat="game" id="sec-game">
     <div class="sec-head">
-      <h2>ゲーム</h2><span class="en">Games</span><span class="count">5 TITLES</span>
+      <h2>ゲーム</h2><span class="en">Games</span><span class="count">6 TITLES</span>
     </div>
-    <p class="sec-note">制作したゲームはすべて、Muse内の「ゲームまとめ」と <strong>GitHub Pages</strong> の両方で、そのまま遊べる形で公開しています。各ゲームのカードにあるボタンから、GitHub Pagesの公開ページへ新しいタブでそのまま飛べます。企画・リサーチからリリース・運営まで6部門の制作体制で作られました。</p>
+    <p class="sec-note">制作したゲームはすべて、Muse内の「ゲームまとめ」で、そのまま遊べる形で公開しています（5タイトルは <strong>GitHub Pages</strong> でも公開）。各ゲームのカードにあるボタンから、公開ページへそのまま飛べます。企画・リサーチからリリース・運営まで6部門の制作体制で作られました。</p>
     <div class="games">
       <article class="game feature" data-title="NEO DARTS RUSH ダーツ">
         <div class="gstage"><div class="gframe"><div class="gtags"><span class="gtag">GAME-001</span><span class="gtag">VER 3.5.0</span><span class="gtag">看板タイトル</span></div>
@@ -926,13 +977,20 @@
         <div class="gmeta">BREAKOUT — MULTIPLYING BALLS</div>
         <div class="glinks"><a class="gplay" href="https://kisaragiranka.github.io/baibai-block/" target="_blank" rel="noopener">GitHub Pagesで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
+      <article class="game" data-title="本格ダーツ AUTHENTIC DARTS ダーツ 3D">
+        <div class="gstage"><div class="gframe"><div class="gtags"><span class="gtag">REAL 3D</span><span class="gtag">6 MODES</span></div>
+        <h3>本格ダーツ<span class="sub">AUTHENTIC DARTS — リアル3Dダーツ</span></h3></div><div class="gpedestal" aria-hidden="true"></div></div>
+        <p class="gdesc">Three.jsで描くリアル3Dダーツゲーム。スタート画面で切り替えられる6モード（カウントアップ／ハーフイット／クリケット／301／501／701）に、対戦形式とハンデ（ハンドシェイク量）の選択を用意。ダーツは1スワイプで投げられ、標準／斜め／アップの3つのカメラ視点で楽しめます。NEO DARTS RUSHとは別の新作タイトルです。</p>
+        <div class="gmeta">3D DARTS — 6 MODES — SWIPE THROW — 3 CAMERA VIEWS</div>
+        <div class="glinks"><a class="gplay" href="../gemumatome/">ゲームまとめで遊ぶ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
+      </article>
     </div>
   </section>
 
   <!-- ILLUST -->
   <section data-cat="illust" id="sec-illust">
     <div class="sec-head">
-      <h2>AIイラスト</h2><span class="en">Illustration — X @AILight0719</span><span class="count">IL-001 〜 IL-029</span>
+      <h2>AIイラスト</h2><span class="en">Illustration — X @AILight0719</span><span class="count">IL-001 〜 IL-031</span>
     </div>
     <p class="sec-note">Xアカウント <a href="https://x.com/AILight0719" target="_blank" rel="noopener">@AILight0719</a> 向けに、毎朝8:00（夜用）と毎晩19:00（翌朝用）の1日2回、トレンド調査をもとに生成しているAIイラスト。季節感のある風景と少女の組み合わせがテーマです。投稿はXの予約投稿で本人が行っています。各カードには、実際に投稿した（投稿予定の）文章の全文を掲載し、そのままコピーできるようにしています。</p>
     <div class="ilist">
@@ -1013,19 +1071,21 @@
 年末の準備をしながら、今日も穏やかに過ごせますように✨
 行ってらっしゃい！
 #AIイラスト #AI美少女 #冬 #年末</p></div></article>
-      <article class="icard" data-title="雪 駅前 イルミネーション 温かい飲み物 みかん イラスト"><div class="ihead"><div class="swatch s29" aria-hidden="true"></div><div><div class="icode">IL-029 ・ 2026/12/29 夜</div><h3>雪の駅前 × イルミネーションと温かい飲み物・みかん</h3><div class="imeta">夜の投稿素材 ・ 投稿予定19:00 ・ <span class="istat istat-wait">未予約・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copybtn-label">コピー</span></button></div><p class="post-text">おつかれさまです🌙
+      <article class="icard" data-title="雪 駅前 イルミネーション 温かい飲み物 みかん イラスト"><div class="ihead"><div class="swatch s29" aria-hidden="true"></div><div><div class="icode">IL-029 ・ 2026/12/29 夜</div><h3>雪の駅前 × イルミネーションと温かい飲み物・みかん</h3><div class="imeta">夜の投稿素材 ・ 投稿予定19:00 ・ <span class="istat istat-wait">予約済み・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copybtn-label">コピー</span></button></div><p class="post-text">おつかれさまです🌙
 12月29日、今年もあと少しですね。
 雪の駅前でイルミネーションにほっと一息。
 温かい飲み物とみかんを買って、今夜はゆっくり過ごせますように✨
 #AIイラスト #AI美少女 #冬 #イルミネーション #年末</p></div></article>
+      <article class="icard" data-title="雪 神社 朝日 甘酒 巫女 イラスト"><div class="ihead"><div class="swatch s30" aria-hidden="true"></div><div><div class="icode">IL-030 ・ 2026/12/30 朝</div><h3>雪の神社 × 朝日と温かい甘酒</h3><div class="imeta">朝の投稿素材 ・ 投稿予定8:00 ・ <span class="istat istat-wait">未予約・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copybtn-label">コピー</span></button></div><p class="post-text">おはようございます☀️ 12月30日、今年もあと2日ですね。雪の神社で朝日を浴びながら、温かい甘酒でほっと一息。新年を迎える準備をしながら、今日も穏やかに過ごせますように✨ 行ってらっしゃい！ #AIイラスト #AI美少女 #巫女 #冬 #年末</p></div></article>
+      <article class="icard" data-title="雪 港町 灯台 船 ランタン イラスト"><div class="ihead"><div class="swatch s31" aria-hidden="true"></div><div><div class="icode">IL-031 ・ 2026/12/30 夜</div><h3>雪の港町 × 灯台と船の明かり、ランタン</h3><div class="imeta">夜の投稿素材 ・ 投稿予定19:00 ・ <span class="istat istat-wait">未予約・投稿待ち</span></div></div></div><div class="post"><div class="post-head"><span>投稿文（X）</span><button class="copybtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copybtn-label">コピー</span></button></div><p class="post-text">1日おつかれさまでした❄️ 今年もあと少し。雪の港町で、灯台と船の明かりにほっと一息。寒い夜こそ、ランタンの灯りみたいにあたたかい時間を過ごせますように⛄️✨ #AIイラスト #AIart #冬イラスト #雪景色 #港町</p></div></article>
     </div>
-    <div class="il-pager" aria-hidden="true"><span class="il-pos">1</span><span>/</span><span class="il-total">29</span></div>
+    <div class="il-pager" aria-hidden="true"><span class="il-pos">1</span><span>/</span><span class="il-total">31</span></div>
   </section>
 
   <!-- NOTE -->
   <section data-cat="note" id="sec-note">
     <div class="sec-head">
-      <h2>note有料記事</h2><span class="en">note — Prompt Workbooks</span><span class="count">公開14本 ／ 完成稿19原稿</span>
+      <h2>note有料記事</h2><span class="en">note — Prompt Workbooks</span><span class="count">公開15本 ／ 完成稿19原稿</span>
     </div>
     <p class="sec-note">「会社員のためのAIプロンプト見本帳」シリーズ。コピペで使えるプロンプト全文を収録し、毎日19:00に1本ずつ公開しています。アカウントは <a href="https://note.com/kisaragi_ranka_" target="_blank" rel="noopener">note（kisaragi_ranka_）</a>。</p>
     <div class="nlist">
@@ -1107,8 +1167,8 @@
       </article>
       <article class="ncard" data-title="業務マニュアル特化編 同じ説明を何度もしている 業務マニュアル・手順書見本帳">
         <h3>「同じ説明を何度もしている」会社員のための、AIと作る業務マニュアル・手順書見本帳</h3><div class="price">¥1,480</div>
-        <p class="ndesc">業務マニュアル特化編。完成稿キュー第15弾として登録済み。2026年12月29日公開予定。</p>
-        <div class="ntags"><span class="badge b-sched">12/29 公開予定</span><span>完成稿 ・ 未公開</span></div>
+        <p class="ndesc">業務マニュアル特化編。完成稿キュー第15弾。2026年12月29日公開。</p>
+        <div class="nact"><a class="nbtn" href="https://note.com/kisaragi_ranka_/n/n7f8b9c3a4407" target="_blank" rel="noopener">noteで読む <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
       </article>
       <article class="ncard" data-title="日報・週報特化編 日報・週報に何を書くか毎日迷う 業務報告見本帳">
         <h3>「日報・週報に何を書くか毎日迷う」会社員のための、メモから整える業務報告見本帳</h3><div class="price">¥1,280</div>
@@ -1213,7 +1273,7 @@
 
   <footer>
     <div class="links"><a href="https://kisaragiranka.github.io/ailight/blog/" target="_blank" rel="noopener">ブログ <svg class="ext-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg></a></div>
-    <p>このページは2026年12月29日時点の制作記録をもとに作成しています。再生数などの数値は2026年12月29日時点の運営まとめボードに基づきます。ゲームはMuse内の「ゲームまとめ」とGitHub Pagesで公開し、案件の進行管理は「運営まとめ」で行っています。</p>
+    <p>このページは2026年12月30日時点の制作記録をもとに作成しています。再生数などの数値は2026年12月30日時点の運営まとめボードに基づきます。ゲームはMuse内の「ゲームまとめ」とGitHub Pagesで公開し、案件の進行管理は「運営まとめ」で行っています。</p>
     <p>Amazonのアソシエイトとして、AILightは適格販売により収入を得ています。</p>
   </footer>
 </div>
@@ -1489,6 +1549,40 @@
   document.querySelectorAll('.fbtn').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(update,0); }); });
   var q=document.getElementById('q');
   if(q) q.addEventListener('input', function(){ setTimeout(update,0); });
+  update();
+})();
+</script>
+<script>
+(function(){
+  // Round 5 motion (motionsites "walk the gallery" idea, kept quiet):
+  // everything here is fully off under prefers-reduced-motion.
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // a) Game stage cards + bento tiles get the .98 -> 1 scale reveal.
+  //    The main script has already tagged them .reveal and observed them;
+  //    this only adds the scale variant class before they scroll into view.
+  document.querySelectorAll('.game,.stat').forEach(function(el){ el.classList.add('reveal-scale'); });
+
+  // b) Company-hero parallax: paper ridges and the light shaft drift a few
+  //    px upward at different rates while the hero is on screen. Offsets
+  //    are hard-capped (ridges 14px, light 8px) and written to the --plx-*
+  //    custom properties the hero's pseudo layers read via `translate`.
+  var hero=document.querySelector('.co-hero');
+  if(!hero) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var y=window.scrollY||window.pageYOffset||0;
+    var h=hero.offsetHeight||0;
+    if(y>h+80){ hero.style.setProperty('--plx-ridge','-14px'); hero.style.setProperty('--plx-light','-8px'); return; }
+    var ridge=-Math.min(y*0.09,14);
+    var light=-Math.min(y*0.05,8);
+    hero.style.setProperty('--plx-ridge', ridge.toFixed(1)+'px');
+    hero.style.setProperty('--plx-light', light.toFixed(1)+'px');
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  }, {passive:true});
   update();
 })();
 </script>
